@@ -4,7 +4,7 @@ My World of Warcraft dashboard for resets and scheduled events, in your local ti
 
 Use it online at **[radmagelabs.com/wow](https://radmagelabs.com/wow/)** (also at [radmageirl.github.io/wowtracker](https://radmageirl.github.io/wowtracker/)), or download it and open it from your own computer.
 
-![WoW Tracker v0.5.0 in the dark theme, on Retail: the Retail and Forever switch beside the title, the daily and weekly reset countdowns and the Trading Post for the Americas, the three newest Blizzard News headlines labeled All versions, the Show only quick filters (Today, This week, Starred, Holidays) above the category filters, the search box and Reminders, and Happening now cards for the Arena Skirmish bonus event, Thorm'belan and a Curse Surge](screenshots/wowtracker.png)
+![WoW Tracker v0.6.0 in the dark theme, on Retail: the Retail and Forever switch and Streamer Mode beside the title, the daily and weekly reset countdowns, the Trading Post and the next event, the Darkmoon Faire, for the Americas, the three newest Blizzard News headlines labeled All versions, the Show only quick filters (Today, This week, Starred, Holidays) above the category filters, the search box and Reminders, and the top of Happening now with the Feast of Winter Veil](screenshots/wowtracker.png)
 
 - **Retail or WoW: Forever:** a switch beside the title picks the game version. Each has its own events, stars, hidden events, filters and checklist; the region, theme and reminder settings are shared, while an event's own reminder time belongs to its game version. A link ending in #forever opens WoW: Forever.
 - **Resets:** daily and weekly reset countdowns for the Americas and Europe, plus the monthly Trading Post change (Retail).

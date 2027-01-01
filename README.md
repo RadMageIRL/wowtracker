@@ -1,4 +1,4 @@
-# WoW Tracker v0.5.0
+# WoW Tracker v0.6.0
 
 My World of Warcraft dashboard for resets and scheduled events, in your local time, for Retail and for WoW: Forever. It is one plain HTML page: no install, no account, no ads, no server. Every time is worked out in your browser from schedule data kept in this repository.
 
@@ -33,6 +33,73 @@ Four calendar files are published next to the page, one per game version and reg
 Subscribe to calendar, beside Coming up, offers the feed of the game version and region on screen: the address to copy, a link that opens Google Calendar's own "Add calendar" question, and a webcal link for calendar apps that take one (Apple Calendar does). A calendar app that subscribes to one of these addresses checks it again on its own schedule and follows the changes; that is not instant, and the app decides when. A subscribed calendar is the same for everyone, so your filters, stars and hidden events do not apply, and it carries none of WoW Tracker's reminders, which work only on the page while it is open. Each feed holds the entries Export to calendar would give, from two weeks before the data was reviewed to where it ends, without events that repeat every hour or more often, with "(Predicted)" or "(Predicted time)" in the title where the page shows it, and one all-day entry where each known schedule ends.
 
 I have not tested them everywhere. Google Calendar subscribed to a test feed written the same way, showed it correctly and followed its changes (moved, renamed, removed and added entries, with no duplicates). How long that takes is Google's choice: about an hour and a half in my first test, more than three hours in my second, and when I subscribed again to an address Google already knew, it showed its old stored copy until its next look. A change to an entry's description alone is something I have not yet seen arrive. I have not tested Apple Calendar or Outlook, and the page says so. Copying the address into a calendar app's own "subscribe" or "add by URL" box is the way that depends least on any one app. Opening an address in a browser, or importing the file it saves, gives a one-time copy, not a subscription.
+
+## Streamer Mode
+
+Overlays for OBS, or any other program with a browser source: the resets, any event, or a list of what is on and what comes next, for the Americas or Europe and for Retail or WoW: Forever. Open **Streamer Mode** beside the version at the top of the page (on a narrow screen, at the bottom), pick timers and a look, watch the live preview, and copy the address. Everything is in that address. There is no account and nothing to install, nothing is saved, and every browser source can have its own.
+
+### Add it to OBS
+
+1. In Streamer Mode, press **Copy OBS URL**, and note the recommended width and height shown under the preview.
+2. In OBS, under **Sources**, choose **+** and then **Browser**.
+3. Paste the address into **URL**, and enter the **Width** and **Height**.
+4. Leave **Custom CSS** as OBS fills it in, and confirm.
+5. For another set of timers, add another browser source with its own address.
+
+The overlay is transparent unless you choose a background, updates by itself, and keeps counting if the connection drops. It starts again correctly when OBS does, and it works with "Shutdown source when not visible" and "Refresh browser source when scene becomes active" on or off.
+
+### Examples
+
+- Both resets and the next events, in Europe:  
+  <https://radmagelabs.com/wow/overlay.html?v=1&events=daily-reset,weekly-reset,all-events&region=eu&edition=retail>
+- A thin strip with the weekly reset and the world bosses, on a dark background:  
+  <https://radmagelabs.com/wow/overlay.html?v=1&events=weekly-reset,all-world-boss&layout=compact&bg=semi>
+- WoW: Forever, its next three events, large and with an outline:  
+  <https://radmagelabs.com/wow/overlay.html?v=1&events=all-events&edition=forever&font=32&fx=outline>
+
+### The address
+
+The dialog writes it for you. By hand, anything left out has its default, a value that isn't allowed falls back to it, and unknown timers are left out. Version 1 addresses keep working: timer ids are never renamed and these defaults never change.
+
+| Setting | Values | Default | What it does |
+| --- | --- | --- | --- |
+| `v` | `1` | `1` | Version of the address format |
+| `events` | timer ids with commas between them, up to 24 | a few to start with | Which timers, in this order |
+| `region` | `us`, `eu` | `us` | Americas or Europe |
+| `edition` | `retail`, `forever` | `retail` | Retail or WoW: Forever |
+| `layout` | `vertical`, `horizontal`, `compact` | `vertical` | How the timers are arranged |
+| `bg` | `transparent`, `semi`, `solid` | `transparent` | Background behind the timers |
+| `bgcolor` | 3 or 6 hex digits, without # | `0b0d12` | Background color for semi and solid |
+| `opacity` | 0 to 100 | `60` | How solid the semi background is, in percent |
+| `font` | 10 to 72 | `20` | Text size in pixels |
+| `color` | 3 or 6 hex digits, without # | `ffffff` | Text color |
+| `accent` | 3 or 6 hex digits, without # | the tracker's | Color of running timers, icons and the heading |
+| `gap` | 0 to 60 | `8` | Space between timers in pixels |
+| `pad` | 0 to 60 | `8` | Space around the timers in pixels |
+| `labels` | `1`, `0` | `1` | Timer names |
+| `details` | `1`, `0` | `1` | The second line: the place, the weather and the like |
+| `icons` | `1`, `0` | `1` | Icons |
+| `heading` | `1`, `0` | `0` | The tracker's name on top |
+| `fx` | `shadow`, `outline`, `none` | `shadow` | Shadow or outline that keeps text readable over a game |
+| `rows` | 1 to 10 | `3` | How many entries each list shows |
+| `brand` | `1`, `0` | `1` | The small radmagelabs.com line |
+
+The timers, by id:
+
+- **Resets:** `daily-reset`, `weekly-reset`, `trading-post`
+- **Lists:** `all-events`, `all-holiday`, `all-bonus`, `all-world-boss`, `all-outdoor`, `all-minor`
+- **Events:** the event's own id, the one in an event's Copy link address, such as `darkmoon-faire`, `timewalking` or `lunar-festival`
+
+To find an id, tick the timer in the dialog and look at the address.
+
+### Good to know
+
+- A time the page calls Predicted says Predicted in an overlay too, and a reset that isn't published (WoW: Forever's) says "Not published" instead of a guess.
+- The overlay corrects a wrong computer clock the way the page does. It shows countdowns only, so there is no time zone to set.
+- The page rounds the seconds of a countdown down and the overlay rounds them up, so the two can differ by one second.
+- Stars, hidden events and reminders belong to the page. An overlay shows what its address says.
+- A small radmagelabs.com line is shown by default. Turn off **Show RadMage Labs branding** (`brand=0`) and it is gone, with no space left in its place.
+- An overlay stores nothing and contacts only the site it came from: it loads its files, then asks for its own address every six hours to see whether there is a newer version, and to check the clock. It is kept out of search results.
 
 ## How sure the times are
 
@@ -102,7 +169,7 @@ Found a wrong time or a missing event? Open an issue at [github.com/RadMageIRL/w
 
 ## Privacy
 
-No accounts, ads, analytics or tracking. Settings stay in your browser. The page asks its own site for the time (to correct a wrong device clock) and, unless you collapse Latest news, for Blizzard's news list. That request goes to this site, which passes Blizzard's list through, so Blizzard sees the site and not you. Calendar files and backups are made in your browser and sent nowhere, and reminders are checked by the open page itself.
+No accounts, ads, analytics or tracking. Settings stay in your browser. The page asks its own site for the time (to correct a wrong device clock) and, unless you collapse Latest news, for Blizzard's news list. That request goes to this site, which passes Blizzard's list through, so Blizzard sees the site and not you. A Streamer Mode overlay stores nothing and asks this site for its own address every six hours, for the time and a newer version. Calendar files and backups are made in your browser and sent nowhere, and reminders are checked by the open page itself.
 
 ## License
 

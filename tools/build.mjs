@@ -15,6 +15,8 @@ import { FEEDS } from './feeds.mjs';
 export const SITE_FILES = [
   'index.html', 'style.css', 'events-data.js', 'forever-data.js', '.nojekyll', ...FEEDS.map((f) => f.file),
   'js/config.js', 'js/theme-boot.js', 'js/schedule.js', 'js/store.js', 'js/news.js', 'js/search.js', 'js/ics.js', 'js/calendar-entry.js', 'js/share.js', 'js/reminders.js', 'js/checklist.js', 'js/backup.js', 'js/clock.js', 'js/app.js',
+  // Streamer Mode: app.js loads these the first time it is opened; overlay.html is the page OBS shows.
+  'js/streamer-core.js', 'js/streamer-source.js', 'js/streamer-dialog.js', 'js/overlay.js', 'overlay.html', 'overlay.css',
 ];
 
 export function build(outDir = join(ROOT, 'dist')) {

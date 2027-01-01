@@ -89,6 +89,10 @@ button, input, select { font: inherit; color: inherit; }
 /* Underlined, so the link stands out from the tagline by more than its color. */
 .brand .tag a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 2px; }
 .brand .tag a:hover { color: var(--text); }
+/* Streamer Mode, beside the RadMage Labs link where the line has room for it; the footer has it at every width. */
+.brand .tag .link-btn { min-height: 0; padding: 0; font: inherit; text-underline-offset: 2px; }
+.brand .tag .link-btn:hover { color: var(--text); }
+@media (max-width: 1119px) { .streamer-entry { display: none; } }
 .tools { display: flex; gap: 6px; }
 
 .btn {

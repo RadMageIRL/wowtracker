@@ -19,6 +19,7 @@ import { editionTests } from './editions.mjs';
 import { foreverTests } from './forever.mjs';
 import { calendarTests } from './calendar.mjs';
 import { shareTests } from './share.mjs';
+import { streamerTests } from './streamer.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -48,7 +49,8 @@ shareTests(test);
 // ---- The page ----
 
 const html = file('index.html');
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
+streamerTests(test, VERSION);
 
 test('the version is the same in the title, header, About, README and every asset link', () => {
   assert.ok(html.includes(`<title>WoW Tracker v${VERSION} - `));
@@ -118,14 +120,14 @@ test('the CSP allows scripts, styles and connections to this site only', () => {
   assert.ok(!/\sstyle="/.test(html) && !/\son[a-z]+="/.test(html), 'no inline style or handler attributes');
 });
 
-test('the only network calls in the page code are news.json and the same-origin clock check', () => {
+test('the only network calls in the page code are news.json and the same-origin clock check, which an overlay makes too', () => {
   const calls = [];
   for (const f of readdirSync(join(ROOT, 'js'))) {
     const src = file(`js/${f}`);
     for (const m of src.matchAll(/\bfetch\(([^,)]+)/g)) calls.push(`${f}: ${m[1].trim()}`);
     assert.ok(!/XMLHttpRequest|WebSocket|sendBeacon|EventSource|import\(/.test(src), f);
   }
-  assert.deepEqual(calls.sort(), ['app.js: News.NEWS_PATH', 'app.js: url']);
+  assert.deepEqual(calls.sort(), ['app.js: News.NEWS_PATH', 'app.js: url', 'overlay.js: location.href', 'streamer-core.js: url']);
 });
 
 // The page offers the feeds through one place: js/calendar-entry.js names the four files and makes every link

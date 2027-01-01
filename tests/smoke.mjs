@@ -3317,7 +3317,7 @@ check('when another tab changes to a region the event does not run in, open deta
 
 check('the footer links go where config.js says, and Share passes the canonical address', async () => {
   const page = await open({ at: utc('2026-10-28T01:30:00Z') });
-  assert.deepEqual(await texts(page, '#footer-links a, #footer-links button'), ['RadMage Labs', 'GitHub', 'Share', 'Back up settings', 'Feedback', 'Buy me a coffee']);
+  assert.deepEqual(await texts(page, '#footer-links a, #footer-links button'), ['RadMage Labs', 'GitHub', 'Share', 'Back up settings', 'Streamer Mode', 'Feedback', 'Buy me a coffee']);
   assert.deepEqual(await page.eval(`[...document.querySelectorAll('#footer-links a')].map((a) => a.href)`),
     ['https://radmagelabs.com/', 'https://github.com/RadMageIRL/wowtracker', 'https://github.com/RadMageIRL/wowtracker/issues', 'https://buymeacoffee.com/radmageirl']);
   const ext = await page.eval(`[...document.querySelectorAll('#footer-links a[target]')].map((a) => a.rel)`);
@@ -3432,8 +3432,8 @@ check('keyboard: Tab starts at the skip link, reaches the game version and regio
   await key('Tab', 'Tab');
   assert.equal(await page.eval('document.activeElement.className'), 'skip');
   const stops = [];
-  for (let i = 0; i < 4; i++) { await key('Tab', 'Tab'); stops.push(await page.eval(`document.activeElement.getAttribute('data-edition') || document.activeElement.getAttribute('data-region') || document.activeElement.id`)); }
-  assert.deepEqual(stops, ['retail', 'forever', 'labs-link', 'us'], 'skip link, Retail, Forever, RadMage Labs, Americas');
+  for (let i = 0; i < 5; i++) { await key('Tab', 'Tab'); stops.push(await page.eval(`document.activeElement.getAttribute('data-edition') || document.activeElement.getAttribute('data-region') || document.activeElement.id || (document.activeElement.matches('header [data-streamer]') ? 'streamer-mode' : '')`)); }
+  assert.deepEqual(stops, ['retail', 'forever', 'labs-link', 'streamer-mode', 'us'], 'skip link, Retail, Forever, RadMage Labs, Streamer Mode, Americas');
   await click(page, '#about-btn');
   assert.equal(await page.eval(`document.getElementById('about').open`), true);
   await key('Escape', 'Escape');

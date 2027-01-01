@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.6.0 (2027-01-01)
+
+Streamer Mode: overlays of the resets and events for OBS. The schedule data has not changed.
+
+- Streamer Mode, beside the version at the top and at the bottom of the page, opens a dialog where you pick timers and a look, watch the overlay live, and copy its address for an OBS browser source.
+- Its timers are the daily and weekly reset, the Trading Post, every event, and lists of what is on and what comes next, all of them or one category, for the Americas or Europe and for Retail or WoW: Forever.
+- Three layouts, a transparent, see-through or solid background, text size, colors, a shadow or outline, and names, details, icons and a heading to turn on or off. The dialog also says what size the browser source should have.
+- Everything is in the address: no account, and nothing is saved. Each source can have its own, and the README lists every setting. Addresses of this version will keep working.
+- An overlay says how sure a time is, as the page does: Predicted and Predicted time stay beside the event, and a reset that is not published says "Not published".
+- An overlay keeps counting when the connection drops, and picks up a new version of the tracker by itself.
+- A small radmagelabs.com line is on by default and can be turned off.
+- Streamer Mode's files load only when you open it. The page's layout, settings, backups, links and calendar feeds are unchanged.
+
+Schedule data:
+
+- Retail: r2, unchanged.
+- WoW: Forever: r2, unchanged.
+
 ## v0.5.0 (2026-11-13)
 
 Calendar subscriptions, a list of the reminders that are coming with a time of its own for any starred event, links to one event at one time, a Weekly overview in a steadier order, and event details that keep up with the clock. Retail's and WoW: Forever's events, times, calendar files, calendar feeds, identifiers and backups are as in v0.4.0, and everything v0.4.0 saved carries over.

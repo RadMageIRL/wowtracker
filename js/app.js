@@ -20,7 +20,7 @@
   const ED = EDITIONS.find((e) => e.id === EDITION);
   const RETAIL = EDITION === EDITIONS[0].id;
   const DATA = window[ED.data];
-  /** This page's version, from its own script address (app.js?v=0.5.0), for backups. */
+  /** This page's version, from its own script address (app.js?v=0.6.0), for backups. */
   const APP_VERSION = (() => { try { return new URL(document.currentScript.src).searchParams.get('v') || ''; } catch (e) { return ''; } })();
   const $ = (id) => document.getElementById(id);
   // Without the schedule data there is nothing to count down: say so instead of showing a broken page.
@@ -1776,6 +1776,7 @@
     if (L.github) links.push(h('a', { href: L.github, target: '_blank', rel: 'noopener', text: 'GitHub' }));
     links.push(h('button', { type: 'button', class: 'link-btn', id: 'share-btn', text: 'Share' }));
     links.push(h('button', { type: 'button', class: 'link-btn', id: 'backup-btn', 'aria-haspopup': 'dialog', text: 'Back up settings' }));
+    links.push(h('button', { type: 'button', class: 'link-btn', 'data-streamer': true, 'aria-haspopup': 'dialog', text: 'Streamer Mode' }));
     if (L.feedback) links.push(h('a', { href: L.feedback, target: '_blank', rel: 'noopener', text: 'Feedback' }));
     if (L.coffee) links.push(h('a', { href: L.coffee, target: '_blank', rel: 'noopener', text: 'Buy me a coffee' }));
     $('footer-links').replaceChildren(...links);
@@ -1935,6 +1936,28 @@
     timer = setTimeout(tick, 1000 - (nowMs() % 1000) + 5);
   }
   document.addEventListener('visibilitychange', () => { clearTimeout(timer); tick(); });
+
+  // ---- Streamer Mode (overlays for OBS): its files load the first time it is opened and cost nothing before that ----
+
+  const STREAMER_FILES = ['js/streamer-core.js', 'js/streamer-source.js', 'js/streamer-dialog.js'];
+  let streamer = null;
+  function loadStreamer() {
+    const load = (src) => new Promise((ok, fail) => {
+      const s = document.createElement('script');
+      s.src = `${src}?v=${APP_VERSION}`; s.onload = ok; s.onerror = () => fail(new Error(src));
+      document.head.append(s);
+    });
+    return STREAMER_FILES.reduce((before, src) => before.then(() => load(src)), Promise.resolve())
+      .then(() => window.StreamerDialog.create({ source: window.StreamerSource, now: nowMs, options: () => ({ region: region(), edition: EDITION }) }));
+  }
+  document.addEventListener('click', async (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-streamer]');
+    if (!b) return;
+    try { (await (streamer = streamer || loadStreamer())).open(b); } catch (e) {
+      streamer = null; // a dropped connection: the next press tries again
+      toast('Streamer Mode did not load. Check your connection and try again.');
+    }
+  });
 
   applyLink(false); // a share link's region and event, before the first drawing
   syncControls();

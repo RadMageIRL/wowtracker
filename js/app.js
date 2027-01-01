@@ -107,6 +107,15 @@
   // A dataset date ("2026-10-27") shown as a calendar date, the same in every time zone.
   const isoDay = (iso) => new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
 
+  // Something known only by date (w.days): its dates, and never the instants the engine keeps for it.
+  const dayText = (iso) => new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
+  const dayFrom = (w) => dayText(w.days.from), dayTo = (w) => dayText(w.days.to);
+  const daySpan = (w) => `${dayFrom(w)} to ${dayTo(w)}`;
+  const shortDay = (iso) => new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
+  const NO_HOUR = 'hour not known';
+  /** When a window starts, for its reader: the moment, or the day when that is all anybody knows. */
+  const startText = (w) => (w.days ? dayFrom(w) : at(w.start, 'full'));
+
   // ---- Which events show ----
 
   // Search narrows what the filters show. It is not saved: categories, stars and hiding stay as saved.
@@ -116,7 +125,7 @@
     const c = CATEGORY.get(e.category);
     // Window names (a Timewalking expansion) and rotation names (a Curse Surge location) find the event too.
     const windowNames = Object.values(e.schedules || {}).flatMap((s) => (!s ? [] : s.windows ? s.windows.map((w) => w.name).filter(Boolean) : s.names ? s.names.list : []));
-    return [e.id, Search.index([e.name, ...(e.aliases || []), ...windowNames, e.zone || '', c.name, c.short || ''])];
+    return [e.id, Search.index([e.name, ...(e.aliases || []), ...windowNames, e.zone || '', c.name, c.short || '', e.label || ''])];
   }));
   const found = (e) => Search.matches(SEARCH_INDEX.get(e.id), query);
 
@@ -132,8 +141,11 @@
   }
   /** [from, to) of the quick time filter at now, or null when none is on. */
   const scopeRange = (now) => (!quick.scope ? null : quick.scope === 'today' ? S.dayRange(now, formats().zone) : S.weekRange(weekRule(), now));
-  const inScope = (w, range) => !range || (w.end > range[0] && w.start < range[1]);
-  const occursIn = (e, range) => { const s = S.scheduleFor(e, region()); return Boolean(s && S.windows(s, range[0], range[1]).length); };
+  // Known only by date, it is part of Today from the day it changes, when it may begin. A reset week ends on such a
+  // day, and what begins then is the next week's.
+  const opens = (w) => (w.days && quick.scope === 'today' ? w.days.opens : w.start);
+  const inScope = (w, range) => !range || ((w.end > range[0] || w.start >= range[0]) && opens(w) < range[1]);
+  const occursIn = (e, range) => { const s = S.scheduleFor(e, region()); return Boolean(s && S.windows(s, range[0], range[1] + 2 * S.DAY).some((w) => inScope(w, range))); };
   /** Anything narrowing the lists beyond the saved categories and hidden events. */
   const narrowed = () => Boolean(query || quick.scope || quick.holidays);
 
@@ -181,7 +193,7 @@
   }
 
   function badges(e) {
-    return [h('span', { class: 'badge cat', text: CATEGORY.get(e.category).short || CATEGORY.get(e.category).name }), predictedBadge(statusFor(e))];
+    return [h('span', { class: 'badge cat', text: e.label || CATEGORY.get(e.category).short || CATEGORY.get(e.category).name }), predictedBadge(statusFor(e))];
   }
 
   function star(e, key) {
@@ -204,7 +216,7 @@
 
   /** "Oct 18 - Nov 1" in the display zone; one date when it starts and ends the same day. */
   function span(start, end) {
-    const last = end - 1;
+    const last = Math.max(start, end - 1);
     const z = formats().zone;
     return S.dayKey(start, z) === S.dayKey(last, z) ? at(start, 'wdate') : `${at(start, 'date')} - ${at(last, 'date')}`;
   }
@@ -294,7 +306,8 @@
    * Something that repeats every hour or so is only picked when it is starred.
    */
   function nextImportant(list, now) {
-    const next = S.nextOf(list, region(), now, HORIZON_MS);
+    // The top counts down, so what is known only by date is never its event.
+    const next = S.nextOf(list, region(), now, HORIZON_MS).filter((i) => !i.days);
     return next.find((i) => prefs.starred.includes(i.event.id)) || next.find((i) => !isFrequent(i.event)) || null;
   }
 
@@ -320,9 +333,10 @@
       h('div', { class: 'badges' }, badges(e)),
       h('p', { class: 'where', text: whereOf(e) }),
       h('p', { class: 'countdown' },
-        h('span', { class: 'big', 'data-until': item.end, 'data-prefix': 'Ends in ' }, 'Ends in ' + S.duration(item.end - now)),
-        h('span', { class: 'since' }, ` · ${span(item.start, item.end)}`)),
-      h('p', { class: 'note' }, `Started ${at(item.start, 'full')}, ends ${at(item.end, 'full')}`, utcToo(item.start, 'full') ? ` (${utcToo(item.start, 'full')} to ${utcToo(item.end, 'full')})` : '', '.'),
+        item.days ? h('span', { class: 'big', text: `Until ${dayTo(item)}` })
+          : h('span', { class: 'big', 'data-until': item.end, 'data-prefix': 'Ends in ' }, 'Ends in ' + S.duration(item.end - now)),
+        h('span', { class: 'since' }, item.days ? ` · ${NO_HOUR}` : ` · ${span(item.start, item.end)}`)),
+      item.days ? h('p', { class: 'note', text: `Started ${dayFrom(item)}. The hour it changes is not published and has not been seen, so there is no countdown.` }) : h('p', { class: 'note' }, `Started ${at(item.start, 'full')}, ends ${at(item.end, 'full')}`, utcToo(item.start, 'full') ? ` (${utcToo(item.start, 'full')} to ${utcToo(item.end, 'full')})` : '', '.'),
       e.note ? h('p', { class: 'note', text: e.note }) : null,
       sourceLine(e),
       actions(e, key));
@@ -335,12 +349,12 @@
     const long = item.end - item.start >= S.DAY;
     return h('li', { class: 'row', 'data-cat': e.category, 'data-id': e.id, 'data-start': item.start },
       h('div', { class: 'when' },
-        h('span', { class: 't', text: at(item.start, 'time') }),
-        utcToo(item.start, 'time') ? h('span', { class: 'utc', text: utcToo(item.start, 'time') }) : null,
-        h('span', { class: 'in', 'data-until': item.start, 'data-prefix': 'in ' }, 'in ' + S.duration(item.start - now))),
+        h('span', { class: 't', text: item.days ? 'Hour not known' : at(item.start, 'time') }),
+        item.days ? null : utcToo(item.start, 'time') ? h('span', { class: 'utc', text: utcToo(item.start, 'time') }) : null,
+        item.days ? h('span', { class: 'in', text: dayFrom(item) }) : h('span', { class: 'in', 'data-until': item.start, 'data-prefix': 'in ' }, 'in ' + S.duration(item.start - now))),
       h('div', { class: 'what' },
         h('div', { class: 'line1' }, star(e, key), nameButton(item, key), badges(e)),
-        h('div', { class: 'line2', text: [e.zone, long ? `runs ${span(item.start, item.end)}` : `${Math.round((item.end - item.start) / S.MIN)} min`, repeatText(e)].filter(Boolean).join(' · ') }),
+        h('div', { class: 'line2', text: [e.zone, item.moment ? 'from then on' : item.days ? `runs ${daySpan(item)}` : long ? `runs ${span(item.start, item.end)}` : `${Math.round((item.end - item.start) / S.MIN)} min`, repeatText(e)].filter(Boolean).join(' · ') }),
         e.note ? h('p', { class: 'note', text: e.note }) : null),
       actions(e, key));
   }
@@ -348,9 +362,11 @@
   function rowsWithDays(items, now) {
     const out = [], z = formats().zone;
     let lastDay = S.dayKey(now, z);
-    for (const it of items) {
-      const day = S.dayKey(it.start, z);
-      if (day !== lastDay) { out.push(h('li', { class: 'day-sep', text: S.dayLabel(it.start, now, z) })); lastDay = day; }
+    // What is known only by date stands first under that date, read as a date and not as an instant.
+    const when = (it) => { if (!it.days) return it.start; const [y, mo, d] = it.days.from.split('-').map(Number); return Math.max(S.wallToUtc(z, y, mo, d, 0, 0), S.dayRange(now, z)[0]); };
+    for (const it of items.slice().sort((a, b) => when(a) - when(b))) {
+      const day = S.dayKey(when(it), z);
+      if (day !== lastDay) { out.push(h('li', { class: 'day-sep', text: S.dayLabel(when(it), now, z) })); lastDay = day; }
       out.push(row(it, now));
     }
     return out;
@@ -384,7 +400,7 @@
         if (found.length) items.push({ event: e, start: found[0].start, end: found[found.length - 1].end, repeats: true, at: (found.find((w) => w.end > now) || found[found.length - 1]).start });
         continue;
       }
-      for (const w of found) items.push({ event: e, start: w.start, end: w.end, name: w.name });
+      for (const w of found) items.push({ event: e, start: w.start, end: w.end, name: w.name, moment: w.moment, days: w.days });
     }
     // What runs all week first, then by start, name and id; the lines of hourly events last (js/schedule.js).
     const li = S.weekOrder(items, from, to).map((i) => {
@@ -392,7 +408,7 @@
       if (st.status === 'predicted') kinds.add(st.part === 'time' ? 'time' : 'all');
       // Dates on every instant: "Wed 5:00 AM to Wed 4:00 AM" once read as an hour backwards, not a week.
       const when = i.repeats ? `${repeatText(i.event)}${i.end < to ? `, until ${at(i.end, 'full')}` : ''}`
-        : S.weekSpanText(i, from, to, formats().zone, at);
+        : i.days ? `${daySpan(i)}, ${NO_HOUR}` : S.weekSpanText(i, from, to, formats().zone, at);
       // "On now" only in the week that holds now: next week's column lists what carries on into it, not what is on.
       const live = !i.repeats && i.start <= now && now < i.end && from <= now && now < to;
       return h('li', { 'data-cat': i.event.category, 'data-id': i.event.id },
@@ -436,7 +452,7 @@
       if (!s) continue;
       // Something that repeats every hour or so would flood the agenda; it lives in Coming up.
       if (isFrequent(e)) continue;
-      for (const w of S.windows(s, now, until)) if (inScope(w, range)) items.push({ event: e, start: w.start, end: w.end, name: w.name });
+      for (const w of S.windows(s, now, until)) if (inScope(w, range)) items.push({ event: e, start: w.start, end: w.end, name: w.name, days: w.days });
     }
     items.sort((a, b) => a.start - b.start || a.event.name.localeCompare(b.event.name));
     // Every month from this one to the end of the data (or of Today or This week), so a month with nothing known still shows.
@@ -447,7 +463,7 @@
       months.push({ key: `${y}-${String(mo).padStart(2, '0')}`, label: at(Math.max(start, now), 'month'), end, items: [] });
     }
     for (const i of items) {
-      const k = S.dayKey(Math.max(i.start, now), z).slice(0, 7);
+      const today = S.dayKey(now, z), k = (i.days ? (i.days.from > today ? i.days.from : today) : S.dayKey(Math.max(i.start, now), z)).slice(0, 7);
       const m = months.find((x) => x.key === k);
       if (m) m.items.push(i);
     }
@@ -458,10 +474,10 @@
       m.items.length ? h('ol', { class: 'agenda' }, m.items.map((i) => {
         const live = i.start <= now && now < i.end;
         return h('li', { class: live ? 'is-now' : null, 'data-cat': i.event.category, 'data-id': i.event.id },
-          h('span', { class: 'dates', text: span(i.start, i.end) }),
+          h('span', { class: 'dates', text: i.days ? `${shortDay(i.days.from)} - ${shortDay(i.days.to)}` : span(i.start, i.end) }),
           h('span', { class: 'what' },
             nameButton(i, `cal:${i.event.id}:${i.start}`), badges(i.event),
-            h('span', { class: 'sub', text: live ? `on now, ends ${at(i.end, 'full')}` : `starts ${at(i.start, 'full')}` })));
+            h('span', { class: 'sub', text: i.days ? `${live ? `on now, until ${dayTo(i)}` : `starts ${dayFrom(i)}`}, ${NO_HOUR}` : live ? `on now, ends ${at(i.end, 'full')}` : `starts ${at(i.start, 'full')}` })));
       })) : null));
   }
 
@@ -782,7 +798,8 @@
       return s.periodMin < 1440 ? `${len}, ${repeatTextFor(s)}` : `${len}, once every ${lengthText(s.periodMin * S.MIN)}`;
     }
     if (s.type === 'monthlyNth') return `${lengthText(s.durationMin * S.MIN)}, from the ${ORDINAL[s.n] || `${s.n}th`} ${S.WEEKDAYS[s.weekday]} of each month at ${s.time} (${s.zone})`;
-    return w ? lengthText(w.end - w.start) : null;
+    if (w && w.days) return `About ${lengthText(Date.parse(w.days.to) - Date.parse(w.days.from))}, from one change to the next`;
+    return w ? (w.moment ? 'From then on. Blizzard has named no end.' : lengthText(w.end - w.start)) : null;
   }
   const repeatTextFor = (s) => (s.periodMin === 60 ? 'every hour' : s.periodMin % 60 === 0 ? `every ${s.periodMin / 60} hours` : `every ${s.periodMin} minutes`);
 
@@ -817,10 +834,13 @@
     if (!w) return null;
     const live = w.start <= now && now < w.end;
     const utc = (ms) => utcToo(ms, 'full');
+    // Dates only: no countdown, because nobody has published or seen the hour.
+    if (w.days) return [live ? [h('strong', { text: 'On now' }), ', until '] : w.start > now ? 'Starts ' : 'Until ', live || w.start <= now ? dayTo(w) : `${dayFrom(w)}, until ${dayTo(w)}`, `. The hour is not known.`].flat();
+    if (w.moment && w.start <= now) return [h('strong', { text: 'Live' }), ' since ', at(w.start, 'full'), utc(w.start) ? ` (${utc(w.start)})` : ''];
     return live
       ? [h('strong', { text: 'On now' }), ', ends ', at(w.end, 'full'), utc(w.end) ? ` (${utc(w.end)})` : '', ' · ', h('span', { 'data-until': w.end, 'data-prefix': 'ends in ' }, 'ends in ' + S.duration(w.end - now))]
       : w.start > now
-        ? ['Starts ', at(w.start, 'full'), utc(w.start) ? ` (${utc(w.start)})` : '', ', ends ', at(w.end, 'full'), ' · ', h('span', { 'data-until': w.start, 'data-prefix': 'in ' }, 'in ' + S.duration(w.start - now))]
+        ? ['Starts ', at(w.start, 'full'), utc(w.start) ? ` (${utc(w.start)})` : '', w.moment ? '' : `, ends ${at(w.end, 'full')}`, ' · ', h('span', { 'data-until': w.start, 'data-prefix': 'in ' }, 'in ' + S.duration(w.start - now))]
         : ['Ended ', at(w.end, 'full')];
   }
 
@@ -844,12 +864,12 @@
     if (!e) return null;
     const now = nowMs(), r = region(), s = S.scheduleFor(e, r), st = statusFor(e), key = `details:${e.id}`;
     const w = occurrence(s, detailsOpen.at, now);
-    const later = s && w ? S.windows(s, w.end, now + HORIZON_MS).filter((x) => x.start >= w.end).slice(0, 3) : [];
+    const later = s && w ? S.windows(s, w.end, now + HORIZON_MS).filter((x) => x.start >= w.end && x.start > w.start).slice(0, 3) : [];
     const other = DATA.regions.find((x) => x.id !== r);
     const os = other && S.scheduleFor(e, other.id), ow = counterpart(os, w, now);
     const row = (label, ...value) => (value.flat().filter((v) => v !== null && v !== '').length ? [h('dt', { text: label }), h('dd', {}, ...value.flat())] : []);
     const name = w && w.name ? w.name : e.name, isHidden = prefs.hidden.includes(e.id);
-    detailsOpen.shown = w ? w.start : null; // the occurrence on screen, for Copy link
+    detailsOpen.shown = w && !w.days ? w.start : null; // the occurrence on screen, for Copy link
     // The details stay with the occurrence they opened on: when it ends they say so, they do not move on to another.
     if (w) detailsOpen.at = w.start;
     detailsNext = S.nextBoundary([w, ow], now); detailsZone = upcomingZone();
@@ -864,29 +884,29 @@
         row('Region', REGION.get(r).name, ` (${REGION.get(r).realms})`),
         // A rotation is at another place in the other region at the same time: name it.
         ow && other ? row(other.name, ow.name && ow.name !== name ? `${ow.name.startsWith(`${e.name}: `) ? ow.name.slice(e.name.length + 2) : ow.name}: ` : '',
-          ow.start > now ? `Starts ${at(ow.start, 'full')}` : ow.end > now ? `On now, ends ${at(ow.end, 'full')}` : `Ended ${at(ow.end, 'full')}`,
+          ow.days ? `${ow.start > now ? 'Starts' : 'On now, since'} ${dayFrom(ow)}, hour not known` : ow.start > now ? `Starts ${at(ow.start, 'full')}` : ow.moment ? `Live since ${at(ow.start, 'full')}` : ow.end > now ? `On now, ends ${at(ow.end, 'full')}` : `Ended ${at(ow.end, 'full')}`,
           os.status === 'predicted' ? (os.part === 'time' ? ' (Predicted time)' : ' (Predicted)') : e.status === 'predicted' ? ' (Predicted)' : '') : [],
-        row('Where', whereOf(e)),
+        row('Where', e.live && !e.zone ? null : whereOf(e)),
         row('Repeats', e.repeats || null),
         row('In turn', rotationText(e, s, w)),
         row('About', e.note || null),
         row('Later', later.length ? h('ul', { class: 'details-later' }, later.map((x) => h('li', {}, x.name && x.name !== name ? `${x.name}: ` : '',
-          x.end - x.start < S.DAY ? at(x.start, 'full') : [span(x.start, x.end), ` (starts ${at(x.start, 'full')})`]))) : null),
+          x.days ? daySpan(x) : x.end - x.start < S.DAY ? at(x.start, 'full') : [span(x.start, x.end), ` (starts ${at(x.start, 'full')})`]))) : null),
         row('How sure', confidence(e, st)),
-        row('Data', CE.endedFor(e, r, now) ? null : coverage(e)),
+        row('Data', e.live || CE.endedFor(e, r, now) ? null : coverage(e)),
         row('Sources', h('ul', { class: 'details-sources' }, e.sources.map((src) => h('li', {},
           h('a', { href: src.url, target: '_blank', rel: 'noopener noreferrer' }, src.publisher, h('span', { class: 'sr-only', text: ' (opens a new tab)' })),
           ` · ${KIND[src.kind] || src.kind}`))), h('span', { class: 'details-checked', text: `Checked ${isoDay(e.lastVerified)}.` }))),
       h('div', { class: 'details-actions' }, star(e, key), h('span', { class: 'star-label', text: prefs.starred.includes(e.id) ? 'Starred' : 'Star' }),
-        w ? h('button', { type: 'button', class: 'btn small', 'data-ics': e.id, 'data-start': w.start, 'aria-label': `Add ${name} on ${at(w.start, 'full')} to your calendar (downloads a calendar file)`, text: 'Add to calendar' }) : null,
-        h('button', { type: 'button', class: 'btn small', id: 'details-link', 'aria-label': `Copy a link to ${name}${w ? ` on ${at(w.start, 'full')}` : ''}`, text: 'Copy link' }),
+        w ? h('button', { type: 'button', class: 'btn small', 'data-ics': e.id, 'data-start': w.start, 'aria-label': `Add ${name} on ${startText(w)} to your calendar (downloads a calendar file)`, text: 'Add to calendar' }) : null,
+        h('button', { type: 'button', class: 'btn small', id: 'details-link', 'aria-label': `Copy a link to ${name}${w && !w.days ? ` on ${at(w.start, 'full')}` : ''}`, text: 'Copy link' }),
         e.link ? h('a', { class: 'btn small', href: e.link.url, target: '_blank', rel: 'noopener noreferrer', text: e.link.label }, h('span', { class: 'sr-only', text: ' (opens a new tab)' })) : null,
         isHidden ? h('button', { type: 'button', class: 'btn small', 'data-unhide': e.id, 'aria-label': `Show ${e.name} again`, text: 'Show again' })
           : h('button', { type: 'button', class: 'btn small', 'data-hide': e.id, 'data-fkey': `${key}:hide`, 'aria-label': `Hide ${e.name}`, text: 'Hide' })),
       // What Copy link did, and the link itself to copy by hand where the browser refuses the clipboard.
       h('p', { class: 'details-status', id: 'details-status', role: 'status' }),
       h('input', { type: 'text', class: 'details-link-field', id: 'details-link-field', readonly: true, hidden: true, spellcheck: 'false', autocomplete: 'off', 'aria-label': 'Link to this event' })].filter(Boolean);
-    return { e, name, nodes, phase: S.phase(w, now) };
+    return { e, name, nodes, phase: w && w.days ? 'dated' : S.phase(w, now) }; // what has no hour is never announced as starting or ending
   }
 
   function renderDetails() {
@@ -1010,7 +1030,7 @@
     // The occurrence the link names, if the schedule still has it and it has not ended; else the event now or next, and why.
     const now = nowMs(), s = S.scheduleFor(e, region());
     const named = link.start !== null && s ? S.windows(s, link.start, link.start + 1).find((x) => x.start === link.start) : null;
-    const usable = Boolean(named && named.end > now);
+    const usable = Boolean(named && (named.moment || named.end > now));
     const notes = [];
     if (link.start !== null && !usable) {
       notes.push(`This link was made for ${at(link.start, 'full')}, which ${named ? 'has ended' : 'is not in the schedule now (it may have moved)'}.${occurrence(s, NaN, now) ? ' Shown here: what is on now or comes next.' : ''}`);
@@ -1074,8 +1094,7 @@
   const regionSlug = () => REGION.get(region()).name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   // Whether this edition has an event that is predicted as a whole (not only its start time) and can go in a bulk file.
-  // WoW: Forever has none: each of its times is "Predicted time", always exported, so the choice to leave predicted
-  // events out would do nothing there and is not offered.
+  // Where there is none (every time is "Predicted time", always exported), the choice to leave them out is not offered.
   const HAS_PREDICTED = EVENTS.some((e) => DATA.regions.some(({ id }) => {
     const s = S.scheduleFor(e, id);
     if (!s || (s.type === 'every' && s.periodMin < 1440)) return false;
@@ -1132,7 +1151,7 @@
     const e = BY_ID.get(id), s = e && S.scheduleFor(e, region());
     const w = s && S.windows(s, startMs, startMs + 1).find((x) => x.start === startMs);
     if (!w) { toast('That time is no longer in the schedule.'); return; }
-    saveIcs(`${FILE_PREFIX}-${e.id}-${fileDay(w.start)}.ics`, calendarName(), [icsEntry(e, w)]);
+    saveIcs(`${FILE_PREFIX}-${e.id}-${w.days ? w.days.from : fileDay(w.start)}.ics`, calendarName(), [icsEntry(e, w)]);
   }
 
   // ---- Calendar subscription: the feed of this edition and region, at its canonical address (js/calendar-entry.js) ----
@@ -1298,6 +1317,7 @@
   const UP_STATE = {
     on: 'On', due: 'On: its time has come', off: 'Off: reminders are off', hidden: 'Off: the event is hidden',
     hourly: 'Off: it repeats every hour or more often (tick that box above)', none: 'No reminder',
+    untimed: 'No reminder: the hour it starts is not known',
   };
   const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
   const upcomingZone = () => `${formats().local}|${formats().zone}`;
@@ -1338,7 +1358,7 @@
       setText(li.querySelector('.up-name strong'), `${r.name}${predictedLabel(statusFor(e))}`);
       setText(li.querySelector('.up-where'), where);
       setText(li.querySelector('.up-when'), r.start === null ? CE.endedFor(e, region(), now) || 'Nothing more of it is scheduled in this region.'
-        : `Starts ${at(r.start, 'full')} · Reminder ${at(r.trigger, 'full')} (${Rem.leadText(r.lead)} before)`);
+        : r.days ? `Starts ${dayFrom(r)}, ${NO_HOUR}` : `Starts ${at(r.start, 'full')} · Reminder ${at(r.trigger, 'full')} (${Rem.leadText(r.lead)} before)`);
       setText(li.querySelector('.up-state'), UP_STATE[r.state]);
       // The choices are written again only when they differ (the setting changed, or the region made the event hourly).
       const options = [['', `as set above (${Rem.leadText(rem.lead)} before)`], ...Rem.choices(r.frequent).map((m) => [String(m), `${Rem.leadText(m)} before`])];
@@ -1348,6 +1368,7 @@
         select.setAttribute('data-options', key);
       }
       if (select.value !== value) select.value = value;
+      if (select.disabled !== Boolean(r.days)) select.disabled = Boolean(r.days); // no hour, nothing to be reminded ahead of
       return li;
     });
     for (const li of old.values()) li.remove();
@@ -1793,9 +1814,12 @@
     const head = `Schedule data r${m.datasetRevision}, reviewed ${isoDay(m.reviewedOn)} for patch ${m.patch} (game build ${m.clientBuild}), covering dates through ${isoDay(m.coversUntil)}. `;
     // An edition whose regions read the game's calendar on a server clock says which clock, and how sure that is.
     const clocks = DATA.regions.filter((x) => x.serverZone && x.serverZone.name);
+    // What is known only by date, and a launch Blizzard gave itself, do not rest on that clock.
+    const byDate = EVENTS.filter((e) => Object.values(e.schedules).every((s) => s.type === 'days')), launched = EVENTS.filter((e) => e.live);
+    const named = (label, list) => (list.length ? ` ${label}: ${list.map((e) => e.name).join(', ')}.` : '');
     $('about-data').textContent = clocks.length
-      ? head + `${EVENTS.length} events, on the dates and hours of the game's own calendar data, which gives them in server time. This page reads that as ${clocks.map((x) => `${x.serverZone.name} (${x.name})`).join(' and ')}`
-        + `${clocks.every((x) => x.serverZone.status === 'predicted') ? ', from what players have seen; Blizzard has not said, so every time here is a Predicted time' : ''}. Each event says why, names its source and the date it was last checked.`
+      ? head + `${EVENTS.length} events, ${EVENTS.length - byDate.length - launched.length} of them on the dates and hours of the game's own calendar data, which gives them in server time. This page reads that as ${clocks.map((x) => `${x.serverZone.name} (${x.name})`).join(' and ')}`
+        + `${clocks.every((x) => x.serverZone.status === 'predicted') ? ', from what players have seen; Blizzard has not said, so each of those is a Predicted time' : ''}.${named('Known only by date, with no hour', byDate)}${named('From Blizzard, to the minute', launched)} Each event says why, names its source and the date it was last checked.`
       : head + `${EVENTS.length} events: ${EVENTS.length - predicted} confirmed and ${predicted} predicted. For ${eu} of the confirmed ones the start time on European realms is predicted${us ? `, and for ${us} the start time on the Americas' realms` : ''}. Each one names its source and the date it was last checked.`;
     if (!RETAIL) $('about-intro').textContent = `A ${m.game} dashboard for scheduled events: what is in its scheduled window now and what starts next, in your local time. ${resetsKnownIn(DATA) ? '' : knownReset(resets().weekly) ? 'Its daily reset time is not published, so this page does not count down to it.' : 'Its daily and weekly reset times are not published, so this page does not count down to them.'}`.trim();
     $('untracked').textContent = DATA.untracked.length

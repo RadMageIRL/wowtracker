@@ -258,7 +258,8 @@ function confidence(e, s) {
 /**
  * Each event's published windows in [fromMs, its category's knownUntil) against the windows its cited rows give
  * in the snapshot. A published window matches an occurrence that has its start and end, either the whole span
- * or one phase. Also: how far the client data reaches for the event, and rows no event cites.
+ * or one phase. An event known only by date (a loop whose hour nobody has seen) matches on the two dates, as the
+ * region's server clock has them. Also: how far the client data reaches for the event, and rows no event cites.
  */
 export function impact(snapshot, source, fromMs) {
   const zones = zonesFor(source);
@@ -273,13 +274,15 @@ export function impact(snapshot, source, fromMs) {
     for (const r of REGIONS) {
       const s = e.schedules ? e.schedules[r] : null;
       const known = Date.parse(cat.get(e.category).knownUntil[r]);
-      const published = s ? S.windows(s, fromMs, known).filter((w) => w.start >= fromMs && w.start < known) : [];
-      const occ = all.filter((o) => o.region === r && rows.includes(o.holidayId));
+      const dated = Boolean(s && s.type === 'days'), opens = (w) => (w.days ? w.days.opens : w.start);
+      const published = s ? S.windows(s, fromMs, known).filter((w) => opens(w) >= fromMs && opens(w) < known) : [];
+      const occ = (dated ? occurrences(snapshot, zones, fromMs, far, { looping: true }) : all).filter((o) => o.region === r && rows.includes(o.holidayId));
+      const sameDays = (o, w) => S.dayKey(o.start, zones[r].zone) === w.days.from && S.dayKey(o.end, zones[r].zone) === w.days.to;
       const expected = occ.filter((o) => o.start < known);
       const matched = new Set(), notInClient = [], phaseOf = [];
       for (const w of published) {
-        const hit = expected.find((o) => !matched.has(o) && ((o.start === w.start && o.end === w.end) || o.phases.some(([a, b]) => a === w.start && b === w.end)));
-        if (hit) { matched.add(hit); if (!(hit.start === w.start && hit.end === w.end)) phaseOf.push(hit.phases.findIndex(([a, b]) => a === w.start && b === w.end) + 1); }
+        const hit = expected.find((o) => !matched.has(o) && (w.days ? sameDays(o, w) : (o.start === w.start && o.end === w.end) || o.phases.some(([a, b]) => a === w.start && b === w.end)));
+        if (hit) { matched.add(hit); if (!w.days && !(hit.start === w.start && hit.end === w.end)) phaseOf.push(hit.phases.findIndex(([a, b]) => a === w.start && b === w.end) + 1); }
         else notInClient.push(w);
       }
       const notPublished = expected.filter((o) => !matched.has(o));

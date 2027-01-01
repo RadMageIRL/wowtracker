@@ -28,7 +28,8 @@ export function coverage(src, now, { warnDays = 30 } = {}) {
     for (const r of src.regions.map((x) => x.id)) {
       const until = Date.parse(c.knownUntil[r]), daysLeft = Math.floor((until - now) / DAY);
       // The last window: of a repeating schedule only its last two days are looked at, which hold at least one.
-      const ends = events.map((e) => e.schedules[r]).filter(Boolean).flatMap((s) => (s.type === 'dates' ? s.windows.map((w) => Date.parse(w.end))
+      const ends = events.map((e) => e.schedules[r]).filter(Boolean).flatMap((s) => (s.type === 'dates' ? s.windows.map((w) => Date.parse(w.end || w.start))
+        : s.type === 'days' ? s.windows.map((w) => Date.parse(`${w.to}T00:00:00Z`))
         : S.windows(s, (s.type === 'every' ? Date.parse(s.until) - Math.max(2 * DAY, 2 * s.periodMin * 60000) : until - 62 * DAY), Date.parse(s.until)).map((w) => w.end)));
       out.push({ category: c.id, name: c.name, region: r, until, daysLeft, state: until <= now ? 'ended' : daysLeft < warnDays ? 'soon' : 'ok',
         lastEnd: ends.length ? Math.max(...ends) : null, events: events.length, oldestCheck: checked[0] || null, newestCheck: checked[checked.length - 1] || null, gap: c.gap });

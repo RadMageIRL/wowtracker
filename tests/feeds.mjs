@@ -94,10 +94,11 @@ export function feedTests(test) {
       for (const e of data.events) {
         const s = e.schedules[f.region];
         if (!s || (s.type === 'every' && s.periodMin < 1440)) continue;
-        for (const w of S.windows(s, from, to)) want.push(`${Ics.stamp(w.start)} ${Ics.stamp(w.end)} ${feedUid(Ics.uidInput(e.id, f.region, w.start, f.edition))}`);
+        for (const w of S.windows(s, from, to)) if (!w.days) want.push(`${Ics.stamp(w.start)} ${w.moment ? 'no end' : Ics.stamp(w.end)} ${feedUid(Ics.uidInput(e.id, f.region, w.start, f.edition))}`);
       }
-      const got = events(committed(f.file)).filter((x) => x.DTSTART).map((x) => `${x.DTSTART} ${x.DTEND} ${x.UID}`);
+      const got = events(committed(f.file)).filter((x) => x.DTSTART).map((x) => `${x.DTSTART} ${x.DTEND || 'no end'} ${x.UID}`);
       assert.deepEqual(got.sort(), want.sort(), f.file);
+      assert.deepEqual(got.filter((x) => x.includes('no end')).length, f.edition === 'forever' ? 1 : 0, `${f.file}: only the Hardcore launch has no end`);
       assert.ok(got.length >= 30, `${f.file}: ${got.length} entries`);
       assert.ok(!/SUMMARY:(Aqir Invasion|Curse Surge|Daily reset|Weekly reset|Trading Post)/.test(committed(f.file)), `${f.file}: no hourly event, no reset`);
     }
@@ -121,10 +122,22 @@ export function feedTests(test) {
     assert.match(plain(markers[1].DESCRIPTION), /^Holidays, Darkmoon Faire, Small events: Known through Mar 31, 2027\. After that: not known yet \([^\n]+\)\.\nThis calendar gains entries/, 'one sentence for categories that stop alike');
     // Europe's limits are its own reset's; Forever's whole year ends on one day.
     assert.deepEqual(events(committed('calendar/retail-europe.ics')).filter((x) => x['DTSTART;VALUE=DATE']).map((x) => x['DTSTART;VALUE=DATE']), ['20261202', '20270401', '20270407']);
-    for (const f of FEEDS.slice(2)) assert.deepEqual(events(committed(f.file)).filter((x) => x['DTSTART;VALUE=DATE']).map((x) => x['DTSTART;VALUE=DATE']), ['20271108'], f.file);
+    for (const f of FEEDS.slice(2)) assert.deepEqual(events(committed(f.file)).filter((x) => x['DTSTART;VALUE=DATE'] && plain(x.SUMMARY).startsWith('Not known yet')).map((x) => x['DTSTART;VALUE=DATE']), ['20271108'], f.file);
   });
 
-  test('predicted times say so in the title, as tentative, and first in the description; every WoW: Forever time is "Predicted time"', () => {
+  test('what is known only by date is whole days in a feed, every week once, one after another, with no time in them, tentative, and the reason in words', () => {
+    for (const f of FEEDS.slice(2)) {
+      const text = committed(f.file), got = events(text).filter((x) => plain(x.SUMMARY).startsWith('Call to Arms'));
+      const weeks = PAGES.forever.events.find((e) => e.id === 'call-to-arms').schedules[f.region].windows.filter((w) => w.to > '2026-12-18');
+      assert.deepEqual(got.map((x) => [x['DTSTART;VALUE=DATE'], x['DTEND;VALUE=DATE'], plain(x.SUMMARY), x.DTSTART, x.DTEND, x.STATUS]),
+        weeks.map((w) => [w.from.replace(/-/g, ''), w.to.replace(/-/g, ''), `${w.name} (Predicted)`, undefined, undefined, 'TENTATIVE']), f.file);
+      assert.deepEqual(got.map((x) => x.UID), weeks.map((w) => feedUid(`forever|call-to-arms|${f.region}|${w.from}`)), 'named by its date, never by an instant');
+      for (const x of got) { assert.match(plain(x.DESCRIPTION), /\nWhole days, because the hour it changes is not known: it starts on Tuesday, /); assert.doesNotMatch(plain(x.DESCRIPTION), /Server time:/); }
+    }
+    assert.match(plain(events(committed('calendar/forever-europe.ics')).find((x) => x['DTSTART;VALUE=DATE'] === '20270105').DESCRIPTION), /starts on Tuesday, January 5 and gives way on Tuesday, January 12\./);
+  });
+
+  test('predicted times say so in the title, as tentative, and first in the description; every WoW: Forever time from the game\'s calendar is "Predicted time"', () => {
     for (const f of FEEDS) {
       const got = events(committed(f.file)).filter((x) => x.DTSTART);
       for (const x of got) {
@@ -132,7 +145,7 @@ export function feedTests(test) {
         assert.equal(x.STATUS, p ? 'TENTATIVE' : 'CONFIRMED', x.SUMMARY);
         assert.ok(plain(x.DESCRIPTION).startsWith(p ? `${p[1]}:` : 'Confirmed:'), x.SUMMARY);
       }
-      if (f.edition === 'forever') assert.ok(got.every((x) => x.SUMMARY.endsWith(' (Predicted time)')), f.file);
+      if (f.edition === 'forever') assert.deepEqual(got.filter((x) => !x.SUMMARY.endsWith(' (Predicted time)')).map((x) => [plain(x.SUMMARY), x.DTSTART, x.STATUS]), [['Hardcore Ruleset goes live', '20270204T230000Z', 'CONFIRMED']], f.file);
     }
     const eu = events(committed('calendar/retail-europe.ics')).map((x) => plain(x.SUMMARY));
     assert.ok(eu.includes('Lunar Festival (Predicted time)') && eu.includes('Delves Bonus Event'), eu.join(' | '));

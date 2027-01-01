@@ -63,12 +63,12 @@ export function feedText(data, edition, region, { base = CONFIG.shareUrl } = {})
     const s = S.scheduleFor(e, region);
     if (!s || CE.isFrequent(s)) continue;
     const c = category.get(e.category);
-    followed.add(c.id);
+    if (!e.live) followed.add(c.id); // a launch is one moment: it says nothing about how far a category is known
     const limit = limitOf(c);
     for (const w of S.windows(s, from, to)) {
       if (!(w.start < limit)) continue; // past what the data knows in this region: never an entry
       const x = CE.entry({ event: e, window: w, region, data, edition: edition.id, pageUrl: base, coverage: CE.coverageText(c, region, WORDS), form: 'feed' });
-      entries.push(Object.assign(x, { uid: feedUid(Ics.uidInput(e.id, region, w.start, edition.id)), stampMs: reviewed }));
+      entries.push(Object.assign(x, { uid: feedUid(Ics.uidInput(e.id, region, CE.startKey(w), edition.id)), stampMs: reviewed }));
     }
   }
 

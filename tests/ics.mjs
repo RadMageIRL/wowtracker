@@ -121,6 +121,16 @@ export function icsTests(test) {
     assert.deepEqual(write('arena-skirmish-bonus', 'us', '2026-11-01T00:00:00Z', '2026-11-30T00:00:00Z'), ['20261110T150000Z 20261117T140000Z']);
     assert.deepEqual(write('arena-skirmish-bonus', 'eu', '2026-11-01T00:00:00Z', '2026-11-30T00:00:00Z'), ['20261111T040000Z 20261118T030000Z']);
   });
+  test('a moment is written with a start and no end, as RFC 5545 (3.6.1) has it; it cannot have an end or be a whole day, and nothing else may leave its end out', () => {
+    const t = Date.parse('2027-02-04T23:00:00Z'), one = { uid: 'c'.repeat(32), start: t, end: t, moment: true, summary: 'Launch' };
+    const make = (o) => Ics.calendar({ name: 'x', stampMs: 0, events: [Object.assign({}, one, o)] });
+    assert.match(make({}), /DTSTART:20270204T230000Z\r\nSUMMARY:Launch/);
+    assert.doesNotMatch(make({}), /DTEND|DURATION/);
+    assert.throws(() => make({ end: t + 1 }), /ends before it starts/);
+    assert.throws(() => make({ start: Date.parse('2027-02-04T00:00:00Z'), end: Date.parse('2027-02-04T00:00:00Z'), allDay: true }), /ends before it starts/);
+    assert.throws(() => make({ moment: undefined }), /ends before it starts/);
+  });
+
   test('feed options: an entry\'s own DTSTAMP, whole-day dates only at midnight UTC, 32-digit UIDs, and the calendar lines a subscription needs; a download has none of them', () => {
     const plainFile = Ics.calendar({ stampMs: T, name: 'N', events: [ev()] });
     assert.ok(!/^(NAME|X-WR-CALDESC|REFRESH-INTERVAL|X-PUBLISHED-TTL|SOURCE)/m.test(plainFile), 'a download is as before');

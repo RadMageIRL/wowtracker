@@ -265,6 +265,23 @@ export function reminderTests(test) {
     assert.deepEqual(Rem.sanitizeLeads({ 'wow-anniversary': 60 }, without.map((e) => e.id)), {});
   });
 
+  test('Forever: Call to Arms never has a reminder, at any lead or moment of two weeks, and the list says its day; the Hardcore launch has one, at its exact moment less the lead', () => {
+    const args = (now, over = {}) => Object.assign({ events: FOREVER.events, region: 'us', now, settings: ON, leads: {}, starred: ['call-to-arms', 'hardcore-ruleset-launch'], hidden: [], engine: ENGINE, edition: 'forever' }, over);
+    for (const region of ['us', 'eu']) for (const lead of [60, 1440]) for (let now = t('2027-01-04T00:00:00Z'); now < t('2027-01-20T00:00:00Z'); now += 5 * 60000) {
+      assert.deepEqual(Rem.due(args(now, { region, leads: { 'call-to-arms': lead } })), [], `${region} ${lead} ${iso(now)}`);
+    }
+    const [first, second] = Rem.upcoming(args(t('2027-01-08T12:00:00Z')));
+    assert.deepEqual([first.event.id, first.state, iso(first.start), iso(first.trigger)], ['hardcore-ruleset-launch', 'on', '2027-02-04T23:00:00Z', '2027-02-04T22:45:00Z']);
+    assert.deepEqual([second.name, second.state, second.trigger, second.key, second.days.from], ['Call to Arms: Warsong Gulch', 'untimed', null, null, '2027-01-12']);
+    assert.equal(Rem.upcoming(args(t('2027-01-08T12:00:00Z'), { hidden: ['call-to-arms'] }))[1].state, 'hidden');
+    const at = t('2027-02-04T22:45:00Z');
+    assert.deepEqual(Rem.due(args(at - 1)), []);
+    assert.deepEqual(Rem.due(args(at)).map((x) => [x.key, x.name]), [['forever|us|hardcore-ruleset-launch|1801782000000|15', 'Hardcore Ruleset goes live']]);
+    assert.equal(1801782000000, t('2027-02-04T23:00:00Z'));
+    assert.deepEqual(Rem.due(args(t('2027-02-04T23:00:00Z'))), [], 'never after it');
+    assert.equal(Rem.upcoming(args(t('2027-02-05T00:00:00Z'))).find((r) => r.event.id === 'hardcore-ruleset-launch').state, 'none');
+  });
+
   test('upcoming reminders: the next start of each starred event with its reminder time, lead and state, soonest reminder first', () => {
     const now = t('2026-11-10T18:00:00Z');
     const up = (over = {}) => Rem.upcoming(Object.assign({ events: DATA.events, region: 'us', now, settings: ON, leads: {}, starred: ['darkmoon-faire', 'wow-anniversary', 'timewalking', 'world-boss-predaxas', 'aqir-invasion'], hidden: [], engine: ENGINE }, over));

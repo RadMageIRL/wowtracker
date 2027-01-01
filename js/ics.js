@@ -71,7 +71,7 @@
     if (typeof e.uid !== 'string' || !UID.test(e.uid)) throw new Error(`${where}: bad uid`);
     if (typeof e.summary !== 'string' || !e.summary.trim()) throw new Error(`${where}: no summary`);
     if (typeof e.start !== 'number' || !Number.isFinite(e.start) || typeof e.end !== 'number' || !Number.isFinite(e.end)) throw new Error(`${where}: start and end must be times`);
-    if (e.end <= e.start) throw new Error(`${where}: ends before it starts`);
+    if (e.moment ? e.end !== e.start || e.allDay : e.end <= e.start) throw new Error(`${where}: ends before it starts`);
     if (e.allDay && !(atMidnight(e.start) && atMidnight(e.end))) throw new Error(`${where}: a whole-day entry starts and ends at midnight UTC`);
     if (e.stampMs !== undefined) stamp(e.stampMs);
     if (e.url !== undefined && e.url !== null && !httpsUrl(e.url)) throw new Error(`${where}: url must be https`);
@@ -81,9 +81,9 @@
 
   /**
    * A whole calendar: { name, stampMs, events: [{ uid, start, end, summary, description?, location?,
-   * url?, tentative?, categories?, stampMs?, allDay? }], feed? }. Every event is checked first; one bad event
+   * url?, tentative?, categories?, stampMs?, allDay?, moment? }], feed? }. Every event is checked first; one bad event
    * refuses the file. An event's own stampMs is its DTSTAMP (a feed's are the data's, so the file is the same
-   * on every build); allDay writes its dates without times. feed: { description, source, refresh } adds what a
+   * on every build); allDay writes its dates without times; a moment has a start and no end (RFC 5545, 3.6.1). feed: { description, source, refresh } adds what a
    * subscription needs: the calendar's description (X-WR-CALDESC), NAME, its own address (SOURCE) and how often
    * to look again (REFRESH-INTERVAL, and X-PUBLISHED-TTL for Outlook). A download has none of these.
    */
@@ -105,7 +105,7 @@
       lines.push(`REFRESH-INTERVAL;VALUE=DURATION:${feed.refresh}`, `X-PUBLISHED-TTL:${feed.refresh}`, `SOURCE;VALUE=URI:${feed.source}`);
     }
     for (const e of events) {
-      const when = e.allDay ? [`DTSTART;VALUE=DATE:${day(e.start)}`, `DTEND;VALUE=DATE:${day(e.end)}`] : [`DTSTART:${stamp(e.start)}`, `DTEND:${stamp(e.end)}`];
+      const when = e.allDay ? [`DTSTART;VALUE=DATE:${day(e.start)}`, `DTEND;VALUE=DATE:${day(e.end)}`] : [`DTSTART:${stamp(e.start)}`, ...(e.moment ? [] : [`DTEND:${stamp(e.end)}`])];
       lines.push('BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${e.stampMs !== undefined ? stamp(e.stampMs) : now}`, ...when, `SUMMARY:${escapeText(e.summary.trim())}`);
       if (e.description) lines.push(`DESCRIPTION:${escapeText(e.description)}`);
       if (e.location) lines.push(`LOCATION:${escapeText(e.location)}`);

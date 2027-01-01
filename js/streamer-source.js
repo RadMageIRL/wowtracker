@@ -44,8 +44,11 @@
 
   // ---- What they say ----
 
+  const DAY = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  /** "until Jan 12", "from Jan 12": for what is known only by date, in place of a countdown nobody could vouch for. */
+  const dated = (w, on) => `${on ? 'until' : 'from'} ${DAY.format(new Date(`${on ? w.days.to : w.days.from}T00:00:00Z`))}`;
   const sure = (st) => CE.predictedLabel(st).replace(/^ \(|\)$/g, '');
-  const ENDED = [{ state: 'none', text: 'Ended' }];
+  const ENDED = [{ state: 'none', text: 'Ended' }], LIVE = [{ state: 'none', text: 'Live' }];
   const NOT_KNOWN = [{ state: 'none', text: 'Not known yet' }];
 
   /** An event's window now, else its next one, as the page finds them; null when the data has neither. */
@@ -58,7 +61,9 @@
   }
   function row(w, data, region, now) {
     const e = w.event, c = data.categories.find((x) => x.id === e.category), on = w.start <= now;
-    return { name: w.name || e.name, detail: e.zone || c.short || c.name, tag: sure(CE.statusFor(e, region)), icon: ICON[e.category] || 'calendar', state: on ? 'on' : 'next', until: on ? w.end : w.start };
+    // "Curse Surge: Siege at the Whispering Marsh" is wider than an overlay: the place is its name, and the event stands before the zone.
+    const turn = e.id === 'curse-surge' && w.name ? w.name.slice(e.name.length + 2) : '', place = e.zone || e.label || c.short || c.name;
+    return { name: turn || w.name || e.name, detail: turn ? `${e.name}, ${place}` : place, tag: sure(CE.statusFor(e, region)), icon: ICON[e.category] || 'calendar', state: on ? 'on' : 'next', ...(w.days ? { text: dated(w, on), change: on ? w.end : w.start } : { until: on ? w.end : w.start }) };
   }
   const byTime = (now) => (a, b) => (a.start <= now ? 0 : 1) - (b.start <= now ? 0 : 1) || (a.start <= now ? a.end - b.end : a.start - b.start) || (a.event.name < b.event.name ? -1 : 1);
 
@@ -78,7 +83,7 @@
       return found.length ? found.slice(0, count).map((w) => row(w, data, region, now)) : NOT_KNOWN;
     }
     const e = data.events.find((x) => x.id === id), w = windowOf(e, region, now);
-    return w ? [row(w, data, region, now)] : CE.endedFor(e, region, now) ? ENDED : NOT_KNOWN;
+    return w ? [row(w, data, region, now)] : CE.endedFor(e, region, now) ? (e.live ? LIVE : ENDED) : NOT_KNOWN;
   }
 
   const Source = {

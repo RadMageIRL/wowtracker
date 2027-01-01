@@ -136,7 +136,12 @@
 
   /**
    * Every window of a schedule that overlaps [fromMs, toMs), in start order: [{ start, end }].
-   *   dates:      { windows: [{ start, end }] } with ISO 8601 instants (offset required)
+   *   dates:      { windows: [{ start, end }] } with ISO 8601 instants (offset required). One without an end is a
+   *               moment from which something is there for good: { start, end: start, moment: true }
+   *   days:       { zone, windows: [{ from, to, name }] } with dates of the zone's clock and no hours: each starts
+   *               on `from` and gives way on `to`, at an hour nobody has published. A window here is only the time it
+   *               is certainly on, from the end of `from` until `to` begins; its `days` has the dates, which are what
+   *               gets shown, never these instants.
    *   every:      { periodMin, offsetMin, durationMin } counted from the Unix epoch, optional from/until,
    *               optional names (a rotation, see rotationName) that names each window
    *   monthlyNth: { n, weekday, time, zone, durationMin } (n = 1 for the first weekday of the month), optional until
@@ -145,8 +150,19 @@
     const out = [];
     if (schedule.type === 'dates') {
       for (const w of schedule.windows) {
+        if (w.end === undefined) {
+          const at = Date.parse(w.start);
+          if (at >= fromMs && at < toMs) out.push({ start: at, end: at, moment: true });
+          continue;
+        }
         const start = Date.parse(w.start), end = Date.parse(w.end);
         if (end > fromMs && start < toMs) out.push(w.name ? { start, end, name: w.name } : { start, end });
+      }
+    } else if (schedule.type === 'days') {
+      const midnight = (iso, n) => { const [y, mo, d] = iso.split('-').map(Number), c = addDays(y, mo, d, n); return wallToUtc(schedule.zone, c.y, c.mo, c.d, 0, 0); };
+      for (const w of schedule.windows) {
+        const start = midnight(w.from, 1), end = midnight(w.to, 0);
+        if (end > fromMs && start < toMs) out.push(Object.assign({ start, end }, w.name ? { name: w.name } : {}, { days: { from: w.from, to: w.to, opens: midnight(w.from, 0) } }));
       }
     } else if (schedule.type === 'every') {
       const p = schedule.periodMin * MIN, o = schedule.offsetMin * MIN, w = schedule.durationMin * MIN;
@@ -186,7 +202,7 @@
   const scheduleFor = (event, region) => (event.schedules && event.schedules[region]) || null;
 
   // A window can carry its own name ("Legion Timewalking" in the Timewalking event).
-  const withName = (item, w) => (w.name ? Object.assign(item, { name: w.name }) : item);
+  const withName = (item, w) => Object.assign(item, w.name ? { name: w.name } : {}, w.moment ? { moment: true } : {}, w.days ? { days: w.days } : {});
 
   /** Events whose window contains nowMs in the region, soonest to end first. */
   function happening(events, region, nowMs) {
@@ -254,6 +270,7 @@
    * An end at midnight is the next day's ("Thu, Nov 12, 12:00 AM to Fri, Nov 13, 12:00 AM"), never "to 12:00 AM".
    */
   function weekSpanText(item, from, to, zone, fmt) {
+    if (item.moment) return `from ${fmt(item.start, 'full')}`;
     if (item.start <= from && item.end >= to) return 'all week';
     if (item.start < from) return `until ${fmt(item.end, 'full')}`;
     if (item.end > to) return `from ${fmt(item.start, 'full')}`;
@@ -275,9 +292,9 @@
     return items.slice().sort((a, b) => tier(a) - tier(b) || a.start - b.start || shown(a).localeCompare(shown(b), 'en') || byId(a, b));
   }
 
-  /** Where a window stands at nowMs: 'before' its start, 'on' from the start until the end, 'after' from the end on; 'none' without a window. */
+  /** Where a window stands at nowMs: 'before' its start, 'on' from the start until the end, 'after' from the end on (a moment stays 'on'); 'none' without a window. */
   function phase(w, nowMs) {
-    return !w ? 'none' : nowMs < w.start ? 'before' : nowMs < w.end ? 'on' : 'after';
+    return !w ? 'none' : nowMs < w.start ? 'before' : w.moment || nowMs < w.end ? 'on' : 'after';
   }
 
   /** The first start or end among the windows that is still ahead of nowMs: the next moment any of them changes phase. Infinity if none. */

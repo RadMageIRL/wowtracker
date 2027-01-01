@@ -18,6 +18,7 @@ import { createRequire } from 'node:module';
 import { launchChrome } from './lib/cdp.mjs';
 import { fontProfileEnv, SETS as FONT_SETS, setScript } from './lib/fonts.mjs';
 import { serve } from '../tools/serve.mjs';
+import { previewCheck } from './streamer-preview.mjs';
 import { events as icsEvents } from './ics.mjs';
 
 const require = createRequire(import.meta.url);
@@ -625,7 +626,7 @@ check('This week keeps the week the overview shows first (the reset week, in Ret
   const forever = await open({ at, url: `${BASE}#forever` });
   await click(forever, '[data-quick="week"]');
   assert.match(await text(forever, '#quick-status'), /^Only what is on this reset week \(Tue, Nov 10 to Tue, Nov 17\): \d+ events\.$/);
-  assert.ok((await texts(forever, '#next-list .name')).every((n) => n === 'Stranglethorn Fishing Extravaganza'), 'Sunday\'s contest, nothing after the reset');
+  assert.deepEqual(await texts(forever, '#next-list .name'), ['Call to Arms: Warsong Gulch', 'Stranglethorn Fishing Extravaganza'], 'what changes today and Sunday\'s contest; the week that ends on a change day does not hold the next battleground');
   assert.deepEqual(forever.problems, []);
   await forever.close();
 });
@@ -799,8 +800,8 @@ check('the Weekly overview names the date of each end, so a week-long span reads
   // Forever's reset weeks (Blizzard's raid reset: Tuesday 15:00 UTC in the Americas), and the US change of clocks inside a reset week (10:00 AM CDT to 8:00 AM CST).
   const forever = await open({ at: utc('2026-11-10T18:00:00Z'), url: `${BASE}#forever` });
   assert.deepEqual(await weekText(forever), [
-    ['This reset week Tue, Nov 10 to Tue, Nov 17', 'Darkmoon Faire: Elwynn Forest | until Mon, Nov 16, 4:00 AM · on now', 'Stranglethorn Fishing Extravaganza | Sun, Nov 15, 2:00 PM to 4:00 PM'],
-    ['Next reset week Tue, Nov 17 to Tue, Nov 24', 'Stranglethorn Fishing Extravaganza | Sun, Nov 22, 2:00 PM to 4:00 PM']]);
+    ['This reset week Tue, Nov 10 to Tue, Nov 17', 'Darkmoon Faire: Elwynn Forest | until Mon, Nov 16, 4:00 AM · on now', 'Call to Arms: Warsong Gulch | Tue, Nov 10 to Tue, Nov 17, hour not known', 'Stranglethorn Fishing Extravaganza | Sun, Nov 15, 2:00 PM to 4:00 PM'],
+    ['Next reset week Tue, Nov 17 to Tue, Nov 24', 'Call to Arms: Darkspear Islands | Tue, Nov 17 to Tue, Nov 24, hour not known', 'Stranglethorn Fishing Extravaganza | Sun, Nov 22, 2:00 PM to 4:00 PM']]);
   await forever.close();
   const dst = await open({ at: utc('2026-10-28T01:30:00Z') });
   assert.ok((await weekText(dst))[0].includes('Warlords of Draenor Timewalking | Tue, Oct 27, 10:00 AM to Tue, Nov 3, 8:00 AM · on now'), (await weekText(dst))[0].join('\n'));
@@ -1737,16 +1738,17 @@ const RETAIL_ONLY = ['Timewalking', 'Trading Post', "Pilgrim's Bounty", "Lu'asha
 /** The details dialog as label: value lines. */
 const detailRows = (page) => page.eval(`[...document.querySelectorAll('#details .details-list dt')].map((dt) => dt.textContent + ': ' + dt.nextElementSibling.textContent)`);
 
-check('Forever shows its own events: the Darkmoon Faire on now, the fishing contest coming up and next, each "Predicted time", a year of calendar, and not one Retail event', async () => {
+check('Forever shows its own events: the Darkmoon Faire on now, Call to Arms by its date and the fishing contest coming up, the contest next, each labeled, a year of calendar, and not one Retail event', async () => {
   const page = await open({ at: utc('2026-11-10T18:00:00Z'), url: `${BASE}#forever`, prefs: { aheadHours: 168 } });
   assert.deepEqual(await cardNames(page), ['Darkmoon Faire: Elwynn Forest']);
   assert.deepEqual(await texts(page, '#now-list .event .badge'), ['Darkmoon Faire', 'Predicted time']);
   assert.equal(await text(page, '#now-list .event .where'), 'Elwynn Forest, or at the foot of Thunder Bluff (it alternates)');
-  assert.deepEqual(await rowNames(page), ['Stranglethorn Fishing Extravaganza']);
-  assert.match(await text(page, '#next-list .row .line2'), /^The coasts of Stranglethorn Vale · 120 min$/);
+  assert.deepEqual(await rowNames(page), ['Call to Arms: Warsong Gulch', 'Stranglethorn Fishing Extravaganza'], 'November 10 is a day Call to Arms changes');
+  const CONTEST = '#next-list [data-id="stranglethorn-fishing-extravaganza"]';
+  assert.match(await text(page, `${CONTEST} .line2`), /^The coasts of Stranglethorn Vale · 120 min$/);
   assert.match(await text(page, '#summary .next'), /^Next eventStranglethorn Fishing Extravaganza Predicted timein 5d \d+h · Sun, Nov 15, 2:00 PM/);
   // The fishing contest on Sunday 14:00 server time is 14:00 here (US Central), not 16:00 as a Pacific reading would put it.
-  assert.equal(await page.eval(`Number(document.querySelector('#next-list .row').dataset.start)`), utc('2026-11-15T20:00:00Z'));
+  assert.equal(await page.eval(`Number(document.querySelector('${CONTEST}').dataset.start)`), utc('2026-11-15T20:00:00Z'));
   assert.equal(await text(page, '#calendar-hint'), 'through Nov 7, 2027');
   const months = await texts(page, '#calendar .month h3');
   assert.equal(months.length, 13, months.join(', '));
@@ -1754,10 +1756,10 @@ check('Forever shows its own events: the Darkmoon Faire on now, the fishing cont
   assert.match(await text(page, '#calendar'), /Midsummer Fire Festival[\s\S]*Fireworks Spectacular[\s\S]*Harvest Festival[\s\S]*Hallow's End[\s\S]*Nothing after Nov 7, 2027 is in the data yet\.$/);
   const body = await page.eval('document.body.innerText');
   for (const n of RETAIL_ONLY) assert.ok(!body.includes(n), `no Retail event: ${n}`);
-  assert.match(await text(page, '#untracked'), /^Not shown as times, because no verified schedule exists: Daily reset \(.+\); Call to Arms battleground weeks \(.+\); Noblegarden \(the game's calendar data starts it on March 29, 2027 at 10:00 server time but gives no end\); Children's Week \([^;]+\)\.$/);
+  assert.match(await text(page, '#untracked'), /^Not shown as times, because no verified schedule exists: Daily reset \(.+\); Noblegarden \(the game's calendar data starts it on March 29, 2027 at 10:00 server time but gives no end\); Children's Week \([^;]+\)\.$/);
   // Europe: the same server times on the Central European clock, and no July 4 fireworks (an Americas row).
   await click(page, '[data-region="eu"]');
-  assert.equal(await page.eval(`Number(document.querySelector('#next-list .row').dataset.start)`), utc('2026-11-15T13:00:00Z'));
+  assert.equal(await page.eval(`Number(document.querySelector('${CONTEST}').dataset.start)`), utc('2026-11-15T13:00:00Z'));
   assert.ok(!(await text(page, '#calendar')).includes('Fireworks Spectacular'));
   assert.deepEqual(page.problems, []);
   await page.close();
@@ -1796,6 +1798,89 @@ check('Forever details say what the game\'s data says and no more: when, how lon
   await page.close();
 });
 
+check('Forever\'s Call to Arms is shown by date everywhere and never with an hour or a countdown: on now, on the day it changes, in both regions, in details, exports, reminders and links', async () => {
+  const mine = (page, sel) => page.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); return e ? e.innerText.replace(/\\s*\\n\\s*/g, ' | ') : ''; })()`);
+  // No clock time, no countdown element and no instant in anything the page says about it.
+  const noHour = async (page, sel) => { const s = await mine(page, sel); assert.ok(s, sel); assert.doesNotMatch(s, /\d:\d\d|\b[AP]M\b|\bin \d|Ends in/, s); assert.equal(await page.eval(`document.querySelector(${JSON.stringify(sel)}).querySelectorAll('[data-until]').length`), 0, sel); return s; };
+  const page = await open({ at: utc('2027-01-08T12:00:00Z'), url: `${BASE}#forever`, prefs: { region: 'us', aheadHours: 168 }, reminders: { on: true, lead: 15, notify: false, hourly: false } });
+  assert.match(await noHour(page, '#now-list [data-id="call-to-arms"]'), /Call to Arms: Arathi Basin .*Battleground \| Predicted \| .*Until Tue, Jan 12 · hour not known \| Started Tue, Jan 5\. The hour it changes is not published and has not been seen, so there is no countdown\./);
+  assert.match(await noHour(page, '#next-list [data-id="call-to-arms"]'), /^Hour not known \| Tue, Jan 12 \| .*Call to Arms: Warsong Gulch .*runs Tue, Jan 12 to Tue, Jan 19/);
+  assert.match(await noHour(page, '#week-grid [data-id="call-to-arms"]'), /Arathi Basin.*Tue, Jan 5 to Tue, Jan 12, hour not known · on now$/);
+  assert.match(await noHour(page, '#calendar [data-id="call-to-arms"]'), /^Jan 5 - Jan 12 \| Call to Arms: Arathi Basin .*on now, until Tue, Jan 12, hour not known$/);
+  assert.match(await text(page, '#summary .next'), /^Next eventStranglethorn Fishing Extravaganza/, 'the top counts down, so never to a day without an hour');
+  // Details: dates, the reason, and the same week in the other region.
+  await click(page, '#now-list [data-details="call-to-arms"]');
+  const rows = await detailRows(page), row = (l) => rows.find((r) => r.startsWith(`${l}: `)) || '';
+  assert.equal(row('When'), 'When: On now, until Tue, Jan 12. The hour is not known.');
+  assert.equal(row('Europe'), 'Europe: On now, since Tue, Jan 5, hour not known (Predicted)');
+  assert.match(row('Later'), /Warsong Gulch: Tue, Jan 12 to Tue, Jan 19.*Darkspear Islands: Tue, Jan 19 to Tue, Jan 26/);
+  assert.match(row('How sure'), /^How sure: Predicted\. .*The hour is not known/);
+  assert.match(row('Data'), /^Data: Known through Nov 7, 2027\./);
+  assert.ok(!rows.some((r) => !/^(How sure|Sources)/.test(r) && /\d:\d\d/.test(r)), rows.join(' | '));
+  const labels = await page.eval(`[...document.querySelectorAll('.details-actions [aria-label]')].map((b) => b.getAttribute('aria-label'))`);
+  assert.ok(labels.includes('Add Call to Arms: Arathi Basin on Tue, Jan 5 to your calendar (downloads a calendar file)') && labels.includes('Copy a link to Call to Arms: Arathi Basin'), labels.join(' | '));
+  // A link to it names no time, because there is none to name.
+  await page.eval(`window.__copied = null; navigator.clipboard.writeText = (t) => { window.__copied = t; return Promise.resolve(); }`);
+  await click(page, '#details-link');
+  await page.waitFor('window.__copied !== null');
+  assert.match(await page.eval('window.__copied'), /^https:\/\/radmagelabs\.com\/wow\/#forever/);
+  assert.ok(!(await page.eval('window.__copied')).includes('2027') && !/\d{9}/.test(await page.eval('window.__copied')), 'no instant in the link');
+  // Starred: the list says its day and why there is no reminder, and offers none to set.
+  await page.eval(`document.querySelector('.details-actions .star-btn').click(); document.getElementById('details').close()`);
+  await click(page, '#reminders-btn');
+  assert.match(await mine(page, '#rem-upcoming [data-event="call-to-arms"]'), /Call to Arms: Warsong Gulch \(Predicted\).*Starts Tue, Jan 12, hour not known \| No reminder: the hour it starts is not known/);
+  assert.equal(await page.eval(`document.querySelector('[data-lead-for="call-to-arms"]').disabled`), true);
+  await page.eval(`document.getElementById('reminders-dialog').close()`);
+  // Open details at the end of its last certain day: no longer "On now", and nothing is announced, because nothing is known to have ended then.
+  const turn = await open({ at: utc('2027-01-12T06:00:00Z') - 3000, url: `${BASE}#forever`, prefs: { region: 'us', aheadHours: 168 } });
+  await click(turn, '#now-list [data-details="call-to-arms"]');
+  assert.match((await detailRows(turn))[0], /^When: On now, until Tue, Jan 12\./);
+  await turn.waitFor(`/^Until Tue, Jan 12\\. The hour is not known\\.$/.test(document.querySelector('#details-body dd').textContent)`);
+  await sleep(600);
+  assert.equal(await text(turn, '#details-say'), '');
+  await turn.close();
+  // On the day it changes neither week is called on; both regions.
+  for (const [region, at, next] of [['us', '2027-01-12T18:00:00Z', 'Tue, Jan 12'], ['eu', '2027-01-12T18:00:00Z', 'Tue, Jan 12']]) {
+    const p = await open({ at: utc(at), url: `${BASE}#forever`, prefs: { region, aheadHours: 168 } });
+    assert.equal(await p.eval(`document.querySelectorAll('#now-list [data-id="call-to-arms"]').length`), 0, `${region} ${at}`);
+    assert.ok((await noHour(p, '#next-list [data-id="call-to-arms"]')).startsWith(`Hour not known | ${next} | `), `${region} ${at}`);
+    // Today holds it, because it changes today; This week does not hold next week's.
+    await click(p, '[data-quick="today"]');
+    assert.equal(await p.eval(`document.querySelectorAll('#next-list [data-id="call-to-arms"]').length`), 1, `${region} ${at}: Today`);
+    assert.deepEqual(p.problems, []);
+    await p.close();
+  }
+  assert.deepEqual(page.problems, []);
+  await page.close();
+});
+
+check('the Hardcore launch counts down to one moment, the same in both regions, and from then on is Live: no end, no recurrence, nothing "on now"; its reminder and calendar file have the exact start', async () => {
+  const at = utc('2027-02-04T23:00:00Z');
+  const page = await open({ at: at - 3000, url: `${BASE}#forever`, prefs: { region: 'us', aheadHours: 168, starred: [] } });
+  assert.match(await text(page, '#summary .next'), /^Next eventHardcore Ruleset goes live in \ds · Thu, Feb 4, 5:00 PM$/);
+  assert.match(await text(page, '#next-list [data-id="hardcore-ruleset-launch"]'), /Launchfrom then on/);
+  assert.doesNotMatch(await text(page, '#next-list [data-id="hardcore-ruleset-launch"]'), /Predicted|\b0 min|\b[Ee]very (?!region)/);
+  await click(page, '#next-list [data-details="hardcore-ruleset-launch"]');
+  const rows = async () => Object.fromEntries((await detailRows(page)).map((r) => [r.slice(0, r.indexOf(': ')), r.slice(r.indexOf(': ') + 2)]));
+  const before = await rows();
+  assert.match(before.When, /^Starts Thu, Feb 4, 5:00 PM · in \ds$/);
+  assert.deepEqual([before['How long'], before.Europe, before.Repeats, before.Later, before.Data, before.Where], ['From then on. Blizzard has named no end.', 'Starts Thu, Feb 4, 5:00 PM', undefined, undefined, undefined, undefined]);
+  assert.match(before['How sure'], /^Confirmed\. From Blizzard\.$/);
+  await page.waitFor(`/^Live/.test(document.querySelector('#details-body dd').textContent)`);
+  const after = await rows();
+  assert.deepEqual([after.When, after.Europe], ['Live since Thu, Feb 4, 5:00 PM', 'Live since Thu, Feb 4, 5:00 PM']);
+  assert.equal(await text(page, '#details-say'), 'Hardcore Ruleset goes live has started.');
+  await page.eval(`document.getElementById('details').close()`);
+  await page.waitFor(`!document.querySelector('#next-list [data-id="hardcore-ruleset-launch"]')`);
+  assert.ok(!(await cardNames(page)).some((n) => /Hardcore/.test(n)), 'a launch is never "on now"');
+  // Europe, in Berlin: the same moment is already Friday.
+  const eu = await open({ at: at - 86400000, tz: 'Europe/Berlin', url: `${BASE}#forever`, prefs: { region: 'eu', aheadHours: 168 } });
+  assert.match(await text(eu, '#summary .next'), /^Next eventHardcore Ruleset goes live.* · Fri, Feb 5, 12:00 AM$/);
+  await eu.close();
+  assert.deepEqual(page.problems, []);
+  await page.close();
+});
+
 check('search in Forever finds its events by name, alias, place and Faire location, and nothing from Retail', async () => {
   const page = await open({ at: utc('2026-11-10T18:00:00Z'), url: `${BASE}#forever` });
   const found = async (q) => { await typeSearch(page, q); return [...new Set(await texts(page, '#calendar .agenda .name'))]; };
@@ -1813,18 +1898,22 @@ check('search in Forever finds its events by name, alias, place and Faire locati
   await page.close();
 });
 
-check('Forever\'s calendar export holds only Forever\'s windows, as the engine has them, each "(Predicted time)", with the place when one is known', async () => {
+check('Forever\'s calendar export holds only Forever\'s windows, as the engine has them, each "(Predicted time)" but the dated weeks, "(Predicted)" and whole days, and the Hardcore launch; with the place when one is known', async () => {
   const at = utc('2026-11-10T18:00:00Z');
   const page = await open({ at, url: `${BASE}#forever` });
   await click(page, '#export-btn');
   await page.eval(`(() => { const r = document.querySelector('input[name="export-range"][value="all"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   assert.match(await text(page, '#export-all-label'), /^Everything known, through Nov 7, 2027 \(\d+\)$/);
   const file = await saved(page, () => click(page, '#export-go'));
-  const expected = FOREVER.events.flatMap((e) => (e.schedules.us ? Engine.windows(e.schedules.us, at, Date.parse('2027-11-07T23:59:59Z')).map((w) => `${Ics.stamp(w.start)} ${Ics.stamp(w.end)} ${w.name || e.name} (Predicted time)`) : [])).sort();
+  const expected = FOREVER.events.flatMap((e) => (e.schedules.us ? Engine.windows(e.schedules.us, at, Date.parse('2027-11-07T23:59:59Z')).map((w) => (w.days ? `${w.days.from.replace(/-/g, '')} ${w.days.to.replace(/-/g, '')} ${w.name} (Predicted)`
+    : w.moment ? `${Ics.stamp(w.start)} no end ${e.name}` : `${Ics.stamp(w.start)} ${Ics.stamp(w.end)} ${w.name || e.name} (Predicted time)`)) : [])).sort();
   const got = icsEvents(file.text);
-  assert.deepEqual(got.map((x) => `${x.DTSTART} ${x.DTEND} ${x.SUMMARY}`).sort(), expected);
-  assert.equal(got.length, 71); // 52 Sundays, 12 Faires (the one on now included), 7 holidays and small events
-  assert.ok(got.every((x) => x.STATUS === 'TENTATIVE' && /^Predicted time: the dates are confirmed\\; the start time on Americas and Oceania is not\./.test(x.DESCRIPTION)));
+  assert.deepEqual(got.map((x) => `${x.DTSTART || x['DTSTART;VALUE=DATE']} ${x.DTEND || x['DTEND;VALUE=DATE'] || 'no end'} ${x.SUMMARY}`).sort(), expected);
+  // 52 Sundays, 12 Faires (the one on now included), 7 holidays and small events; 52 Call to Arms weeks; the Hardcore launch.
+  const timed = got.filter((x) => x.DTEND), weeks = got.filter((x) => x['DTSTART;VALUE=DATE']), launch = got.filter((x) => x.DTSTART && !x.DTEND);
+  assert.deepEqual([got.length, timed.length, weeks.length, launch.map((x) => [x.SUMMARY, x.DTSTART, x.STATUS])], [124, 71, 52, [['Hardcore Ruleset goes live', '20270204T230000Z', 'CONFIRMED']]]);
+  assert.ok(weeks.every((x) => x.STATUS === 'TENTATIVE' && x.SUMMARY.endsWith(' (Predicted)') && /^Predicted: /.test(x.DESCRIPTION) && !/Server time:/.test(x.DESCRIPTION)));
+  assert.ok(timed.every((x) => x.STATUS === 'TENTATIVE' && /^Predicted time: the dates are confirmed\\; the start time on Americas and Oceania is not\./.test(x.DESCRIPTION)));
   assert.equal(got.find((x) => x.SUMMARY.startsWith('Midsummer')).LOCATION, 'World of Warcraft');
   assert.equal(got.find((x) => x.SUMMARY.startsWith('Stranglethorn')).LOCATION, 'World of Warcraft: The coasts of Stranglethorn Vale');
   assert.ok(!got.some((x) => RETAIL_ONLY.some((n) => x.SUMMARY.includes(n))));
@@ -1894,10 +1983,10 @@ check('the "All versions" label never moves the news when the headlines arrive: 
   assert.equal(measured, 39);
 });
 
-check('About in Forever names the game and its server clocks, and says every time is a Predicted time; Retail\'s About is as it was', async () => {
+check('About in Forever names the game and its server clocks, and says which times are a Predicted time, which only a date and which Blizzard\'s own; Retail\'s About is as it was', async () => {
   const page = await open({ at: utc('2026-11-10T18:00:00Z'), url: `${BASE}#forever` });
   assert.equal(await text(page, '#about-intro'), 'A World of Warcraft: Forever dashboard for scheduled events: what is in its scheduled window now and what starts next, in your local time. Its daily reset time is not published, so this page does not count down to it.');
-  assert.equal(await text(page, '#about-data'), "Schedule data r3, reviewed Jan 1, 2027 for patch 1.60.1 (game build 1.60.1.71619), covering dates through Nov 7, 2027. 9 events, on the dates and hours of the game's own calendar data, which gives them in server time. This page reads that as US Central time (Americas) and Central European time (Europe), from what players have seen; Blizzard has not said, so every time here is a Predicted time. Each event says why, names its source and the date it was last checked.");
+  assert.equal(await text(page, '#about-data'), "Schedule data r3, reviewed Jan 1, 2027 for patch 1.60.1 (game build 1.60.1.71619), covering dates through Nov 7, 2027. 11 events, 9 of them on the dates and hours of the game's own calendar data, which gives them in server time. This page reads that as US Central time (Americas) and Central European time (Europe), from what players have seen; Blizzard has not said, so each of those is a Predicted time. Known only by date, with no hour: Call to Arms. From Blizzard, to the minute: Hardcore Ruleset goes live. Each event says why, names its source and the date it was last checked.");
   await page.goto(BASE);
   await page.waitFor("document.querySelector('#summary li') !== null");
   assert.match(await text(page, '#about-intro'), /^A World of Warcraft \(Retail\) dashboard for resets and scheduled events: /);
@@ -1974,9 +2063,13 @@ function checkedIcs(text) {
   const evs = icsEvents(text);
   assert.ok(text.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:') && text.endsWith('END:VCALENDAR\r\n'));
   for (const e of evs) {
-    for (const k of ['UID', 'DTSTAMP', 'DTSTART', 'DTEND', 'SUMMARY']) assert.ok(e[k], `${k} in ${e.SUMMARY}`);
+    for (const k of ['UID', 'DTSTAMP', 'SUMMARY']) assert.ok(e[k], `${k} in ${e.SUMMARY}`);
+    // Whole days (a start and an end that are dates), for Call to Arms only; a start with no end, for the launch only; else instants.
+    const days = e['DTSTART;VALUE=DATE'];
+    assert.equal(Boolean(days), e.SUMMARY.startsWith('Call to Arms: '), e.SUMMARY);
+    if (days) { assert.ok(/^\d{8}$/.test(days) && /^\d{8}$/.test(e['DTEND;VALUE=DATE']) && e['DTEND;VALUE=DATE'] > days && !e.DTSTART && !e.DTEND, e.SUMMARY); continue; }
     assert.match(e.DTSTART, /^\d{8}T\d{6}Z$/);
-    assert.ok(e.DTEND > e.DTSTART, e.SUMMARY);
+    if (e.SUMMARY === 'Hardcore Ruleset goes live') assert.equal(e.DTEND, undefined); else assert.ok(e.DTEND > e.DTSTART, e.SUMMARY);
   }
   return evs;
 }
@@ -1996,16 +2089,17 @@ check('calendar files never mix editions: Forever\'s file names, calendar name a
   const forever = await open({ at, url: `${BASE}#forever` });
   const ff = await exportAll(forever);
   assert.deepEqual([rf.name, ff.name], ['wowtracker-americas-2026-11-10.ics', 'wowtracker-forever-americas-2026-11-10.ics']);
-  // Retail keeps its choice to leave predicted events out; Forever, where every time is "Predicted time", is not offered one.
-  assert.deepEqual([rf.predictedChoice, ff.predictedChoice], [true, false], 'the predicted events choice shows in Retail only');
+  // Both have events predicted as a whole (Forever's are the Call to Arms weeks), so both offer to leave them out.
+  assert.deepEqual([rf.predictedChoice, ff.predictedChoice], [true, true], 'the predicted events choice shows in both');
   assert.deepEqual([calName(rf.text), calName(ff.text)], ['WoW Tracker (Americas)', 'WoW Tracker\\, WoW: Forever (Americas)']);
   const R = checkedIcs(rf.text), F = checkedIcs(ff.text);
   const RETAIL_DATA = require(join(DIR, 'events-data.js'));
-  const uidsOf = (data, edition) => new Set(data.events.flatMap((e) => (e.schedules.us ? Engine.windows(e.schedules.us, at, utc('2027-12-31T00:00:00Z')).map((w) => Ics.eventUid(e.id, 'us', w.start, edition)) : [])));
+  const uidsOf = (data, edition) => new Set(data.events.flatMap((e) => (e.schedules.us ? Engine.windows(e.schedules.us, at, utc('2027-12-31T00:00:00Z')).map((w) => Ics.eventUid(e.id, 'us', w.days ? w.days.from : w.start, edition)) : [])));
   const retailUids = uidsOf(RETAIL_DATA), foreverUids = uidsOf(FOREVER, 'forever');
   assert.ok(R.every((x) => retailUids.has(x.UID)), 'every Retail UID is v0.2\'s formula');
   assert.ok(F.every((x) => foreverUids.has(x.UID)), 'every Forever UID names the edition');
-  assert.ok(F.length > 50 && F.every((x) => x.SUMMARY.endsWith(' (Predicted time)') && x.STATUS === 'TENTATIVE'), 'every Forever entry keeps its Predicted time warning');
+  assert.deepEqual(F.filter((x) => x.STATUS !== 'TENTATIVE' || !/ \(Predicted( time)?\)$/.test(x.SUMMARY)).map((x) => x.SUMMARY), ['Hardcore Ruleset goes live'], 'every Forever entry keeps its warning but the launch Blizzard gave');
+  assert.ok(F.filter((x) => x.SUMMARY.endsWith(' (Predicted time)')).length > 50 && F.filter((x) => x.SUMMARY.endsWith(' (Predicted)')).every((x) => x.SUMMARY.startsWith('Call to Arms: ')));
   assert.ok(R.some((x) => x.UID === '35f65e968686e357@radmagelabs.com'), 'the Retail Darkmoon Faire of December 6 keeps its v0.2.0 UID');
   assert.equal(F.filter((x) => R.some((y) => y.UID === x.UID)).length, 0, 'no entry in both files');
   assert.ok(!F.some((x) => RETAIL_ONLY.some((n) => x.SUMMARY.includes(n))) && !R.some((x) => x.SUMMARY.startsWith('Stranglethorn')));
@@ -2024,8 +2118,8 @@ check('calendar files never mix editions: Forever\'s file names, calendar name a
     "A scheduled time from WoW Tracker's World of Warcraft: Forever schedule data r3, checked 2027-01-01. It is not read from the game; a realm can open early or late around maintenance.",
     'Sources: Game calendar data (1.60.1.71619) https://wago.tools/db2/Holidays?build=1.60.1.71619 ; Game calendar text (1.60.1.71619) https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619 ; Icy Veins https://www.icy-veins.com/wow-forever/fishing',
     'WoW Tracker: https://radmagelabs.com/wow/#forever']);
-  // Things the data does not time (Noblegarden without an end, Call to Arms, the raids) are never in a file.
-  assert.ok(!F.some((x) => /Noblegarden|Call to Arms|Raid/.test(x.SUMMARY)));
+  // Things the data does not time (Noblegarden without an end, the raids) are never in a file.
+  assert.ok(!F.some((x) => /Noblegarden|Raid/.test(x.SUMMARY)));
   // One occurrence from the details, in each region.
   await retail.close();
   await click(forever, '#now-list [data-details="darkmoon-faire"]');
@@ -3018,8 +3112,10 @@ check('the Weekly overview explains its Predicted labels in one line, only while
   assert.deepEqual(await kinds(us), []);
   assert.deepEqual(us.problems, []);
   await us.close();
-  // Forever: every time is a Predicted time, and that is the one label explained.
+  // Forever: the hours are Predicted time and the Call to Arms weeks Predicted; without those weeks only the first is explained.
   const forever = await open({ at: utc('2026-11-10T18:00:00Z'), url: `${BASE}#forever` });
+  assert.deepEqual([await kinds(forever), (await weekLegend(forever)).text], [['Predicted', 'Predicted time'], [LEGEND.time, LEGEND.all]]);
+  await click(forever, '[data-category="minor"]');
   assert.deepEqual([await kinds(forever), (await weekLegend(forever)).text], [['Predicted time'], [LEGEND.time]]);
   await forever.close();
 });
@@ -3544,6 +3640,16 @@ check('keyboard: Tab starts at the skip link, reaches the game version and regio
   const unlabeled = await page.eval(`[...document.querySelectorAll('button, select, a')].filter((e) => !(e.getAttribute('aria-label') || e.textContent.trim() || (e.labels && e.labels.length))).length`);
   assert.equal(unlabeled, 0);
   await page.close();
+});
+
+check('Streamer Mode: a preview taller than its box scrolls up and down and never sideways, with scroll bars that take width and ones that do not', async () => {
+  const many = 'daily-reset,weekly-reset,trading-post,darkmoon-faire,timewalking,turbulent-timeways,love-is-in-the-air,lunar-festival,noblegarden,curse-surge,all-holiday,all-bonus';
+  for (const [width, height, mobile] of [[1280, 900, false], [390, 560, false], [390, 560, true]]) {
+    const page = await open({ at: utc('2027-01-01T18:00:00Z'), width, height, mobile });
+    await previewCheck(page, { many, few: 'daily-reset', bars: !mobile });
+    assert.deepEqual(page.problems, []);
+    await page.close();
+  }
 });
 
 check('a live calendar row keeps its text at 4.5:1 or more in every category and both themes, and the header link is underlined', async () => {

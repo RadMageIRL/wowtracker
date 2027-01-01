@@ -1031,6 +1031,626 @@
       "lastVerified": "2027-01-01"
     },
     {
+      "id": "call-to-arms",
+      "name": "Call to Arms",
+      "aliases": [
+        "battleground holiday",
+        "bonus battleground",
+        "pvp week"
+      ],
+      "label": "Battleground",
+      "category": "minor",
+      "zone": "Battlegrounds",
+      "status": "predicted",
+      "note": "Players earn more Honor in the battleground of the week.",
+      "repeats": "A week each, in turn: Darkspear Islands, Arathi Basin, Warsong Gulch. The hour it changes is not known.",
+      "basis": "The order is the loop in the game's calendar data, and players have named the same battlegrounds week by week since November 2026. The hour it changes is not known, and Blizzard has not published the weeks.",
+      "schedules": {
+        "us": {
+          "type": "days",
+          "zone": "America/Chicago",
+          "windows": [
+            {
+              "from": "2026-11-10",
+              "to": "2026-11-17",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2026-11-17",
+              "to": "2026-11-24",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2026-11-24",
+              "to": "2026-12-01",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2026-12-01",
+              "to": "2026-12-08",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2026-12-08",
+              "to": "2026-12-15",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2026-12-15",
+              "to": "2026-12-22",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-29",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2027-01-05",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-01-05",
+              "to": "2027-01-12",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-01-12",
+              "to": "2027-01-19",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-01-19",
+              "to": "2027-01-26",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-01-26",
+              "to": "2027-02-02",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-02-02",
+              "to": "2027-02-09",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-02-09",
+              "to": "2027-02-16",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-02-16",
+              "to": "2027-02-23",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-02-23",
+              "to": "2027-03-02",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-03-02",
+              "to": "2027-03-09",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-03-09",
+              "to": "2027-03-16",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-03-16",
+              "to": "2027-03-23",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-03-23",
+              "to": "2027-03-30",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-03-30",
+              "to": "2027-04-06",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-04-06",
+              "to": "2027-04-13",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-04-13",
+              "to": "2027-04-20",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-04-20",
+              "to": "2027-04-27",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-04-27",
+              "to": "2027-05-04",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-05-04",
+              "to": "2027-05-11",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-05-11",
+              "to": "2027-05-18",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-05-18",
+              "to": "2027-05-25",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-05-25",
+              "to": "2027-06-01",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-06-01",
+              "to": "2027-06-08",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-06-08",
+              "to": "2027-06-15",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-06-15",
+              "to": "2027-06-22",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-06-22",
+              "to": "2027-06-29",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-06-29",
+              "to": "2027-07-06",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-07-06",
+              "to": "2027-07-13",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-07-13",
+              "to": "2027-07-20",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-07-20",
+              "to": "2027-07-27",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-07-27",
+              "to": "2027-08-03",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-08-03",
+              "to": "2027-08-10",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-08-10",
+              "to": "2027-08-17",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-08-17",
+              "to": "2027-08-24",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-08-24",
+              "to": "2027-08-31",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-08-31",
+              "to": "2027-09-07",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-09-07",
+              "to": "2027-09-14",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-09-14",
+              "to": "2027-09-21",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-09-21",
+              "to": "2027-09-28",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-09-28",
+              "to": "2027-10-05",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-10-05",
+              "to": "2027-10-12",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-10-12",
+              "to": "2027-10-19",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-10-19",
+              "to": "2027-10-26",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-10-26",
+              "to": "2027-11-02",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-11-02",
+              "to": "2027-11-09",
+              "name": "Call to Arms: Warsong Gulch"
+            }
+          ],
+          "status": "predicted",
+          "basis": "The order is the loop in the game's calendar data: Darkspear Islands, Arathi Basin and Warsong Gulch, a week each, and players have named the same ones since November 2026. Players in this region saw the change on Tuesdays in December 2026. The hour is not known: the data says 08:00 server time, which nobody has confirmed. Blizzard has not published the weeks."
+        },
+        "eu": {
+          "type": "days",
+          "zone": "Europe/Paris",
+          "windows": [
+            {
+              "from": "2026-11-10",
+              "to": "2026-11-17",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2026-11-17",
+              "to": "2026-11-24",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2026-11-24",
+              "to": "2026-12-01",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2026-12-01",
+              "to": "2026-12-08",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2026-12-08",
+              "to": "2026-12-15",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2026-12-15",
+              "to": "2026-12-22",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2026-12-22",
+              "to": "2026-12-29",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2026-12-29",
+              "to": "2027-01-05",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-01-05",
+              "to": "2027-01-12",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-01-12",
+              "to": "2027-01-19",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-01-19",
+              "to": "2027-01-26",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-01-26",
+              "to": "2027-02-02",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-02-02",
+              "to": "2027-02-09",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-02-09",
+              "to": "2027-02-16",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-02-16",
+              "to": "2027-02-23",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-02-23",
+              "to": "2027-03-02",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-03-02",
+              "to": "2027-03-09",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-03-09",
+              "to": "2027-03-16",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-03-16",
+              "to": "2027-03-23",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-03-23",
+              "to": "2027-03-30",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-03-30",
+              "to": "2027-04-06",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-04-06",
+              "to": "2027-04-13",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-04-13",
+              "to": "2027-04-20",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-04-20",
+              "to": "2027-04-27",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-04-27",
+              "to": "2027-05-04",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-05-04",
+              "to": "2027-05-11",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-05-11",
+              "to": "2027-05-18",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-05-18",
+              "to": "2027-05-25",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-05-25",
+              "to": "2027-06-01",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-06-01",
+              "to": "2027-06-08",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-06-08",
+              "to": "2027-06-15",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-06-15",
+              "to": "2027-06-22",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-06-22",
+              "to": "2027-06-29",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-06-29",
+              "to": "2027-07-06",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-07-06",
+              "to": "2027-07-13",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-07-13",
+              "to": "2027-07-20",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-07-20",
+              "to": "2027-07-27",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-07-27",
+              "to": "2027-08-03",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-08-03",
+              "to": "2027-08-10",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-08-10",
+              "to": "2027-08-17",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-08-17",
+              "to": "2027-08-24",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-08-24",
+              "to": "2027-08-31",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-08-31",
+              "to": "2027-09-07",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-09-07",
+              "to": "2027-09-14",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-09-14",
+              "to": "2027-09-21",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-09-21",
+              "to": "2027-09-28",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-09-28",
+              "to": "2027-10-05",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-10-05",
+              "to": "2027-10-12",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-10-12",
+              "to": "2027-10-19",
+              "name": "Call to Arms: Warsong Gulch"
+            },
+            {
+              "from": "2027-10-19",
+              "to": "2027-10-26",
+              "name": "Call to Arms: Darkspear Islands"
+            },
+            {
+              "from": "2027-10-26",
+              "to": "2027-11-02",
+              "name": "Call to Arms: Arathi Basin"
+            },
+            {
+              "from": "2027-11-02",
+              "to": "2027-11-09",
+              "name": "Call to Arms: Warsong Gulch"
+            }
+          ],
+          "status": "predicted",
+          "basis": "The order is the loop in the game's calendar data: Darkspear Islands, Arathi Basin and Warsong Gulch, a week each, and players have named the same ones since November 2026. Players in this region saw the change on Tuesdays in December 2026, not on the Wednesday reset. The hour is not known: the data says 08:00 server time, which nobody has confirmed. Blizzard has not published the weeks."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+          "publisher": "Game calendar data (1.60.1.71619)",
+          "kind": "client",
+          "quote": "ID 1840, Region 0, Looping, Duration 168 h on and 336 h off, Date 439695872; ID 1841, Region 0, Looping, Duration 168 h on and 336 h off, Date 439810560; ID 1842, Region 0, Looping, Duration 168 h on and 336 h off, Date 440482304",
+          "retrieved": "2027-01-01"
+        },
+        {
+          "url": "https://worldofwarcraft.blizzard.com/en-us/news/24303316",
+          "publisher": "Blizzard, WoW: Forever news",
+          "kind": "official",
+          "quote": "Players also earn increased Honor in highlighted battlegrounds during their holiday weeks.",
+          "retrieved": "2027-01-01"
+        }
+      ],
+      "lastVerified": "2027-01-01"
+    },
+    {
+      "id": "hardcore-ruleset-launch",
+      "name": "Hardcore Ruleset goes live",
+      "aliases": [
+        "hardcore realms",
+        "permadeath"
+      ],
+      "label": "Launch",
+      "category": "minor",
+      "zone": null,
+      "status": "confirmed",
+      "note": "Blizzard opens the Hardcore Ruleset in every region at the same moment. On it, a character's death is permanent.",
+      "live": "Live since February 4, 2027, 23:00 UTC.",
+      "schedules": {
+        "us": {
+          "type": "dates",
+          "windows": [
+            {
+              "start": "2027-02-04T23:00:00Z"
+            }
+          ]
+        },
+        "eu": {
+          "type": "dates",
+          "windows": [
+            {
+              "start": "2027-02-04T23:00:00Z"
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "url": "https://worldofwarcraft.blizzard.com/en-us/news/24319210",
+          "publisher": "Blizzard, WoW: Forever news",
+          "kind": "official",
+          "quote": "Your next challenge begins at 3:00 pm PST on February 4!",
+          "retrieved": "2027-01-01"
+        },
+        {
+          "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24319210",
+          "publisher": "Blizzard, WoW: Forever news",
+          "kind": "official",
+          "quote": "Your next challenge begins at 23:00 GMT on 4 February!",
+          "retrieved": "2027-01-01"
+        }
+      ],
+      "lastVerified": "2027-01-01"
+    },
+    {
       "id": "harvest-festival",
       "name": "Harvest Festival",
       "category": "holiday",
@@ -1140,10 +1760,6 @@
     {
       "name": "Daily reset",
       "reason": "Blizzard has not published it for WoW: Forever, and it has not been observed reliably in either region"
-    },
-    {
-      "name": "Call to Arms battleground weeks",
-      "reason": "players have seen the Darkspear Islands, Arathi Basin and Warsong Gulch take a week each in turn since November 17, 2026, as the game's calendar data has it, but the hour it changes, and the day in Europe, have not been seen"
     },
     {
       "name": "Noblegarden",

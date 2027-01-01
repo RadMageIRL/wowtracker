@@ -164,6 +164,8 @@ export function validate(src, edition = 'retail') {
       if (!Array.isArray(s.windows) || !s.windows.length) { err(where, 'dates needs windows'); return; }
       let prevEnd = -Infinity;
       for (const w of s.windows) {
+        // A launch is a moment with no end: nothing in the data says when it would stop, so nothing here makes one up.
+        if (event.live !== undefined && w.end === undefined && ISO_INSTANT.test(w.start || '') && s.windows.length === 1) continue;
         if (!ISO_INSTANT.test(w.start || '') || !ISO_INSTANT.test(w.end || '')) { err(where, `window times need a date, time and offset: ${w.start} ${w.end}`); continue; }
         const a = Date.parse(w.start), b = Date.parse(w.end);
         if (!(b > a)) err(where, `window ends before it starts: ${w.start}`);
@@ -171,6 +173,20 @@ export function validate(src, edition = 'retail') {
         if (b - a > 62 * S.DAY) err(where, `window longer than 62 days: ${w.start}`);
         if (w.name !== undefined && !(typeof w.name === 'string' && w.name.trim())) err(where, `window name must be text: ${w.start}`);
         prevEnd = b;
+      }
+    } else if (s.type === 'days') {
+      // Dates without an hour, for what nobody has published or seen the hour of. Always a prediction, and it says why.
+      if ((s.status || event.status) !== 'predicted' || s.part !== undefined) err(where, 'days without an hour must be labeled predicted');
+      if (!validZone(s.zone)) err(where, `unknown time zone ${s.zone}`);
+      if (!Array.isArray(s.windows) || !s.windows.length) { err(where, 'days needs windows'); return; }
+      let prev = '';
+      for (const w of s.windows) {
+        if (!ISO_DAY.test(w.from || '') || !ISO_DAY.test(w.to || '') || Object.keys(w).some((k) => !['from', 'to', 'name'].includes(k))) { err(where, `a window of days has dates (from, to) and no time: ${JSON.stringify(w)}`); continue; }
+        const len = (Date.parse(w.to) - Date.parse(w.from)) / S.DAY;
+        if (!(len > 1 && len <= 31)) err(where, `a window of days must be longer than the day it starts on and at most 31 days: ${w.from}`);
+        if (w.from < prev) err(where, `windows overlap or are out of order at ${w.from}`);
+        if (w.name !== undefined && !(typeof w.name === 'string' && w.name.trim())) err(where, `window name must be text: ${w.from}`);
+        prev = w.to;
       }
     } else if (s.type === 'every') {
       for (const k of ['periodMin', 'offsetMin', 'durationMin']) if (!Number.isInteger(s[k]) || s[k] < 0) err(where, `${k} must be a whole number of minutes`);
@@ -205,15 +221,25 @@ export function validate(src, edition = 'retail') {
       if (!(typeof e.ended === 'string' && /^Ended .{10,}\.$/.test(e.ended))) err(where, 'ended must be a sentence that starts with "Ended"');
       for (const [r, s] of Object.entries(e.schedules || {})) if (!s || !s.until || Date.parse(s.until) > Date.parse(`${meta.reviewedOn}T23:59:59Z`)) err(`${where} ${r}`, 'an event that ended needs an until that has passed');
     }
+    // Something that launches once and stays: one moment in each region, confirmed, and the sentence for afterwards.
+    if (e.live !== undefined) {
+      if (!(typeof e.live === 'string' && /^Live since .{8,}\.$/.test(e.live))) err(where, 'live must be a sentence that starts with "Live since"');
+      if (e.ended !== undefined || e.repeats !== undefined) err(where, 'a launch neither repeats nor ends');
+      for (const [r, s] of Object.entries(e.schedules || {})) if (!s || s.type !== 'dates' || (s.windows || []).length !== 1 || s.windows[0].end !== undefined) err(`${where} ${r}`, 'a launch is one start without an end');
+    }
+    // What the badge says where the category's own name would mislead.
+    if (e.label !== undefined && !(typeof e.label === 'string' && /^[A-Z][A-Za-z ]{2,15}$/.test(e.label))) err(where, 'label must be 3 to 16 letters');
     if (!e.schedules || typeof e.schedules !== 'object' || !Object.keys(e.schedules).length) err(where, 'schedules by region are required');
     else for (const [r, s] of Object.entries(e.schedules)) {
       if (!regions.has(r)) err(where, `unknown region ${r}`);
       checkSchedule(`${where} ${r}`, s, e);
-      if (s && clockPredicted.has(r) && (s.status || e.status) !== 'predicted') err(`${where} ${r}`, "the region's server clock is predicted, so its times must be labeled predicted");
+      // (a launch is an instant Blizzard gave with its own time zone, so the server clock has no part in it)
+      if (s && e.live === undefined && clockPredicted.has(r) && (s.status || e.status) !== 'predicted') err(`${where} ${r}`, "the region's server clock is predicted, so its times must be labeled predicted");
       // Nothing may start where its category says schedules are no longer known.
       const k = knownUntil.get(`${e.category} ${r}`);
       if (k === undefined || !s) continue;
       if (s.type === 'dates') { for (const w of s.windows || []) if (Date.parse(w.start) >= k) err(`${where} ${r}`, `window starts after its category's knownUntil: ${w.start}`); }
+      else if (s.type === 'days') { for (const w of s.windows || []) if (Date.parse(`${w.from}T00:00:00Z`) >= k) err(`${where} ${r}`, `window starts after its category's knownUntil: ${w.from}`); }
       else if (!s.until || Date.parse(s.until) > k) err(`${where} ${r}`, "a repeating schedule needs an until at or before its category's knownUntil");
     }
     if (e.link && !httpsUrl(e.link.url)) err(where, 'link must be https');
@@ -276,7 +302,7 @@ export function pageData(src) {
     categories: src.categories,
     events: src.events.map((e) => {
       const out = { id: e.id, name: e.name, category: e.category, zone: e.zone, status: e.status, schedules: e.schedules };
-      for (const k of ['aliases', 'note', 'repeats', 'basis', 'link', 'important', 'ended']) if (e[k] !== undefined) out[k] = e[k];
+      for (const k of ['aliases', 'note', 'repeats', 'basis', 'link', 'important', 'ended', 'live', 'label']) if (e[k] !== undefined) out[k] = e[k];
       out.sources = sourceLinks(e);
       out.lastVerified = e.lastVerified;
       return out;

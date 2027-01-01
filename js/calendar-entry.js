@@ -20,11 +20,17 @@
     if (s && s.status) return { status: s.status, part: s.part || null, basis: s.basis };
     return { status: e.status, part: null, basis: e.basis };
   }
-  /** The sentence that says an event is over for good, once its last time in the region has passed; otherwise null. */
+  /** The sentence that says an event is over for good, or something launched is there, once its last time in the region has passed; otherwise null. */
   function endedFor(e, region, now) {
     const s = S.scheduleFor(e, region);
+    if (e.live && s) return s.windows.every((w) => Date.parse(w.start) <= now) ? e.live : null;
     return e.ended && s && s.until && Date.parse(s.until) <= now ? e.ended : null;
   }
+  /** What names a window in identifiers: its start, or for one known only by date, that date. */
+  const startKey = (w) => (w.days ? w.days.from : w.start);
+  const utcDay = (iso) => Date.parse(`${iso}T00:00:00Z`);
+  const LONG_DAY = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const longDay = (iso) => LONG_DAY.format(utcDay(iso));
   const predictedLabel = (st) => (st.status !== 'predicted' ? '' : st.part === 'time' ? ' (Predicted time)' : ' (Predicted)');
   /** Repeats every hour or more often: never an entry in a file of many events, nor in a feed. */
   const isFrequent = (s) => Boolean(s && s.type === 'every' && s.periodMin < 1440);
@@ -49,9 +55,9 @@
   function editionLines(e, w, reg, coverage) {
     const z = reg.serverZone, c = z ? S.wallClock(z.zone, w.start) : null;
     return [
-      z ? `Server time: ${S.WEEKDAYS[c.wd]} ${pad2(c.h)}:${pad2(c.mi)}, read as ${z.name}${z.status === 'predicted' ? ' (predicted)' : ''}.` : null,
+      z && !w.moment && !w.days ? `Server time: ${S.WEEKDAYS[c.wd]} ${pad2(c.h)}:${pad2(c.mi)}, read as ${z.name}${z.status === 'predicted' ? ' (predicted)' : ''}.` : null,
       e.repeats ? `Repeats: ${e.repeats}` : null,
-      coverage || '',
+      e.live ? '' : coverage || '', // a launch is one moment: how far later schedules are known says nothing about it
     ];
   }
 
@@ -72,6 +78,7 @@
     const description = [
       sure.trim(),
       e.note || null,
+      w.days ? `Whole days, because the hour it changes is not known: it starts on ${longDay(w.days.from)} and gives way on ${longDay(w.days.to)}.` : null,
       `Region: ${reg.name} (${reg.realms}).`,
       ...(retail ? [] : editionLines(e, w, reg, coverage)),
       `A scheduled time from WoW Tracker${retail ? '' : `'s ${data.meta.game}`} schedule data r${data.meta.datasetRevision}, checked ${e.lastVerified}. It is not read from the game; a realm can open early or late around maintenance.`,
@@ -79,7 +86,10 @@
         : [`Sources: ${e.sources.map((s) => `${s.publisher} ${s.url}`).join(' ; ')}`, `WoW Tracker: ${link}`]),
     ].filter(Boolean).join('\n');
     return {
-      uid: Ics.eventUid(e.id, r, w.start, edition), start: w.start, end: w.end,
+      uid: Ics.eventUid(e.id, r, startKey(w), edition),
+      // Known only by date: whole days, with no time a calendar could count down to. The day it gives way is the next one's.
+      ...(w.days ? { start: utcDay(w.days.from), end: utcDay(w.days.to), allDay: true } : { start: w.start, end: w.end }),
+      ...(w.moment ? { moment: true } : {}),
       summary: `${w.name || e.name}${predictedLabel(st)}`, description,
       location: e.zone ? `World of Warcraft: ${e.zone}` : 'World of Warcraft', url: e.link ? e.link.url : e.sources[0].url,
       tentative: st.status === 'predicted', categories: [data.categories.find((c) => c.id === e.category).name],
@@ -111,7 +121,7 @@
     return { file, address, webcal, google: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}` };
   }
 
-  const CalendarEntry = { KIND, statusFor, endedFor, predictedLabel, isFrequent, calendarName, coverageText, entry, FEED_FILES, subscribeLinks };
+  const CalendarEntry = { KIND, statusFor, endedFor, startKey, predictedLabel, isFrequent, calendarName, coverageText, entry, FEED_FILES, subscribeLinks };
   if (node) module.exports = CalendarEntry;
   else root.WoWCalendarEntry = CalendarEntry;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -305,6 +305,30 @@ export function engineTests(test) {
     assert.equal(S.nextBoundary([], 0), Infinity);
   });
 
+  test('a moment without an end: found when it falls in the range, next until its instant, never happening, and on from then for good', () => {
+    const t = utc('2027-02-04T23:00:00Z'), s = { type: 'dates', windows: [{ start: '2027-02-04T23:00:00Z' }] }, e = { id: 'm', name: 'M', schedules: { us: s } };
+    const w = { start: t, end: t, moment: true };
+    assert.deepEqual(S.windows(s, t, t + 1), [w]);
+    assert.deepEqual(S.windows(s, t + 1, t + DAY), []);
+    assert.deepEqual(S.windows(s, t - DAY, t), []);
+    assert.deepEqual(S.nextOf([e], 'us', t - 1, DAY), [{ event: e, ...w }]);
+    assert.deepEqual(S.upcoming([e], 'us', t - 1, DAY), [{ event: e, ...w }]);
+    for (const now of [t - 1, t, t + 1]) assert.deepEqual(S.happening([e], 'us', now), [], iso(now));
+    assert.deepEqual(S.nextOf([e], 'us', t, DAY), []);
+    assert.deepEqual([S.phase(w, t - 1), S.phase(w, t), S.phase(w, t + 400 * DAY)], ['before', 'on', 'on']);
+    assert.deepEqual([S.nextBoundary([w], t - 1), S.nextBoundary([w], t)], [t, Infinity]);
+    assert.equal(S.weekSpanText({ start: t, end: t, moment: true }, t - DAY, t + DAY, 'UTC', (ms, kind) => `${iso(ms)} ${kind}`), 'from 2027-02-04T23:00:00Z full');
+  });
+
+  test('days without an hour: a window is only what is certain, from the end of the day it changes to the start of the next one, across a clock change too', () => {
+    const s = { type: 'days', zone: 'America/Chicago', windows: [{ from: '2027-03-09', to: '2027-03-16', name: 'A' }, { from: '2027-03-16', to: '2027-03-23' }] };
+    // By hand: March 10 begins at 06:00 UTC (CST), March 16 and 17 at 05:00 UTC (CDT, from March 14).
+    assert.deepEqual(S.windows(s, utc('2027-03-01T00:00:00Z'), utc('2027-04-01T00:00:00Z')).map((w) => [iso(w.start), iso(w.end), iso(w.days.opens), w.name]), [
+      ['2027-03-10T06:00:00Z', '2027-03-16T05:00:00Z', '2027-03-09T06:00:00Z', 'A'], ['2027-03-17T05:00:00Z', '2027-03-23T05:00:00Z', '2027-03-16T05:00:00Z', undefined]]);
+    const e = { id: 'd', name: 'D', schedules: { us: s } };
+    assert.deepEqual(S.happening([e], 'us', utc('2027-03-12T00:00:00Z'))[0].days.to, '2027-03-16', 'the dates travel with the item');
+  });
+
   test('a window that starts as the US clocks go back (2026-11-01 07:00 UTC) changes phase at that instant, an hour of wall time notwithstanding', () => {
     // 06:59:59 UTC is 1:59:59 AM CDT; 07:00:00 UTC is 1:00:00 AM CST. The phase and the next change are instants, not wall times.
     const w = { start: utc('2026-11-01T07:00:00Z'), end: utc('2026-11-01T07:30:00Z') };

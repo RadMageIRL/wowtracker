@@ -15,6 +15,34 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 SOURCE;VALUE=URI:https://radmagelabs.com/wow/calendar/forever-europe.ics
 BEGIN:VEVENT
+UID:a0c2c259ae892107420a64efd434c07c
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261222
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, December 15 and gives way on Tuesday\
+ , December 22.\nRegion: Europe (European region).\nRepeats: A week each\, 
+ in turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it cha
+ nges is not known.\nKnown through Nov 7\, 2027. After that: not known yet 
+ (only one year of the game's calendar data\, from build 1.60.1.71619\, is 
+ read so far).\nA scheduled time from WoW Tracker's World of Warcraft: Fore
+ ver schedule data r3\, checked 2027-01-01. It is not read from the game\; 
+ a realm can open early or late around maintenance.\nDetails and sources: h
+ ttps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:240789cd121aae85ff9609b4b90abd6c
 DTSTAMP:20270101T000000Z
 DTSTART:20261215T050000Z
@@ -72,6 +100,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:df89751a99b1453898fd10096cbed2a7
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261229
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, December 22 and gives way on Tuesday\
+ , December 29.\nRegion: Europe (European region).\nRepeats: A week each\, 
+ in turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it cha
+ nges is not known.\nKnown through Nov 7\, 2027. After that: not known yet 
+ (only one year of the game's calendar data\, from build 1.60.1.71619\, is 
+ read so far).\nA scheduled time from WoW Tracker's World of Warcraft: Fore
+ ver schedule data r3\, checked 2027-01-01. It is not read from the game\; 
+ a realm can open early or late around maintenance.\nDetails and sources: h
+ ttps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:79d92d6ea148f4e0d7a32bfa02624cef
 DTSTAMP:20270101T000000Z
 DTSTART:20261227T130000Z
@@ -96,6 +152,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:71c73bb68d531a4702ab324a03e75145
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20270105
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, December 29 and gives way on Tuesday\
+ , January 5.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -158,6 +242,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:fbdede54bb9d45cf640aecd59a479619
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270112
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, January 5 and gives way on Tuesday\, 
+ January 12.\nRegion: Europe (European region).\nRepeats: A week each\, in 
+ turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it change
+ s is not known.\nKnown through Nov 7\, 2027. After that: not known yet (on
+ ly one year of the game's calendar data\, from build 1.60.1.71619\, is rea
+ d so far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever
+  schedule data r3\, checked 2027-01-01. It is not read from the game\; a r
+ ealm can open early or late around maintenance.\nDetails and sources: http
+ s://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:f42660b9f7f27ca08f644ee185ade2f6
 DTSTAMP:20270101T000000Z
 DTSTART:20270110T130000Z
@@ -182,6 +294,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5ba66942313810c28eba2ab36057f9a3
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270119
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, January 12 and gives way on Tuesday\,
+  January 19.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -214,6 +354,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:a70bfa32f45ad104f418408b20fd565c
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270126
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, January 19 and gives way on Tuesday\,
+  January 26.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:6d7d3bdb3386cb4cdc563e51b0b24ab8
 DTSTAMP:20270101T000000Z
 DTSTART:20270124T130000Z
@@ -238,6 +406,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:7ffb329446a0d6e7844a0f0005ff512c
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270202
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, January 26 and gives way on Tuesday\,
+  February 2.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -270,6 +466,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:9e77b4dcc340c2e41d41475b729c148f
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270209
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, February 2 and gives way on Tuesday\,
+  February 9.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:50515889ad6106759c00a467a6444ac5
 DTSTAMP:20270101T000000Z
 DTSTART:20270202T090000Z
@@ -296,6 +520,23 @@ LOCATION:World of Warcraft: Moonglade
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Holidays
 STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:f543d2863fb75be4a4d699ff918d2a39
+DTSTAMP:20270101T000000Z
+DTSTART:20270204T230000Z
+SUMMARY:Hardcore Ruleset goes live
+DESCRIPTION:Confirmed: from Blizzard.\nBlizzard opens the Hardcore Ruleset 
+ in every region at the same moment. On it\, a character's death is permane
+ nt.\nRegion: Europe (European region).\nA scheduled time from WoW Tracker'
+ s World of Warcraft: Forever schedule data r3\, checked 2027-01-01. It is 
+ not read from the game\; a realm can open early or late around maintenance
+ .\nDetails and sources: https://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft
+URL:https://worldofwarcraft.blizzard.com/en-us/news/24319210
+CATEGORIES:Small events
+STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -357,6 +598,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:4d12c687dc13770a41105e6cc8f8b256
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270216
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, February 9 and gives way on Tuesday\,
+  February 16.\nRegion: Europe (European region).\nRepeats: A week each\, i
+ n turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chan
+ ges is not known.\nKnown through Nov 7\, 2027. After that: not known yet (
+ only one year of the game's calendar data\, from build 1.60.1.71619\, is r
+ ead so far).\nA scheduled time from WoW Tracker's World of Warcraft: Forev
+ er schedule data r3\, checked 2027-01-01. It is not read from the game\; a
+  realm can open early or late around maintenance.\nDetails and sources: ht
+ tps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:e5ec9795872487561f7134f9db5489bc
 DTSTAMP:20270101T000000Z
 DTSTART:20270211T050000Z
@@ -413,6 +682,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2973084a2d8c8fa161e5787a166b0ffe
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270223
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, February 16 and gives way on Tuesday\
+ , February 23.\nRegion: Europe (European region).\nRepeats: A week each\, 
+ in turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it cha
+ nges is not known.\nKnown through Nov 7\, 2027. After that: not known yet 
+ (only one year of the game's calendar data\, from build 1.60.1.71619\, is 
+ read so far).\nA scheduled time from WoW Tracker's World of Warcraft: Fore
+ ver schedule data r3\, checked 2027-01-01. It is not read from the game\; 
+ a realm can open early or late around maintenance.\nDetails and sources: h
+ ttps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2c30cdd43af3bdb95aa5c826871d72e3
 DTSTAMP:20270101T000000Z
 DTSTART:20270221T130000Z
@@ -441,6 +738,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:20352c86a1dd2d5524c03d0530a0b55a
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270302
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, February 23 and gives way on Tuesday\
+ , March 2.\nRegion: Europe (European region).\nRepeats: A week each\, in t
+ urn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes
+  is not known.\nKnown through Nov 7\, 2027. After that: not known yet (onl
+ y one year of the game's calendar data\, from build 1.60.1.71619\, is read
+  so far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever 
+ schedule data r3\, checked 2027-01-01. It is not read from the game\; a re
+ alm can open early or late around maintenance.\nDetails and sources: https
+ ://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cbf6d900a6f76d15b848b901634c9fb3
 DTSTAMP:20270101T000000Z
 DTSTART:20270228T130000Z
@@ -465,6 +790,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:3ccc8e34c7d2b00321d5ad36956644ca
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270309
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, March 2 and gives way on Tuesday\, Ma
+ rch 9.\nRegion: Europe (European region).\nRepeats: A week each\, in turn:
+  Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is 
+ not known.\nKnown through Nov 7\, 2027. After that: not known yet (only on
+ e year of the game's calendar data\, from build 1.60.1.71619\, is read so 
+ far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sche
+ dule data r3\, checked 2027-01-01. It is not read from the game\; a realm 
+ can open early or late around maintenance.\nDetails and sources: https://r
+ admagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -527,6 +880,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:90ea66830f3ede838a2b7baff146c48f
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270316
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, March 9 and gives way on Tuesday\, Ma
+ rch 16.\nRegion: Europe (European region).\nRepeats: A week each\, in turn
+ : Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is
+  not known.\nKnown through Nov 7\, 2027. After that: not known yet (only o
+ ne year of the game's calendar data\, from build 1.60.1.71619\, is read so
+  far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sch
+ edule data r3\, checked 2027-01-01. It is not read from the game\; a realm
+  can open early or late around maintenance.\nDetails and sources: https://
+ radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cefa1c9bd835c2ce951a892752f35c93
 DTSTAMP:20270101T000000Z
 DTSTART:20270314T130000Z
@@ -551,6 +932,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:b6a653eddf4569c79022528ada26d78c
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270323
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, March 16 and gives way on Tuesday\, M
+ arch 23.\nRegion: Europe (European region).\nRepeats: A week each\, in tur
+ n: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes i
+ s not known.\nKnown through Nov 7\, 2027. After that: not known yet (only 
+ one year of the game's calendar data\, from build 1.60.1.71619\, is read s
+ o far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sc
+ hedule data r3\, checked 2027-01-01. It is not read from the game\; a real
+ m can open early or late around maintenance.\nDetails and sources: https:/
+ /radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -583,6 +992,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:4733318accc5c782218abe8fc6ba226f
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270330
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, March 23 and gives way on Tuesday\, M
+ arch 30.\nRegion: Europe (European region).\nRepeats: A week each\, in tur
+ n: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes i
+ s not known.\nKnown through Nov 7\, 2027. After that: not known yet (only 
+ one year of the game's calendar data\, from build 1.60.1.71619\, is read s
+ o far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sc
+ hedule data r3\, checked 2027-01-01. It is not read from the game\; a real
+ m can open early or late around maintenance.\nDetails and sources: https:/
+ /radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:9dbcb20a2293504f1018a9bea24bbc8c
 DTSTAMP:20270101T000000Z
 DTSTART:20270328T120000Z
@@ -607,6 +1044,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:245822cb7f732aa00be7ce59590c0f6a
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270406
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, March 30 and gives way on Tuesday\, A
+ pril 6.\nRegion: Europe (European region).\nRepeats: A week each\, in turn
+ : Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is
+  not known.\nKnown through Nov 7\, 2027. After that: not known yet (only o
+ ne year of the game's calendar data\, from build 1.60.1.71619\, is read so
+  far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sch
+ edule data r3\, checked 2027-01-01. It is not read from the game\; a realm
+  can open early or late around maintenance.\nDetails and sources: https://
+ radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -669,6 +1134,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:da3af9f80b120a7375f564912ddcbd51
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270413
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, April 6 and gives way on Tuesday\, Ap
+ ril 13.\nRegion: Europe (European region).\nRepeats: A week each\, in turn
+ : Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is
+  not known.\nKnown through Nov 7\, 2027. After that: not known yet (only o
+ ne year of the game's calendar data\, from build 1.60.1.71619\, is read so
+  far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sch
+ edule data r3\, checked 2027-01-01. It is not read from the game\; a realm
+  can open early or late around maintenance.\nDetails and sources: https://
+ radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:1fa44caa55bb9ee63c131f9458a35de1
 DTSTAMP:20270101T000000Z
 DTSTART:20270411T120000Z
@@ -693,6 +1186,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2e459750c7cbf4efb8da964c90ba0612
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270420
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, April 13 and gives way on Tuesday\, A
+ pril 20.\nRegion: Europe (European region).\nRepeats: A week each\, in tur
+ n: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes i
+ s not known.\nKnown through Nov 7\, 2027. After that: not known yet (only 
+ one year of the game's calendar data\, from build 1.60.1.71619\, is read s
+ o far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sc
+ hedule data r3\, checked 2027-01-01. It is not read from the game\; a real
+ m can open early or late around maintenance.\nDetails and sources: https:/
+ /radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -725,6 +1246,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:34c83a21ec4559d6b2fd25e87c7b6558
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270427
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, April 20 and gives way on Tuesday\, A
+ pril 27.\nRegion: Europe (European region).\nRepeats: A week each\, in tur
+ n: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes i
+ s not known.\nKnown through Nov 7\, 2027. After that: not known yet (only 
+ one year of the game's calendar data\, from build 1.60.1.71619\, is read s
+ o far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sc
+ hedule data r3\, checked 2027-01-01. It is not read from the game\; a real
+ m can open early or late around maintenance.\nDetails and sources: https:/
+ /radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:68f4e3fa6b49e992871f584d934d0521
 DTSTAMP:20270101T000000Z
 DTSTART:20270425T120000Z
@@ -749,6 +1298,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ab58247694877be05f4b93a24e9a4641
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270504
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, April 27 and gives way on Tuesday\, M
+ ay 4.\nRegion: Europe (European region).\nRepeats: A week each\, in turn: 
+ Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is n
+ ot known.\nKnown through Nov 7\, 2027. After that: not known yet (only one
+  year of the game's calendar data\, from build 1.60.1.71619\, is read so f
+ ar).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sched
+ ule data r3\, checked 2027-01-01. It is not read from the game\; a realm c
+ an open early or late around maintenance.\nDetails and sources: https://ra
+ dmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -811,6 +1388,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:1467172047d88ecb071b41a76625b862
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270511
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, May 4 and gives way on Tuesday\, May 
+ 11.\nRegion: Europe (European region).\nRepeats: A week each\, in turn: Da
+ rkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is not
+  known.\nKnown through Nov 7\, 2027. After that: not known yet (only one y
+ ear of the game's calendar data\, from build 1.60.1.71619\, is read so far
+ ).\nA scheduled time from WoW Tracker's World of Warcraft: Forever schedul
+ e data r3\, checked 2027-01-01. It is not read from the game\; a realm can
+  open early or late around maintenance.\nDetails and sources: https://radm
+ agelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:7a56690ad12d4b77c48b75333e6c1818
 DTSTAMP:20270101T000000Z
 DTSTART:20270509T120000Z
@@ -835,6 +1440,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:89a459b25c3e0161bd9276371b3348c4
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270518
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, May 11 and gives way on Tuesday\, May
+  18.\nRegion: Europe (European region).\nRepeats: A week each\, in turn: D
+ arkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is no
+ t known.\nKnown through Nov 7\, 2027. After that: not known yet (only one 
+ year of the game's calendar data\, from build 1.60.1.71619\, is read so fa
+ r).\nA scheduled time from WoW Tracker's World of Warcraft: Forever schedu
+ le data r3\, checked 2027-01-01. It is not read from the game\; a realm ca
+ n open early or late around maintenance.\nDetails and sources: https://rad
+ magelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -867,6 +1500,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:54f458c552386908dde85a875064d191
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270525
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, May 18 and gives way on Tuesday\, May
+  25.\nRegion: Europe (European region).\nRepeats: A week each\, in turn: D
+ arkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is no
+ t known.\nKnown through Nov 7\, 2027. After that: not known yet (only one 
+ year of the game's calendar data\, from build 1.60.1.71619\, is read so fa
+ r).\nA scheduled time from WoW Tracker's World of Warcraft: Forever schedu
+ le data r3\, checked 2027-01-01. It is not read from the game\; a realm ca
+ n open early or late around maintenance.\nDetails and sources: https://rad
+ magelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:dd328d261126f4b2b0ca0bdd72f9c16d
 DTSTAMP:20270101T000000Z
 DTSTART:20270523T120000Z
@@ -895,6 +1556,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:b0971893579b75a0d491b8da2e7327d4
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270601
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, May 25 and gives way on Tuesday\, Jun
+ e 1.\nRegion: Europe (European region).\nRepeats: A week each\, in turn: D
+ arkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is no
+ t known.\nKnown through Nov 7\, 2027. After that: not known yet (only one 
+ year of the game's calendar data\, from build 1.60.1.71619\, is read so fa
+ r).\nA scheduled time from WoW Tracker's World of Warcraft: Forever schedu
+ le data r3\, checked 2027-01-01. It is not read from the game\; a realm ca
+ n open early or late around maintenance.\nDetails and sources: https://rad
+ magelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:640a5c8d0568f5b61a4c78c833f8f501
 DTSTAMP:20270101T000000Z
 DTSTART:20270530T120000Z
@@ -919,6 +1608,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:74af3113d9f1233e04efc09d96b5722d
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270608
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, June 1 and gives way on Tuesday\, Jun
+ e 8.\nRegion: Europe (European region).\nRepeats: A week each\, in turn: D
+ arkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is no
+ t known.\nKnown through Nov 7\, 2027. After that: not known yet (only one 
+ year of the game's calendar data\, from build 1.60.1.71619\, is read so fa
+ r).\nA scheduled time from WoW Tracker's World of Warcraft: Forever schedu
+ le data r3\, checked 2027-01-01. It is not read from the game\; a realm ca
+ n open early or late around maintenance.\nDetails and sources: https://rad
+ magelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -981,6 +1698,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:066018222a642af3299bd02e33a07314
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270615
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, June 8 and gives way on Tuesday\, Jun
+ e 15.\nRegion: Europe (European region).\nRepeats: A week each\, in turn: 
+ Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is n
+ ot known.\nKnown through Nov 7\, 2027. After that: not known yet (only one
+  year of the game's calendar data\, from build 1.60.1.71619\, is read so f
+ ar).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sched
+ ule data r3\, checked 2027-01-01. It is not read from the game\; a realm c
+ an open early or late around maintenance.\nDetails and sources: https://ra
+ dmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:9eb95021314efce71de96125ab1fb9be
 DTSTAMP:20270101T000000Z
 DTSTART:20270613T120000Z
@@ -1005,6 +1750,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:d1a205177e3a439c2165d239f2b167c6
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270622
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, June 15 and gives way on Tuesday\, Ju
+ ne 22.\nRegion: Europe (European region).\nRepeats: A week each\, in turn:
+  Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is 
+ not known.\nKnown through Nov 7\, 2027. After that: not known yet (only on
+ e year of the game's calendar data\, from build 1.60.1.71619\, is read so 
+ far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sche
+ dule data r3\, checked 2027-01-01. It is not read from the game\; a realm 
+ can open early or late around maintenance.\nDetails and sources: https://r
+ admagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1065,6 +1838,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:478a2ddfe238922e90e1f98c69a86353
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270629
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, June 22 and gives way on Tuesday\, Ju
+ ne 29.\nRegion: Europe (European region).\nRepeats: A week each\, in turn:
+  Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is 
+ not known.\nKnown through Nov 7\, 2027. After that: not known yet (only on
+ e year of the game's calendar data\, from build 1.60.1.71619\, is read so 
+ far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sche
+ dule data r3\, checked 2027-01-01. It is not read from the game\; a realm 
+ can open early or late around maintenance.\nDetails and sources: https://r
+ admagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2a000dc16dec333f445e05eae6de3635
 DTSTAMP:20270101T000000Z
 DTSTART:20270627T120000Z
@@ -1089,6 +1890,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e8c02db51e4c7521f883360a1fc0d148
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270706
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, June 29 and gives way on Tuesday\, Ju
+ ly 6.\nRegion: Europe (European region).\nRepeats: A week each\, in turn: 
+ Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is n
+ ot known.\nKnown through Nov 7\, 2027. After that: not known yet (only one
+  year of the game's calendar data\, from build 1.60.1.71619\, is read so f
+ ar).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sched
+ ule data r3\, checked 2027-01-01. It is not read from the game\; a realm c
+ an open early or late around maintenance.\nDetails and sources: https://ra
+ dmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1151,6 +1980,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:de0ed598aac58ee92dbcb21d34ede682
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270713
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, July 6 and gives way on Tuesday\, Jul
+ y 13.\nRegion: Europe (European region).\nRepeats: A week each\, in turn: 
+ Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is n
+ ot known.\nKnown through Nov 7\, 2027. After that: not known yet (only one
+  year of the game's calendar data\, from build 1.60.1.71619\, is read so f
+ ar).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sched
+ ule data r3\, checked 2027-01-01. It is not read from the game\; a realm c
+ an open early or late around maintenance.\nDetails and sources: https://ra
+ dmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:f02e4da5d1ff5ec76fe6b1de803371de
 DTSTAMP:20270101T000000Z
 DTSTART:20270711T120000Z
@@ -1175,6 +2032,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:c116202d36cf5d113dd023b955e32f4d
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270720
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, July 13 and gives way on Tuesday\, Ju
+ ly 20.\nRegion: Europe (European region).\nRepeats: A week each\, in turn:
+  Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is 
+ not known.\nKnown through Nov 7\, 2027. After that: not known yet (only on
+ e year of the game's calendar data\, from build 1.60.1.71619\, is read so 
+ far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sche
+ dule data r3\, checked 2027-01-01. It is not read from the game\; a realm 
+ can open early or late around maintenance.\nDetails and sources: https://r
+ admagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1207,6 +2092,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:5ec0389d370712c0d864e7fabd5e1962
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270727
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, July 20 and gives way on Tuesday\, Ju
+ ly 27.\nRegion: Europe (European region).\nRepeats: A week each\, in turn:
+  Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is 
+ not known.\nKnown through Nov 7\, 2027. After that: not known yet (only on
+ e year of the game's calendar data\, from build 1.60.1.71619\, is read so 
+ far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sche
+ dule data r3\, checked 2027-01-01. It is not read from the game\; a realm 
+ can open early or late around maintenance.\nDetails and sources: https://r
+ admagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:3a661c28e8fba96813d8ac9b4ead3da4
 DTSTAMP:20270101T000000Z
 DTSTART:20270725T120000Z
@@ -1235,6 +2148,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:0b5b9a24cf021c6ae658b07be0843a2c
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270803
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, July 27 and gives way on Tuesday\, Au
+ gust 3.\nRegion: Europe (European region).\nRepeats: A week each\, in turn
+ : Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes is
+  not known.\nKnown through Nov 7\, 2027. After that: not known yet (only o
+ ne year of the game's calendar data\, from build 1.60.1.71619\, is read so
+  far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever sch
+ edule data r3\, checked 2027-01-01. It is not read from the game\; a realm
+  can open early or late around maintenance.\nDetails and sources: https://
+ radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:6faa20bfc4e8326e6ff482d108a9f46c
 DTSTAMP:20270101T000000Z
 DTSTART:20270801T120000Z
@@ -1259,6 +2200,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:e079927542812ab91a8233101ac3d05d
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270810
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, August 3 and gives way on Tuesday\, A
+ ugust 10.\nRegion: Europe (European region).\nRepeats: A week each\, in tu
+ rn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes 
+ is not known.\nKnown through Nov 7\, 2027. After that: not known yet (only
+  one year of the game's calendar data\, from build 1.60.1.71619\, is read 
+ so far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever s
+ chedule data r3\, checked 2027-01-01. It is not read from the game\; a rea
+ lm can open early or late around maintenance.\nDetails and sources: https:
+ //radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1321,6 +2290,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:d359482ab78cf2155d95405bc094a9ab
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270817
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, August 10 and gives way on Tuesday\, 
+ August 17.\nRegion: Europe (European region).\nRepeats: A week each\, in t
+ urn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes
+  is not known.\nKnown through Nov 7\, 2027. After that: not known yet (onl
+ y one year of the game's calendar data\, from build 1.60.1.71619\, is read
+  so far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever 
+ schedule data r3\, checked 2027-01-01. It is not read from the game\; a re
+ alm can open early or late around maintenance.\nDetails and sources: https
+ ://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:4898ed444ca79c8bbae8ec0dde8e922d
 DTSTAMP:20270101T000000Z
 DTSTART:20270815T120000Z
@@ -1345,6 +2342,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5782441a3368184223065fb87b641ffd
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270824
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, August 17 and gives way on Tuesday\, 
+ August 24.\nRegion: Europe (European region).\nRepeats: A week each\, in t
+ urn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes
+  is not known.\nKnown through Nov 7\, 2027. After that: not known yet (onl
+ y one year of the game's calendar data\, from build 1.60.1.71619\, is read
+  so far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever 
+ schedule data r3\, checked 2027-01-01. It is not read from the game\; a re
+ alm can open early or late around maintenance.\nDetails and sources: https
+ ://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1377,6 +2402,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:7e5cade3ce5f24d4d84c6063de166c14
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270831
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, August 24 and gives way on Tuesday\, 
+ August 31.\nRegion: Europe (European region).\nRepeats: A week each\, in t
+ urn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it changes
+  is not known.\nKnown through Nov 7\, 2027. After that: not known yet (onl
+ y one year of the game's calendar data\, from build 1.60.1.71619\, is read
+  so far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever 
+ schedule data r3\, checked 2027-01-01. It is not read from the game\; a re
+ alm can open early or late around maintenance.\nDetails and sources: https
+ ://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:3402a93bc03c1e57f4c8f217adf6b03e
 DTSTAMP:20270101T000000Z
 DTSTART:20270829T120000Z
@@ -1401,6 +2454,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:22f92fa4702ddad206e9232d0e41c060
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270907
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, August 31 and gives way on Tuesday\, 
+ September 7.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1463,6 +2544,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:625ced447fa06d7446c8e7761e725781
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270914
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, September 7 and gives way on Tuesday\
+ , September 14.\nRegion: Europe (European region).\nRepeats: A week each\,
+  in turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it ch
+ anges is not known.\nKnown through Nov 7\, 2027. After that: not known yet
+  (only one year of the game's calendar data\, from build 1.60.1.71619\, is
+  read so far).\nA scheduled time from WoW Tracker's World of Warcraft: For
+ ever schedule data r3\, checked 2027-01-01. It is not read from the game\;
+  a realm can open early or late around maintenance.\nDetails and sources: 
+ https://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:6da00d2d71cbd52c264b85e2840200ce
 DTSTAMP:20270101T000000Z
 DTSTART:20270911T080000Z
@@ -1520,6 +2629,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:7921e5348c8e350ad0ca779b5ba014c8
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270921
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, September 14 and gives way on Tuesday
+ \, September 21.\nRegion: Europe (European region).\nRepeats: A week each\
+ , in turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it c
+ hanges is not known.\nKnown through Nov 7\, 2027. After that: not known ye
+ t (only one year of the game's calendar data\, from build 1.60.1.71619\, i
+ s read so far).\nA scheduled time from WoW Tracker's World of Warcraft: Fo
+ rever schedule data r3\, checked 2027-01-01. It is not read from the game\
+ ; a realm can open early or late around maintenance.\nDetails and sources:
+  https://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:220b68b6bed85ff27abe63afdb549ed3
 DTSTAMP:20270101T000000Z
 DTSTART:20270919T120000Z
@@ -1548,6 +2685,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:c414c6b63c4259d48cc19ba4f88bb86d
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270928
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, September 21 and gives way on Tuesday
+ \, September 28.\nRegion: Europe (European region).\nRepeats: A week each\
+ , in turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it c
+ hanges is not known.\nKnown through Nov 7\, 2027. After that: not known ye
+ t (only one year of the game's calendar data\, from build 1.60.1.71619\, i
+ s read so far).\nA scheduled time from WoW Tracker's World of Warcraft: Fo
+ rever schedule data r3\, checked 2027-01-01. It is not read from the game\
+ ; a realm can open early or late around maintenance.\nDetails and sources:
+  https://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:1a001d8606e25a72f00d113d62c26d66
 DTSTAMP:20270101T000000Z
 DTSTART:20270926T120000Z
@@ -1572,6 +2737,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:391baf4ecc33e4af893a07a8df92d37a
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270928
+DTEND;VALUE=DATE:20271005
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, September 28 and gives way on Tuesday
+ \, October 5.\nRegion: Europe (European region).\nRepeats: A week each\, i
+ n turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chan
+ ges is not known.\nKnown through Nov 7\, 2027. After that: not known yet (
+ only one year of the game's calendar data\, from build 1.60.1.71619\, is r
+ ead so far).\nA scheduled time from WoW Tracker's World of Warcraft: Forev
+ er schedule data r3\, checked 2027-01-01. It is not read from the game\; a
+  realm can open early or late around maintenance.\nDetails and sources: ht
+ tps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1634,6 +2827,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:47b493b0c5f1edc56cd2aafa7f5ee147
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271012
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, October 5 and gives way on Tuesday\, 
+ October 12.\nRegion: Europe (European region).\nRepeats: A week each\, in 
+ turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it change
+ s is not known.\nKnown through Nov 7\, 2027. After that: not known yet (on
+ ly one year of the game's calendar data\, from build 1.60.1.71619\, is rea
+ d so far).\nA scheduled time from WoW Tracker's World of Warcraft: Forever
+  schedule data r3\, checked 2027-01-01. It is not read from the game\; a r
+ ealm can open early or late around maintenance.\nDetails and sources: http
+ s://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:758526f5c60d1c27bf470742bb87df90
 DTSTAMP:20270101T000000Z
 DTSTART:20271010T120000Z
@@ -1658,6 +2879,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2c3fb1142b3bd4e8abfb061636b54311
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271019
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, October 12 and gives way on Tuesday\,
+  October 19.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1718,6 +2967,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:fdadebbc89c3e43e49fcfd7b077ee30c
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271026
+SUMMARY:Call to Arms: Darkspear Islands (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, October 19 and gives way on Tuesday\,
+  October 26.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:7b70e264fd3b9994d531d294c29d1c1a
 DTSTAMP:20270101T000000Z
 DTSTART:20271024T120000Z
@@ -1742,6 +3019,34 @@ DESCRIPTION:Predicted time: the dates are confirmed\; the start time on Eur
 LOCATION:World of Warcraft: The coasts of Stranglethorn Vale
 URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
 CATEGORIES:Outdoor events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:3169973f81dba5c41eba00d371253097
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271026
+DTEND;VALUE=DATE:20271102
+SUMMARY:Call to Arms: Arathi Basin (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, October 26 and gives way on Tuesday\,
+  November 2.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1774,6 +3079,34 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:36e27865c49a23e1341b9c8eeb412b2b
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271109
+SUMMARY:Call to Arms: Warsong Gulch (Predicted)
+DESCRIPTION:Predicted: The order is the loop in the game's calendar data: D
+ arkspear Islands\, Arathi Basin and Warsong Gulch\, a week each\, and play
+ ers have named the same ones since November 2026. Players in this region s
+ aw the change on Tuesdays in December 2026\, not on the Wednesday reset. T
+ he hour is not known: the data says 08:00 server time\, which nobody has c
+ onfirmed. Blizzard has not published the weeks.\nPlayers earn more Honor i
+ n the battleground of the week.\nWhole days\, because the hour it changes 
+ is not known: it starts on Tuesday\, November 2 and gives way on Tuesday\,
+  November 9.\nRegion: Europe (European region).\nRepeats: A week each\, in
+  turn: Darkspear Islands\, Arathi Basin\, Warsong Gulch. The hour it chang
+ es is not known.\nKnown through Nov 7\, 2027. After that: not known yet (o
+ nly one year of the game's calendar data\, from build 1.60.1.71619\, is re
+ ad so far).\nA scheduled time from WoW Tracker's World of Warcraft: Foreve
+ r schedule data r3\, checked 2027-01-01. It is not read from the game\; a 
+ realm can open early or late around maintenance.\nDetails and sources: htt
+ ps://radmagelabs.com/wow/#forever
+LOCATION:World of Warcraft: Battlegrounds
+URL:https://wago.tools/db2/Holidays?build=1.60.1.71619
+CATEGORIES:Small events
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:1a05e2e692ed85e56ac05941af8d2d5d
 DTSTAMP:20270101T000000Z
 DTSTART:20271107T130000Z
@@ -1802,16 +3135,18 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:f0ccac2b3d1bb67a8c70abdba96ef625
+UID:2c2c82aa27ac6fe25884b10680bf2e7e
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20271108
 DTEND;VALUE=DATE:20271109
 SUMMARY:Not known yet from here: Holidays\, Darkmoon Faire\, Outdoor events
-DESCRIPTION:Holidays\, Darkmoon Faire\, Outdoor events: Known through Nov 7
- \, 2027. After that: not known yet (only one year of the game's calendar d
- ata\, from build 1.60.1.71619\, is read so far).\nThis calendar gains entr
- ies when WoW Tracker's schedule data is updated. A day with nothing after 
- this is not known to be empty. https://radmagelabs.com/wow/#forever
+ \, Small events
+DESCRIPTION:Holidays\, Darkmoon Faire\, Outdoor events\, Small events: Know
+ n through Nov 7\, 2027. After that: not known yet (only one year of the ga
+ me's calendar data\, from build 1.60.1.71619\, is read so far).\nThis cale
+ ndar gains entries when WoW Tracker's schedule data is updated. A day with
+  nothing after this is not known to be empty. https://radmagelabs.com/wow/
+ #forever
 URL:https://radmagelabs.com/wow/#forever
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT

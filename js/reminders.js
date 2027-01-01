@@ -98,7 +98,8 @@
       const lead = leadFor(e.id, s, leads, engine.isFrequent(sch)).minutes;
       // Asking the engine only for windows that start by now + lead is the "lead minutes before" bound.
       for (const w of engine.windows(sch, now + 1, now + lead * MIN + 1)) {
-        if (w.start > now) out.push({ key: key(region, e.id, w.start, lead, edition), event: e, start: w.start, end: w.end, name: w.name || e.name, lead });
+        // Known only by date: there is no start to count back from, so nothing is ever due.
+        if (w.start > now && !w.days) out.push({ key: key(region, e.id, w.start, lead, edition), event: e, start: w.start, end: w.end, name: w.name || e.name, lead });
       }
     }
     return out.sort((a, b) => a.start - b.start || a.name.localeCompare(b.name) || byId(a, b));
@@ -116,6 +117,7 @@
    *   'off'      reminders are turned off
    *   'hourly'   the event repeats every hour or more often and those are not asked for
    *   'hidden'   the event is hidden
+   *   'untimed'  the day it starts is known and the hour is not (trigger is null, days has the dates)
    *   'none'     nothing more of it is scheduled in this region (start and trigger are null)
    * In order of reminder time, then start, name and id, so two at one moment always come the same way
    * round; events with nothing scheduled come last, by name. Same arguments as due().
@@ -128,7 +130,8 @@
       const lead = leadFor(e.id, s, leads, frequent);
       const w = sch ? engine.windows(sch, now + 1, now + LOOK_AHEAD_MS).find((x) => x.start > now) : null;
       const row = { event: e, name: (w && w.name) || e.name, frequent, lead: lead.minutes, own: lead.own, start: null, end: null, trigger: null, key: null, state: 'none' };
-      if (w) {
+      if (w && w.days) Object.assign(row, { start: w.start, end: w.end, days: w.days, state: hide.has(e.id) ? 'hidden' : 'untimed' });
+      else if (w) {
         Object.assign(row, { start: w.start, end: w.end, trigger: w.start - lead.minutes * MIN, key: key(region, e.id, w.start, lead.minutes, edition) });
         row.state = hide.has(e.id) ? 'hidden' : !s.on ? 'off' : frequent && !s.hourly ? 'hourly' : row.trigger <= now ? 'due' : 'on';
       }

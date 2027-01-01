@@ -38,6 +38,8 @@ I have not tested them everywhere. Google Calendar subscribed to a test feed wri
 
 Overlays for OBS, or any other program with a browser source: the resets, any event, or a list of what is on and what comes next, for the Americas or Europe and for Retail or WoW: Forever. Open **Streamer Mode** beside the version at the top of the page (on a narrow screen, at the bottom), pick timers and a look, watch the live preview, and copy the address. Everything is in that address. There is no account and nothing to install, nothing is saved, and every browser source can have its own.
 
+![Streamer Mode open over the tracker: the daily and weekly reset, the Trading Post and the Darkmoon Faire picked, for the Americas and Retail, the layout, background and text size under the live preview of the overlay, the recommended source size, the overlay address, and the Copy OBS URL button](screenshots/streamer-mode.png)
+
 ### Add it to OBS
 
 1. In Streamer Mode, press **Copy OBS URL**, and note the recommended width and height shown under the preview.

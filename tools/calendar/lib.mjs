@@ -24,8 +24,8 @@ export const HEADERS = {
   descriptions: ['ID', 'Description_lang'],
 };
 
-/** Client products and the edition whose data they feed. */
-export const PRODUCTS = { wow: 'retail', wowt: 'retail', wowf: 'forever' };
+/** Client products and the edition whose data they are compared with: wow and wowf are live; wowt, wowxptr and wow_classic_beta (Forever's next patch) are test realms, which never confirm anything. */
+export const PRODUCTS = { wow: 'retail', wowt: 'retail', wowxptr: 'retail', wowf: 'forever', wow_classic_beta: 'forever' };
 /** Retail's server clocks, as its data's bases say: Americas rows on Pacific time, Europe's on Central European time. */
 export const RETAIL_ZONES = { us: 'America/Los_Angeles', eu: 'Europe/Paris' };
 /** A row's region mask: 0 is every region; bit 1 the Americas, bit 4 Europe. Other bits are regions not tracked here. */

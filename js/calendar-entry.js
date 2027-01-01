@@ -20,6 +20,11 @@
     if (s && s.status) return { status: s.status, part: s.part || null, basis: s.basis };
     return { status: e.status, part: null, basis: e.basis };
   }
+  /** The sentence that says an event is over for good, once its last time in the region has passed; otherwise null. */
+  function endedFor(e, region, now) {
+    const s = S.scheduleFor(e, region);
+    return e.ended && s && s.until && Date.parse(s.until) <= now ? e.ended : null;
+  }
   const predictedLabel = (st) => (st.status !== 'predicted' ? '' : st.part === 'time' ? ' (Predicted time)' : ' (Predicted)');
   /** Repeats every hour or more often: never an entry in a file of many events, nor in a feed. */
   const isFrequent = (s) => Boolean(s && s.type === 'every' && s.periodMin < 1440);
@@ -106,7 +111,7 @@
     return { file, address, webcal, google: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}` };
   }
 
-  const CalendarEntry = { KIND, statusFor, predictedLabel, isFrequent, calendarName, coverageText, entry, FEED_FILES, subscribeLinks };
+  const CalendarEntry = { KIND, statusFor, endedFor, predictedLabel, isFrequent, calendarName, coverageText, entry, FEED_FILES, subscribeLinks };
   if (node) module.exports = CalendarEntry;
   else root.WoWCalendarEntry = CalendarEntry;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

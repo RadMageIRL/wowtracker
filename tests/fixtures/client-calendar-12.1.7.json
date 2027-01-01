@@ -1,7 +1,7 @@
 {
- "note": "Rows of the game client Holidays table (live build 12.1.5.70783; its Holidays table is byte-identical to 12.1.5.70575, which data r1 used) for every holiday the data cites. \"rows\": their windows decoded by an independent Python script with hand-written US and EU daylight-saving rules. \"table\": the rows themselves (dates, durations, region masks, flags; the description only as its SHA-256), read by tools/calendar for its checks. Source: https://wago.tools/db2/Holidays/csv?build=12.1.5.70783",
+ "note": "Rows of the game client Holidays table (live build 12.1.7.71586) for every holiday the data cites. \"rows\": their windows decoded by an independent Python script with hand-written US and EU daylight-saving rules. \"table\": the rows themselves (dates, durations, region masks, flags; the description only as its SHA-256), read by tools/calendar for its checks. Source: https://wago.tools/db2/Holidays/csv?build=12.1.7.71586",
  "product": "wow",
- "build": "12.1.5.70783",
+ "build": "12.1.7.71586",
  "rows": [
   {
    "holidayId": 479,
@@ -30,6 +30,32 @@
    "packed": 445675520,
    "startUtc": "2026-10-02T07:00:00Z",
    "endUtc": "2026-10-11T07:00:00Z"
+  },
+  {
+   "holidayId": 643,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2026-10-06 08:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 445741568,
+   "startUtc": "2026-10-06T15:00:00Z",
+   "endUtc": "2026-10-13T14:00:00Z"
+  },
+  {
+   "holidayId": 652,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2026-10-07 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 445757760,
+   "startUtc": "2026-10-07T03:00:00Z",
+   "endUtc": "2026-10-14T02:00:00Z"
   },
   {
    "holidayId": 563,
@@ -398,6 +424,19 @@
    "endUtc": "2026-12-02T03:00:00Z"
   },
   {
+   "holidayId": 563,
+   "name": "Battleground Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2026-12-01 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 447756736,
+   "startUtc": "2026-12-01T15:00:00Z",
+   "endUtc": "2026-12-08T14:00:00Z"
+  },
+  {
    "holidayId": 565,
    "name": "Pet Battle Bonus Event",
    "region": "us",
@@ -411,17 +450,30 @@
    "endUtc": "2026-12-08T14:00:00Z"
   },
   {
-   "holidayId": 563,
-   "name": "Battleground Bonus Event",
+   "holidayId": 1425,
+   "name": "Turbulent Timeways",
    "region": "us",
    "regionMask": 961,
-   "wall": "2026-12-01 08:00",
+   "wall": "2026-12-01 07:00",
+   "durationsH": [
+    1344
+   ],
+   "packed": 447756736,
+   "startUtc": "2026-12-01T15:00:00Z",
+   "endUtc": "2027-01-26T15:00:00Z"
+  },
+  {
+   "holidayId": 1669,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2026-12-01 07:00",
    "durationsH": [
     167
    ],
-   "packed": 447756800,
-   "startUtc": "2026-12-01T16:00:00Z",
-   "endUtc": "2026-12-08T15:00:00Z"
+   "packed": 447756736,
+   "startUtc": "2026-12-01T15:00:00Z",
+   "endUtc": "2026-12-08T14:00:00Z"
   },
   {
    "holidayId": 599,
@@ -439,6 +491,32 @@
   {
    "holidayId": 602,
    "name": "Battleground Bonus Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2026-12-02 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 447772992,
+   "startUtc": "2026-12-02T04:00:00Z",
+   "endUtc": "2026-12-09T03:00:00Z"
+  },
+  {
+   "holidayId": 1458,
+   "name": "Turbulent Timeways",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2026-12-02 05:00",
+   "durationsH": [
+    1344
+   ],
+   "packed": 447772992,
+   "startUtc": "2026-12-02T04:00:00Z",
+   "endUtc": "2027-01-27T04:00:00Z"
+  },
+  {
+   "holidayId": 1667,
+   "name": "Timewalking Dungeon Event",
    "region": "eu",
    "regionMask": 4,
    "wall": "2026-12-02 05:00",
@@ -504,6 +582,32 @@
    "endUtc": "2026-12-08T08:00:00Z"
   },
   {
+   "holidayId": 1703,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2026-12-08 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 447871424,
+   "startUtc": "2026-12-08T15:00:00Z",
+   "endUtc": "2026-12-15T14:00:00Z"
+  },
+  {
+   "holidayId": 1705,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2026-12-09 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 447887680,
+   "startUtc": "2026-12-09T04:00:00Z",
+   "endUtc": "2026-12-16T03:00:00Z"
+  },
+  {
    "holidayId": 141,
    "name": "Feast of Winter Veil",
    "region": "eu",
@@ -519,6 +623,19 @@
   {
    "holidayId": 1559,
    "name": "Delves Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2026-12-15 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 447986112,
+   "startUtc": "2026-12-15T15:00:00Z",
+   "endUtc": "2026-12-22T14:00:00Z"
+  },
+  {
+   "holidayId": 1722,
+   "name": "Timewalking Dungeon Event",
    "region": "us",
    "regionMask": 961,
    "wall": "2026-12-15 07:00",
@@ -556,6 +673,32 @@
    "endUtc": "2026-12-23T03:00:00Z"
   },
   {
+   "holidayId": 1720,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2026-12-16 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 448002368,
+   "startUtc": "2026-12-16T04:00:00Z",
+   "endUtc": "2026-12-23T03:00:00Z"
+  },
+  {
+   "holidayId": 1508,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 2017,
+   "wall": "2026-12-22 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 448100800,
+   "startUtc": "2026-12-22T15:00:00Z",
+   "endUtc": "2026-12-29T14:00:00Z"
+  },
+  {
    "holidayId": 1802,
    "name": "Midnight Dungeon Event",
    "region": "us",
@@ -569,6 +712,19 @@
    "endUtc": "2026-12-29T14:00:00Z"
   },
   {
+   "holidayId": 1583,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2026-12-23 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 448117056,
+   "startUtc": "2026-12-23T04:00:00Z",
+   "endUtc": "2026-12-30T03:00:00Z"
+  },
+  {
    "holidayId": 1803,
    "name": "Midnight Dungeon Event",
    "region": "eu",
@@ -580,6 +736,32 @@
    "packed": 448117056,
    "startUtc": "2026-12-23T04:00:00Z",
    "endUtc": "2026-12-30T03:00:00Z"
+  },
+  {
+   "holidayId": 559,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2026-12-29 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 448215488,
+   "startUtc": "2026-12-29T15:00:00Z",
+   "endUtc": "2027-01-05T14:00:00Z"
+  },
+  {
+   "holidayId": 622,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2026-12-30 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 448231744,
+   "startUtc": "2026-12-30T04:00:00Z",
+   "endUtc": "2027-01-06T03:00:00Z"
   },
   {
    "holidayId": 658,
@@ -636,6 +818,136 @@
    "endUtc": "2027-01-10T08:00:00Z"
   },
   {
+   "holidayId": 561,
+   "name": "Arena Skirmish Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-01-05 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453065152,
+   "startUtc": "2027-01-05T15:00:00Z",
+   "endUtc": "2027-01-12T14:00:00Z"
+  },
+  {
+   "holidayId": 562,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-01-05 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453065152,
+   "startUtc": "2027-01-05T15:00:00Z",
+   "endUtc": "2027-01-12T14:00:00Z"
+  },
+  {
+   "holidayId": 610,
+   "name": "Arena Skirmish Bonus Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-01-06 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453081408,
+   "startUtc": "2027-01-06T04:00:00Z",
+   "endUtc": "2027-01-13T03:00:00Z"
+  },
+  {
+   "holidayId": 616,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-01-06 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453081408,
+   "startUtc": "2027-01-06T04:00:00Z",
+   "endUtc": "2027-01-13T03:00:00Z"
+  },
+  {
+   "holidayId": 587,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-01-12 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453179840,
+   "startUtc": "2027-01-12T15:00:00Z",
+   "endUtc": "2027-01-19T14:00:00Z"
+  },
+  {
+   "holidayId": 592,
+   "name": "World Quest Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-01-12 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453179840,
+   "startUtc": "2027-01-12T15:00:00Z",
+   "endUtc": "2027-01-19T14:00:00Z"
+  },
+  {
+   "holidayId": 613,
+   "name": "World Quest Bonus Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-01-13 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453196096,
+   "startUtc": "2027-01-13T04:00:00Z",
+   "endUtc": "2027-01-20T03:00:00Z"
+  },
+  {
+   "holidayId": 628,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-01-13 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453196096,
+   "startUtc": "2027-01-13T04:00:00Z",
+   "endUtc": "2027-01-20T03:00:00Z"
+  },
+  {
+   "holidayId": 643,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-01-19 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453294528,
+   "startUtc": "2027-01-19T15:00:00Z",
+   "endUtc": "2027-01-26T14:00:00Z"
+  },
+  {
+   "holidayId": 652,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-01-20 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 453310784,
+   "startUtc": "2027-01-20T04:00:00Z",
+   "endUtc": "2027-01-27T03:00:00Z"
+  },
+  {
    "holidayId": 638,
    "name": "Call of the Scarab",
    "region": "eu",
@@ -662,30 +974,56 @@
    "endUtc": "2027-01-24T08:00:00Z"
   },
   {
-   "holidayId": 327,
-   "name": "Lunar Festival",
-   "region": "eu",
-   "regionMask": 0,
-   "wall": "2027-02-02 10:00",
+   "holidayId": 563,
+   "name": "Battleground Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-01-26 07:00",
    "durationsH": [
-    336
+    167
    ],
-   "packed": 454064768,
-   "startUtc": "2027-02-02T09:00:00Z",
-   "endUtc": "2027-02-16T09:00:00Z"
+   "packed": 453409216,
+   "startUtc": "2027-01-26T15:00:00Z",
+   "endUtc": "2027-02-02T14:00:00Z"
   },
   {
-   "holidayId": 327,
-   "name": "Lunar Festival",
-   "region": "us",
-   "regionMask": 0,
-   "wall": "2027-02-02 10:00",
+   "holidayId": 602,
+   "name": "Battleground Bonus Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-01-27 05:00",
    "durationsH": [
-    336
+    167
    ],
-   "packed": 454064768,
-   "startUtc": "2027-02-02T18:00:00Z",
-   "endUtc": "2027-02-16T18:00:00Z"
+   "packed": 453425472,
+   "startUtc": "2027-01-27T04:00:00Z",
+   "endUtc": "2027-02-03T03:00:00Z"
+  },
+  {
+   "holidayId": 1559,
+   "name": "Delves Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-02-02 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 454064576,
+   "startUtc": "2027-02-02T15:00:00Z",
+   "endUtc": "2027-02-09T14:00:00Z"
+  },
+  {
+   "holidayId": 1560,
+   "name": "Delves Bonus Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-02-03 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 454080832,
+   "startUtc": "2027-02-03T04:00:00Z",
+   "endUtc": "2027-02-10T03:00:00Z"
   },
   {
    "holidayId": 479,
@@ -716,6 +1054,32 @@
    "endUtc": "2027-02-14T08:00:00Z"
   },
   {
+   "holidayId": 327,
+   "name": "Lunar Festival",
+   "region": "eu",
+   "regionMask": 0,
+   "wall": "2027-02-05 10:00",
+   "durationsH": [
+    336
+   ],
+   "packed": 454113920,
+   "startUtc": "2027-02-05T09:00:00Z",
+   "endUtc": "2027-02-19T09:00:00Z"
+  },
+  {
+   "holidayId": 327,
+   "name": "Lunar Festival",
+   "region": "us",
+   "regionMask": 0,
+   "wall": "2027-02-05 10:00",
+   "durationsH": [
+    336
+   ],
+   "packed": 454113920,
+   "startUtc": "2027-02-05T18:00:00Z",
+   "endUtc": "2027-02-19T18:00:00Z"
+  },
+  {
    "holidayId": 423,
    "name": "Love is in the Air",
    "region": "eu",
@@ -740,6 +1104,58 @@
    "packed": 454163072,
    "startUtc": "2027-02-08T18:00:00Z",
    "endUtc": "2027-02-22T18:00:00Z"
+  },
+  {
+   "holidayId": 1056,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-02-09 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 454179264,
+   "startUtc": "2027-02-09T15:00:00Z",
+   "endUtc": "2027-02-16T14:00:00Z"
+  },
+  {
+   "holidayId": 1063,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-02-10 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 454195520,
+   "startUtc": "2027-02-10T04:00:00Z",
+   "endUtc": "2027-02-17T03:00:00Z"
+  },
+  {
+   "holidayId": 1802,
+   "name": "Midnight Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-02-16 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 454293952,
+   "startUtc": "2027-02-16T15:00:00Z",
+   "endUtc": "2027-02-23T14:00:00Z"
+  },
+  {
+   "holidayId": 1803,
+   "name": "Midnight Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-02-17 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 454310208,
+   "startUtc": "2027-02-17T04:00:00Z",
+   "endUtc": "2027-02-24T03:00:00Z"
   },
   {
    "holidayId": 634,
@@ -794,6 +1210,58 @@
    "endUtc": "2027-03-09T08:00:00Z"
   },
   {
+   "holidayId": 561,
+   "name": "Arena Skirmish Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-02-23 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 454408640,
+   "startUtc": "2027-02-23T15:00:00Z",
+   "endUtc": "2027-03-02T14:00:00Z"
+  },
+  {
+   "holidayId": 610,
+   "name": "Arena Skirmish Bonus Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-02-24 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 454424896,
+   "startUtc": "2027-02-24T04:00:00Z",
+   "endUtc": "2027-03-03T03:00:00Z"
+  },
+  {
+   "holidayId": 1263,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-03-02 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455113152,
+   "startUtc": "2027-03-02T15:00:00Z",
+   "endUtc": "2027-03-09T14:00:00Z"
+  },
+  {
+   "holidayId": 1265,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-03-03 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455129408,
+   "startUtc": "2027-03-03T04:00:00Z",
+   "endUtc": "2027-03-10T03:00:00Z"
+  },
+  {
    "holidayId": 479,
    "name": "Darkmoon Faire",
    "region": "eu",
@@ -822,6 +1290,45 @@
    "endUtc": "2027-03-14T08:00:00Z"
   },
   {
+   "holidayId": 592,
+   "name": "World Quest Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-03-09 07:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455227840,
+   "startUtc": "2027-03-09T15:00:00Z",
+   "endUtc": "2027-03-16T14:00:00Z"
+  },
+  {
+   "holidayId": 613,
+   "name": "World Quest Bonus Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-03-10 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455244096,
+   "startUtc": "2027-03-10T04:00:00Z",
+   "endUtc": "2027-03-17T03:00:00Z"
+  },
+  {
+   "holidayId": 563,
+   "name": "Battleground Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-03-16 08:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455342592,
+   "startUtc": "2027-03-16T15:00:00Z",
+   "endUtc": "2027-03-23T14:00:00Z"
+  },
+  {
    "holidayId": 644,
    "name": "Un'Goro Madness",
    "region": "eu",
@@ -833,6 +1340,19 @@
    "packed": 522467328,
    "startUtc": "2027-03-16T23:00:00Z",
    "endUtc": "2027-03-19T23:00:00Z"
+  },
+  {
+   "holidayId": 602,
+   "name": "Battleground Bonus Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-03-17 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455358784,
+   "startUtc": "2027-03-17T04:00:00Z",
+   "endUtc": "2027-03-24T03:00:00Z"
   },
   {
    "holidayId": 644,
@@ -874,6 +1394,32 @@
    "endUtc": "2027-03-27T17:00:00Z"
   },
   {
+   "holidayId": 1669,
+   "name": "Timewalking Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-03-23 08:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455457280,
+   "startUtc": "2027-03-23T15:00:00Z",
+   "endUtc": "2027-03-30T14:00:00Z"
+  },
+  {
+   "holidayId": 1667,
+   "name": "Timewalking Dungeon Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-03-24 05:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455473472,
+   "startUtc": "2027-03-24T04:00:00Z",
+   "endUtc": "2027-03-31T03:00:00Z"
+  },
+  {
    "holidayId": 181,
    "name": "Noblegarden",
    "region": "eu",
@@ -898,6 +1444,73 @@
    "packed": 455555712,
    "startUtc": "2027-03-29T17:00:00Z",
    "endUtc": "2027-04-05T17:00:00Z"
+  },
+  {
+   "holidayId": 1559,
+   "name": "Delves Bonus Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-03-30 08:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455571968,
+   "startUtc": "2027-03-30T15:00:00Z",
+   "endUtc": "2027-04-06T14:00:00Z"
+  },
+  {
+   "holidayId": 1560,
+   "name": "Delves Bonus Event",
+   "region": "eu",
+   "regionMask": 4,
+   "wall": "2027-03-31 06:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 455588224,
+   "startUtc": "2027-03-31T04:00:00Z",
+   "endUtc": "2027-04-07T03:00:00Z"
+  },
+  {
+   "holidayId": 479,
+   "name": "Darkmoon Faire",
+   "region": "eu",
+   "regionMask": 0,
+   "wall": "2027-04-02 00:00",
+   "durationsH": [
+    48,
+    168
+   ],
+   "packed": 456161280,
+   "startUtc": "2027-04-01T22:00:00Z",
+   "endUtc": "2027-04-10T22:00:00Z"
+  },
+  {
+   "holidayId": 479,
+   "name": "Darkmoon Faire",
+   "region": "us",
+   "regionMask": 0,
+   "wall": "2027-04-02 00:00",
+   "durationsH": [
+    48,
+    168
+   ],
+   "packed": 456161280,
+   "startUtc": "2027-04-02T07:00:00Z",
+   "endUtc": "2027-04-11T07:00:00Z"
+  },
+  {
+   "holidayId": 1802,
+   "name": "Midnight Dungeon Event",
+   "region": "us",
+   "regionMask": 961,
+   "wall": "2027-04-06 08:00",
+   "durationsH": [
+    167
+   ],
+   "packed": 456227328,
+   "startUtc": "2027-04-06T15:00:00Z",
+   "endUtc": "2027-04-13T14:00:00Z"
   }
  ],
  "table": [
@@ -1015,7 +1628,7 @@
     403749504,
     419887744,
     437516928,
-    454064768
+    454113920
    ],
    "flags": 1,
    "calendarFilterType": 255,
@@ -1166,6 +1779,34 @@
    "descriptionSha256": "242a1a4ae91ef8f9232844d568ebeee8fa79bb72b1af03dffc78ba6041e15cbf"
   },
   {
+   "holidayId": 559,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 961,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    411318784,
+    413219264,
+    420542912,
+    424720896,
+    425736704,
+    436304320,
+    442956288,
+    448215488,
+    458471936
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 222,
+   "descriptionSha256": "4adf9bd9a68dafe3780e87137d98bd3d0625893fb27f450165a06689d89a0429"
+  },
+  {
    "holidayId": 561,
    "name": "Arena Skirmish Bonus Event",
    "kind": "dated",
@@ -1189,7 +1830,12 @@
     441596416,
     442956288,
     444955136,
-    446855616
+    446855616,
+    453065152,
+    454408640,
+    456456704,
+    458357248,
+    460372480
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1198,6 +1844,33 @@
    ],
    "descriptionId": 221,
    "descriptionSha256": "1b081051662e19478658487b9660758dc6d3deb8763869b313dcaa5d88494aa5"
+  },
+  {
+   "holidayId": 562,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 961,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    412219904,
+    413563328,
+    420657600,
+    426965504,
+    436648384,
+    443955712,
+    453065152,
+    459373056
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 220,
+   "descriptionSha256": "94f2f8817638a10283d9959c28c88c7f0046e771f669db5c44ae8434f4d2ca22"
   },
   {
    "holidayId": 563,
@@ -1225,7 +1898,11 @@
     441825792,
     443841024,
     445856256,
-    447756800
+    447756736,
+    453409216,
+    455342592,
+    457357824,
+    458701312
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1272,6 +1949,33 @@
    "descriptionSha256": "baf1906d128e5a92faedd5eae67f01c03fc9e8761c1ee0710e6bd7907ff44946"
   },
   {
+   "holidayId": 587,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 961,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    414464448,
+    420772288,
+    427850240,
+    431454656,
+    438811136,
+    444840448,
+    453179840,
+    459717120
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 224,
+   "descriptionSha256": "8defc5335c45d00fd11dd6faababd1486bda860e0ac19bb4e01f558a07bd50e5"
+  },
+  {
    "holidayId": 592,
    "name": "World Quest Bonus Event",
    "kind": "dated",
@@ -1296,7 +2000,12 @@
     441711104,
     443726336,
     445069824,
-    447084992
+    447084992,
+    453179840,
+    455227840,
+    456571392,
+    458586624,
+    460487168
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1368,7 +2077,11 @@
     441842048,
     443857280,
     445872512,
-    447772992
+    447772992,
+    453425472,
+    455358784,
+    457374080,
+    458717568
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1402,7 +2115,12 @@
     441612672,
     442972544,
     444971392,
-    446871872
+    446871872,
+    453081408,
+    454424896,
+    456472960,
+    458373504,
+    460388736
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1437,7 +2155,12 @@
     441727360,
     443742592,
     445086080,
-    447101248
+    447101248,
+    453196096,
+    455244096,
+    456587648,
+    458602880,
+    460503424
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1446,6 +2169,88 @@
    ],
    "descriptionId": 226,
    "descriptionSha256": "65c9378e4cac7be9ac82994108cfcb597999b42a912443d45ff501bdbf85bdc5"
+  },
+  {
+   "holidayId": 616,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 4,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    412236160,
+    413579584,
+    420673856,
+    426981760,
+    436664640,
+    443971968,
+    453081408,
+    459389312
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 220,
+   "descriptionSha256": "94f2f8817638a10283d9959c28c88c7f0046e771f669db5c44ae8434f4d2ca22"
+  },
+  {
+   "holidayId": 622,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 4,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    411335040,
+    413235520,
+    420559168,
+    424737152,
+    425752960,
+    436320576,
+    442972544,
+    448231744,
+    458488192
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 222,
+   "descriptionSha256": "4adf9bd9a68dafe3780e87137d98bd3d0625893fb27f450165a06689d89a0429"
+  },
+  {
+   "holidayId": 628,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 4,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    414480704,
+    420788544,
+    427866496,
+    431470912,
+    439368064,
+    444856704,
+    453196096,
+    459733376
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 224,
+   "descriptionSha256": "8defc5335c45d00fd11dd6faababd1486bda860e0ac19bb4e01f558a07bd50e5"
   },
   {
    "holidayId": 634,
@@ -1488,6 +2293,33 @@
    "descriptionSha256": "cb8611be6c8310d077e65484236e6912d98054ef38b8e7c6cfe661ab8fff7db5"
   },
   {
+   "holidayId": 643,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 961,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    419543488,
+    421706240,
+    425064960,
+    428194304,
+    431110592,
+    439695872,
+    445741568,
+    453294528
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 237,
+   "descriptionSha256": "44660a14f78892c6218b3aa682d73078e03dc1dba1b8c6437101130ccecd3cf7"
+  },
+  {
    "holidayId": 644,
    "name": "Un'Goro Madness",
    "kind": "annual",
@@ -1506,6 +2338,33 @@
    ],
    "descriptionId": 232,
    "descriptionSha256": "4b3ff6653b82e1a6f33a8f69b2c623b4dcf380cf80d1ac0a44f81d8245d4b949"
+  },
+  {
+   "holidayId": 652,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 4,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    419559744,
+    421722496,
+    425081216,
+    428210560,
+    431126848,
+    439712128,
+    445757760,
+    453310784
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 237,
+   "descriptionSha256": "44660a14f78892c6218b3aa682d73078e03dc1dba1b8c6437101130ccecd3cf7"
   },
   {
    "holidayId": 658,
@@ -1604,7 +2463,8 @@
     429095424,
     436419008,
     440596992,
-    446085632
+    446085632,
+    454179264
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1630,7 +2490,8 @@
     429111680,
     436435264,
     440613248,
-    446101824
+    446101824,
+    454195520
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1656,7 +2517,8 @@
     429980096,
     431339968,
     441481728,
-    446970304
+    446970304,
+    455113152
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1682,7 +2544,8 @@
     429996352,
     431356224,
     441497984,
-    446986560
+    446986560,
+    455129408
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1716,6 +2579,101 @@
    "descriptionSha256": "a3caf16872164b521308a0538d359e6edabf61365f01ae62c6d94451755ab9be"
   },
   {
+   "holidayId": 1425,
+   "name": "Turbulent Timeways",
+   "kind": "dated",
+   "regionMask": 961,
+   "looping": false,
+   "durationsH": [
+    1344
+   ],
+   "dates": [
+    394689024,
+    419543488,
+    424950272,
+    430995904,
+    441940480,
+    447756736
+   ],
+   "flags": 1,
+   "calendarFilterType": 255,
+   "calendarFlags": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "descriptionId": 447,
+   "descriptionSha256": "bcdc8f2f868ec2fbce6bc003f47f3b95aeaa7a1ca65378864c52fd0c292c34f4"
+  },
+  {
+   "holidayId": 1458,
+   "name": "Turbulent Timeways",
+   "kind": "dated",
+   "regionMask": 4,
+   "looping": false,
+   "durationsH": [
+    1344
+   ],
+   "dates": [
+    394705216,
+    419559744,
+    424966528,
+    431012160,
+    442513792,
+    447772992
+   ],
+   "flags": 1,
+   "calendarFilterType": 255,
+   "calendarFlags": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "descriptionId": 447,
+   "descriptionSha256": "bcdc8f2f868ec2fbce6bc003f47f3b95aeaa7a1ca65378864c52fd0c292c34f4"
+  },
+  {
+   "holidayId": 1508,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 2017,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    412449280,
+    412563968,
+    413333952,
+    413448640,
+    414235072,
+    414349760,
+    414579136,
+    414693824,
+    423836160,
+    419887552,
+    426080768,
+    431225280,
+    442841600,
+    448100800,
+    457587200
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "descriptionId": 465,
+   "descriptionSha256": "a0caa40700c26213a282eff8dbaff440df31dd8b6be97396bc9705ce4e497fa5"
+  },
+  {
    "holidayId": 1559,
    "name": "Delves Bonus Event",
    "kind": "dated",
@@ -1741,7 +2699,11 @@
     442612224,
     444611072,
     445970944,
-    447986112
+    447986112,
+    454064576,
+    455571968,
+    457472512,
+    459487744
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1777,7 +2739,11 @@
     442628480,
     444627328,
     445987200,
-    448002368
+    448002368,
+    454080832,
+    455588224,
+    457488768,
+    459504000
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1786,6 +2752,189 @@
    ],
    "descriptionId": 467,
    "descriptionSha256": "c62fe0a31ed132475bc203de53f7742e0fbb1dcd97a047e3e850d9cd8fc05013"
+  },
+  {
+   "holidayId": 1583,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 4,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    412465536,
+    412580160,
+    413350208,
+    413464896,
+    414251328,
+    414366016,
+    414595392,
+    419445056,
+    419903808,
+    423852416,
+    426097024,
+    431241536,
+    442857856,
+    448117056,
+    457603456
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "descriptionId": 465,
+   "descriptionSha256": "a0caa40700c26213a282eff8dbaff440df31dd8b6be97396bc9705ce4e497fa5"
+  },
+  {
+   "holidayId": 1667,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 4,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    424966528,
+    426211712,
+    430340416,
+    436549952,
+    442628480,
+    447772992,
+    455473472
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 483,
+   "descriptionSha256": "48297f9cec15db5990e4adaf6b098611be0b1dbf0de3ef81ddd5e25503085fe5"
+  },
+  {
+   "holidayId": 1669,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 961,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    424950272,
+    426195456,
+    430324160,
+    436533696,
+    442612224,
+    447756736,
+    455457280
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 483,
+   "descriptionSha256": "48297f9cec15db5990e4adaf6b098611be0b1dbf0de3ef81ddd5e25503085fe5"
+  },
+  {
+   "holidayId": 1703,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 961,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    430995904,
+    437303744,
+    442726912,
+    447871424,
+    456342016
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 492,
+   "descriptionSha256": "52e49996b409ffd93dca4e59106ff7b20f5cdb454cb58d6b405d58d901edb9a4"
+  },
+  {
+   "holidayId": 1705,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 4,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    431012160,
+    437320000,
+    442743168,
+    447887680,
+    456358272
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 492,
+   "descriptionSha256": "52e49996b409ffd93dca4e59106ff7b20f5cdb454cb58d6b405d58d901edb9a4"
+  },
+  {
+   "holidayId": 1720,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 4,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    442513792,
+    443627904,
+    448002368,
+    457259392
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 493,
+   "descriptionSha256": "9abe7be035da3944ff00c5d5a3ec829ee7472fbd0114204c98934b050c35fa7a"
+  },
+  {
+   "holidayId": 1722,
+   "name": "Timewalking Dungeon Event",
+   "kind": "dated",
+   "regionMask": 961,
+   "looping": false,
+   "durationsH": [
+    167
+   ],
+   "dates": [
+    441940480,
+    443611648,
+    447986112,
+    457243136
+   ],
+   "flags": 13,
+   "calendarFilterType": 0,
+   "calendarFlags": [
+    3
+   ],
+   "descriptionId": 493,
+   "descriptionSha256": "9abe7be035da3944ff00c5d5a3ec829ee7472fbd0114204c98934b050c35fa7a"
   },
   {
    "holidayId": 1802,
@@ -1812,7 +2961,11 @@
     442841600,
     444725760,
     446740928,
-    448100800
+    448100800,
+    454293952,
+    456227328,
+    458242560,
+    459602432
    ],
    "flags": 13,
    "calendarFilterType": 0,
@@ -1847,7 +3000,11 @@
     442857856,
     444742016,
     446757184,
-    448117056
+    448117056,
+    454310208,
+    456259968,
+    458258816,
+    459618688
    ],
    "flags": 13,
    "calendarFilterType": 0,

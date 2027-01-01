@@ -10,6 +10,11 @@ const DATA = require('../events-data.js');
 const FOREVER = require('../forever-data.js');
 
 const ENGINE = { scheduleFor: S.scheduleFor, windows: S.windows, isFrequent: (s) => s.type === 'every' && s.periodMin < 1440 };
+// One event id at one moment in both editions, which only a key that names the edition can tell apart. The real data
+// had it until 12.1.7 moved Retail's Lunar Festival, so Retail's European one is put back on Forever's start here.
+const SAME_START = Date.parse('2027-02-02T09:00:00Z');
+const SAME = JSON.parse(JSON.stringify(DATA.events));
+SAME.find((e) => e.id === 'lunar-festival').schedules.eu.windows[0].start = new Date(SAME_START).toISOString();
 const ON = { on: true, lead: 15, notify: false, hourly: false };
 const due = (iso, over = {}) => Rem.due(Object.assign({ events: DATA.events, region: 'us', now: Date.parse(iso), settings: ON, starred: ['world-boss-thormbelan'], hidden: [], engine: ENGINE }, over))
   .map((x) => `${x.event.id} ${new Date(x.start).toISOString()}`);
@@ -79,13 +84,13 @@ export function reminderTests(test) {
   // ---- Editions: Retail's keys and records as in v0.2; another edition's named first ----
 
   test('Retail\'s reminder keys are v0.2\'s, byte for byte; Forever\'s name the edition first, so the same event at the same moment is two reminders', () => {
-    const start = Date.parse('2027-02-02T09:00:00Z'); // the Lunar Festival in Europe: the same instant in both editions
+    const start = SAME_START;
     assert.equal(Rem.key('eu', 'lunar-festival', start, 15), 'eu|lunar-festival|1801558800000|15');
     assert.equal(Rem.key('eu', 'lunar-festival', start, 15, 'retail'), 'eu|lunar-festival|1801558800000|15');
     assert.equal(Rem.key('eu', 'lunar-festival', start, 15, 'forever'), 'forever|eu|lunar-festival|1801558800000|15');
     const at = (events, edition) => Rem.due({ events, region: 'eu', now: start - 10 * 60000, settings: ON, starred: ['lunar-festival'], hidden: [], engine: ENGINE, edition }).map((x) => x.key);
-    assert.deepEqual(at(DATA.events), ['eu|lunar-festival|1801558800000|15']);
-    assert.deepEqual(at(DATA.events, 'retail'), ['eu|lunar-festival|1801558800000|15']);
+    assert.deepEqual(at(SAME), ['eu|lunar-festival|1801558800000|15']);
+    assert.deepEqual(at(SAME, 'retail'), ['eu|lunar-festival|1801558800000|15']);
     assert.deepEqual(at(FOREVER.events, 'forever'), ['forever|eu|lunar-festival|1801558800000|15']);
   });
 
@@ -180,7 +185,7 @@ export function reminderTests(test) {
     assert.deepEqual(keysDue('2026-11-15T12:30:00Z', { ...fish, region: 'eu' }), [`forever|eu|stranglethorn-fishing-extravaganza|${t('2026-11-15T13:00:00Z')}|30`]);
     // The same event id in both editions: each edition's leads are its own object, so one never reaches the other.
     const lunar = t('2027-02-02T09:00:00Z'), at = (events, edition, leads) => Rem.due({ events, region: 'eu', now: lunar - 50 * 60000, settings: ON, leads, starred: ['lunar-festival'], hidden: [], engine: ENGINE, edition }).map((x) => x.key);
-    assert.deepEqual(at(DATA.events, 'retail', { 'lunar-festival': 60 }), [`eu|lunar-festival|${lunar}|60`]);
+    assert.deepEqual(at(SAME, 'retail', { 'lunar-festival': 60 }), [`eu|lunar-festival|${lunar}|60`]);
     assert.deepEqual(at(FOREVER.events, 'forever', {}), [], 'Forever has no lead of its own for it: the setting, 15 minutes');
     assert.deepEqual(at(FOREVER.events, 'forever', { 'lunar-festival': 60 }), [`forever|eu|lunar-festival|${lunar}|60`]);
   });
@@ -292,7 +297,7 @@ export function reminderTests(test) {
     assert.deepEqual(brief(up({ now: t('2026-11-17T14:45:00Z'), starred: ['timewalking'] })), ['timewalking due 2026-11-17T15:00:00Z 2026-11-17T14:45:00Z 15']);
     assert.deepEqual(brief(up({ now: t('2026-11-17T14:44:59.999Z'), starred: ['timewalking'] })), ['timewalking on 2026-11-17T15:00:00Z 2026-11-17T14:45:00Z 15']);
     assert.deepEqual(brief(up({ now: t('2026-12-06T08:00:00Z'), starred: ['darkmoon-faire'] })), ['darkmoon-faire on 2027-01-03T08:00:00Z 2027-01-03T07:45:00Z 15'], 'started: the list moves on to its next start');
-    assert.deepEqual(brief(up({ now: t('2026-11-17T15:00:00Z'), starred: ['world-boss-predaxas'] })), ['world-boss-predaxas none null null 15'], 'started, and its next turn is past what the data knows: nothing is made up');
+    assert.deepEqual(brief(up({ now: t('2027-02-09T15:00:00Z'), starred: ['world-boss-predaxas'] })), ['world-boss-predaxas none null null 15'], 'started, and its next turn is past what the data knows: nothing is made up');
     // A row's key is the key the reminder will be delivered under.
     const [row] = up({ starred: ['world-boss-predaxas'], leads: { 'world-boss-predaxas': 60 } });
     assert.equal(row.key, keysDue('2026-11-17T14:30:00Z', { starred: ['world-boss-predaxas'], leads: { 'world-boss-predaxas': 60 } })[0]);

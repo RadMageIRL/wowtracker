@@ -182,7 +182,7 @@ export function shareTests(test) {
     assert.equal(next('2026-11-17T14:00:00Z', own), '2026-11-17T14:45:00.000Z', 'at its own moment it has come: the next one is the other reminder');
     assert.equal(next('2026-11-17T14:45:00Z', own), '2026-11-17T15:00:00.000Z', 'both due: the next change is the start');
     assert.equal(next('2026-11-17T14:59:59.999Z', own), '2026-11-17T15:00:00.000Z');
-    assert.equal(next('2026-11-17T15:00:00Z', own), '2026-12-06T07:45:00.000Z', 'started: the rows moved on, and the next change is the next reminder (the Faire of December 6)');
+    assert.equal(next('2026-11-17T15:00:00Z', own), '2026-12-01T14:45:00.000Z', 'started: the rows moved on, and the next change is the next reminder (Timewalking of December 1)');
     // Whatever the state, the moments are the same: a list that says "off" still follows the clock.
     assert.equal(next('2026-11-17T13:00:00Z', { ...own, settings: { ...ON, on: false } }), '2026-11-17T14:00:00.000Z');
     // Each change it names really is one: just before it the list reads one way, at it another.

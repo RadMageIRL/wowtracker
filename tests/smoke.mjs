@@ -92,6 +92,17 @@ async function open({ at, tz = 'America/Chicago', width = 1280, height = 900, mo
 const text = (page, sel) => page.eval(`(document.querySelector(${JSON.stringify(sel)}) || {}).textContent || ''`);
 const texts = (page, sel) => page.eval(`[...document.querySelectorAll(${JSON.stringify(sel)})].map((e) => e.textContent.trim())`);
 const click = (page, sel) => page.eval(`document.querySelector(${JSON.stringify(sel)}).click()`);
+/**
+ * The page asks for news by itself once, when the browser is idle after the first drawing (up to 1.5 s later on
+ * a slow machine), so a check that counts requests first waits until that one was asked for and its headlines
+ * are on the page. From then on the page asks for nothing by itself for 15 minutes, except its clock check.
+ */
+async function newsSettled(page) {
+  await page.waitFor("document.querySelector('#news-list li a') !== null");
+  assert.equal(page.requests.filter((u) => u.endsWith('/news.json')).length, 1, 'the page asked for news once');
+}
+/** What was asked of the network since `mark` (a length of page.requests), without files made in the page and its own clock check (two samples, 5 s apart). */
+const askedSince = (page, mark) => page.requests.slice(mark).filter((u) => !u.startsWith('blob:') && !/\/\?clock=\d+$/.test(u));
 const cardNames = (page) => texts(page, '#now-list h3');
 const rowNames = (page) => texts(page, '#next-list .row .name');
 
@@ -196,19 +207,85 @@ check('an event moves from Coming up into Happening now when its window opens, a
   await page.close();
 });
 
-check('nothing is shown as live after the data stops: on 2026-12-02 no world boss, Aqir Invasion, Curse Surge or Timewalking, only the December bonus weeks', async () => {
-  const page = await open({ at: utc('2026-12-02T18:05:00Z') });
-  const now = await page.eval(`[...document.querySelectorAll('#now-list [data-id]')].map((e) => e.getAttribute('data-id'))`);
-  assert.deepEqual(now.sort(), ['battleground-bonus', 'pet-battle-bonus', 'wow-anniversary']);
+check('nothing is shown as live after the data stops: on 2026-12-02 no Aqir Invasion, which patch 12.1.7 ended; on 2027-02-17 no world boss or Curse Surge; on 2027-04-10, past every limit, nothing at all', async () => {
+  const live = async (at) => {
+    const page = await open({ at: utc(at) });
+    const now = await page.eval(`[...document.querySelectorAll('#now-list [data-id]')].map((e) => e.getAttribute('data-id'))`);
+    return { page, now: now.sort() };
+  };
+  const dec = await live('2026-12-02T18:05:00Z');
+  assert.deepEqual(dec.now, ['battleground-bonus', 'curse-surge', 'pet-battle-bonus', 'timewalking', 'turbulent-timeways', 'world-boss-cragpine', 'wow-anniversary']);
+  await dec.page.close();
+  const feb = await live('2027-02-17T18:05:00Z');
+  assert.ok(feb.now.length > 0 && !feb.now.some((id) => /^world-boss|^curse-surge|^aqir/.test(id)), feb.now.join());
+  await feb.page.close();
+  // Regions differ: on January 1 the Americas have a world boss and Europe, without a dated report since the patch, says it is not known.
+  for (const [region, boss] of [['us', true], ['eu', false]]) {
+    const page = await open({ at: utc('2027-01-01T18:00:00Z'), prefs: { region } });
+    assert.equal(await page.eval(`document.querySelector('#now-list [data-id="world-boss-cragpine"]') !== null`), boss, region);
+    assert.equal(/^Not known yet from .+: World bosses\.$/.test(await text(page, '#now-gap')), !boss, `${region}: ${await text(page, '#now-gap')}`);
+    await page.close();
+  }
+  // Every category's limit has passed: no card, no row, no reminder of an old week as if it were coming, and the page says why.
+  const apr = await live('2027-04-10T18:05:00Z');
+  assert.deepEqual(apr.now, []);
+  assert.equal(await apr.page.eval(`document.querySelectorAll('#next-list .row, #week-grid [data-details], #calendar .agenda li').length`), 0, 'nothing coming, in the week or in the calendar');
+  assert.equal(await text(apr.page, '#now-empty'), 'Nothing known is in its scheduled window right now.');
+  for (const c of ['Timewalking', 'World bosses', 'Bonus events', 'Holidays', 'Darkmoon Faire', 'Outdoor events', 'Small events']) assert.ok((await text(apr.page, '#now-gap')).includes(c), `${c} is said to be not known yet`);
+  assert.match(await text(apr.page, '#summary [data-reset="weekly"] .value'), /^in 2d /, 'the resets go on: they are rules, not dates');
+  assert.deepEqual(apr.page.problems, []);
+  await apr.page.close();
+});
+
+check('what is over for good says "Ended", not "Not known yet": Aqir Invasion in its details, in a starred reminder and in an overlay, from the patch on and not before; the history stays', async () => {
+  const ENDED = 'Ended with patch 12.1.7 (December 1, 2026 in the Americas, December 2 in Europe).';
+  const page = await open({ at: utc('2027-01-01T18:00:00Z'), url: `${BASE}#retail/aqir-invasion/us`, prefs: { starred: ['aqir-invasion', 'darkmoon-faire'] }, reminders: REM_ON });
+  await page.waitFor(`document.getElementById('details').open`);
+  const rows = await detailRows(page);
+  assert.ok(rows.includes(`When: ${ENDED}`), rows.join(' | '));
+  assert.ok(!rows.some((r) => r.startsWith('Data: ')), 'no "after that: not known yet"');
+  await page.eval(`document.getElementById('details').close()`);
+  await click(page, '#reminders-btn');
+  const up = (await upRows(page)).find((r) => r.id === 'aqir-invasion');
+  assert.deepEqual([up.state, up.when], ['none', ENDED]);
+  assert.deepEqual(page.problems, []);
   await page.close();
+  // The same in an overlay, whose address never changes: the time alone decides.
+  const overlay = async (at) => {
+    const o = await chrome.newPage();
+    await o.startClockAt(utc(at));
+    await o.goto(`${BASE}overlay.html?v=1&events=aqir-invasion,all-outdoor&region=us&edition=retail`);
+    await o.waitFor(`document.body.innerText.includes('Curse Surge')`);
+    const said = await o.eval('document.body.innerText');
+    assert.deepEqual(o.problems, []);
+    await o.close();
+    return said;
+  };
+  assert.match(await overlay('2027-01-01T18:00:00Z'), /Ended/i);
+  assert.doesNotMatch(await overlay('2026-12-01T14:30:00Z'), /Ended/i);
+});
+
+check('a category\'s limit is kept to the second on an open page: Timewalking\'s last known week ends, and at the April 6, 2027 reset the page says "Not known yet", in the Americas and a day later in Europe', async () => {
+  for (const [region, limit, said] of [['us', '2027-04-06T15:00:00Z', 'Tue 6 Apr, 15:00 UTC'], ['eu', '2027-04-07T04:00:00Z', 'Wed 7 Apr, 04:00 UTC']]) {
+    const page = await open({ at: utc(limit) - 6000, tz: 'UTC', prefs: { region, categories: ['timewalking'] } });
+    assert.equal(await page.eval(`document.getElementById('now-gap').hidden`), true, `${region}: known until the limit`);
+    assert.equal(await text(page, '#now-empty'), 'Nothing you follow is in its scheduled window right now.');
+    await page.waitFor(`!document.getElementById('now-gap').hidden`, 15000);
+    const when = await page.eval('Date.now()');
+    assert.ok(when >= utc(limit) && when < utc(limit) + 4000, `${region}: it changed at ${new Date(when).toISOString()}`);
+    assert.equal(await text(page, '#now-gap'), `Not known yet from ${said}: Timewalking.`);
+    assert.equal(await text(page, '#now-empty'), 'Nothing known is in its scheduled window right now.');
+    assert.deepEqual(page.problems, []);
+    await page.close();
+  }
 });
 
 // ---- Labels ----
 
-check('Predicted labels sit on the predicted events only; in the Americas the one confirmed event with a predicted start time says so', async () => {
+check('Predicted labels sit on the predicted events only; in the Americas no confirmed event has a predicted start time', async () => {
   const page = await open({ at: utc('2026-10-28T01:30:00Z') });
   const rows = await page.eval(`[...document.querySelectorAll('#calendar .agenda li')].map((li) => [li.getAttribute('data-id'), (li.querySelector('.badge.predicted') || {}).textContent || ''])`);
-  for (const [id, badge] of rows) assert.equal(badge, id.startsWith('world-boss-') ? 'Predicted' : id === 'battleground-bonus' ? 'Predicted time' : '', id);
+  for (const [id, badge] of rows) assert.equal(badge, id.startsWith('world-boss-') ? 'Predicted' : '', id);
   assert.ok(rows.some(([id]) => id === 'battleground-bonus'));
   assert.ok(rows.length > 30, `${rows.length} calendar rows`);
   await page.close();
@@ -278,7 +355,7 @@ check('with no events the resets still count down and every list says it is empt
   assert.match(await text(page, '[data-reset="weekly"]'), /in 6d 13h/);
   assert.equal(await page.eval(`document.getElementById('now-empty').hidden`), false);
   assert.equal(await page.eval(`document.getElementById('next-empty').hidden`), false);
-  assert.match(await text(page, '#calendar'), /^October 2026Nothing you follow this month\.November 2026Nothing you follow this month\.December 2026Not known yet from/);
+  assert.match(await text(page, '#calendar'), /^October 2026Nothing you follow this month\.November 2026Nothing you follow this month\.December 2026Nothing you follow this month\.January 2027Nothing you follow this month\.February 2027Not known yet from Tue, Feb 16/);
   // This server has no news.json (like github.io); the 404 is the only thing allowed, and news says so.
   await page.waitFor(`/cannot load/.test(document.getElementById('news-note').textContent)`);
   assert.deepEqual(page.problems.filter((p) => !/^HTTP 404 \S+\/news\.json$/.test(p)), []);
@@ -418,6 +495,20 @@ async function asPublished(base, newsBody, { hash = '', at = '2026-10-28T01:30:0
   return { page, asked };
 }
 
+check('the page\'s own news request is never taken for something a button sent: held back and answered late, it is over before the counting begins, and a request made after that is still counted', async () => {
+  for (const [held, url] of [[0, BASE], [400, BASE], [1400, BASE], [0, SLOW_NEWS], [600, SLOW_NEWS]]) {
+    const page = await open({ at: utc('2026-11-10T18:00:00Z'), url, before: `window.requestIdleCallback = (f) => setTimeout(f, ${held});` });
+    await newsSettled(page);
+    const mark = page.requests.length;
+    await click(page, '#backup-btn');
+    await sleep(300);
+    assert.deepEqual(askedSince(page, mark), [], `held back ${held} ms`);
+    await page.eval(`fetch('news.json?sent=1').then(() => 1)`);
+    assert.deepEqual(askedSince(page, mark), [`${url}news.json?sent=1`], 'a request after that is counted');
+    await page.close();
+  }
+});
+
 check('news.json is asked for only where config.js says it is passed through: radmagelabs.com yes, GitHub Pages never', async () => {
   const labs = await asPublished('https://radmagelabs.com/wow/', FEED);
   await labs.page.waitFor(`document.querySelectorAll('#news-list li a').length === 3`);
@@ -518,7 +609,7 @@ check('Today keeps what is on at some point today, in every list, up to the next
   await sunday.close();
 });
 
-check('This week keeps the week the overview shows first (the reset week; Monday to Monday in Forever); Today and This week are one at a time, and pressing again turns it off', async () => {
+check('This week keeps the week the overview shows first (the reset week, in Retail and in Forever); Today and This week are one at a time, and pressing again turns it off', async () => {
   const at = utc('2026-11-10T18:00:00Z'), weekEnd = utc('2026-11-17T15:00:00Z');
   const page = await open({ at });
   await click(page, '[data-quick="week"]');
@@ -533,8 +624,8 @@ check('This week keeps the week the overview shows first (the reset week; Monday
   await page.close();
   const forever = await open({ at, url: `${BASE}#forever` });
   await click(forever, '[data-quick="week"]');
-  assert.match(await text(forever, '#quick-status'), /^Only what is on this week \(Mon, Nov 9 to Mon, Nov 16\): \d+ events\.$/);
-  assert.ok((await texts(forever, '#next-list .name')).every((n) => n === 'Stranglethorn Fishing Extravaganza'), 'Sunday\'s contest, nothing after Monday');
+  assert.match(await text(forever, '#quick-status'), /^Only what is on this reset week \(Tue, Nov 10 to Tue, Nov 17\): \d+ events\.$/);
+  assert.ok((await texts(forever, '#next-list .name')).every((n) => n === 'Stranglethorn Fishing Extravaganza'), 'Sunday\'s contest, nothing after the reset');
   assert.deepEqual(forever.problems, []);
   await forever.close();
 });
@@ -614,7 +705,7 @@ check('a name opens its details from the data only: when, how long, both regions
   assert.equal(dl.Europe, 'Starts Tue, Oct 27, 11:00 PM (Predicted)', 'Europe is still in the week before (its reset is Wednesday 04:00 UTC)');
   assert.equal(dl.Where, luashal.zone);
   assert.equal(dl['How sure'], `Predicted. ${luashal.basis}`);
-  assert.match(dl.Data, /^Known until Tue, Dec 1, 9:00 AM\. After that: not known yet/);
+  assert.match(dl.Data, /^Known until Tue, Feb 16, 9:00 AM\. After that: not known yet/);
   assert.equal('About' in dl, false, 'no description where the data has none');
   assert.deepEqual(await page.eval(`[...document.querySelectorAll('#details .details-sources a')].map((a) => a.href)`), luashal.sources.map((s) => s.url));
   await page.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
@@ -705,11 +796,11 @@ check('the Weekly overview names the date of each end, so a week-long span reads
   assert.ok(a.includes('Darkmoon Faire | from Sun, Nov 1, 12:00 AM · on now') && b.includes('Darkmoon Faire | until Sun, Nov 8, 12:00 AM'), `${a.join('\n')}\n${b.join('\n')}`);
   assert.ok(!b.some((x) => / on now$/.test(x)), 'next week says nothing is on now');
   await faire.close();
-  // Forever's calendar weeks, and the US change of clocks inside a reset week (10:00 AM CDT to 8:00 AM CST).
+  // Forever's reset weeks (Blizzard's raid reset: Tuesday 15:00 UTC in the Americas), and the US change of clocks inside a reset week (10:00 AM CDT to 8:00 AM CST).
   const forever = await open({ at: utc('2026-11-10T18:00:00Z'), url: `${BASE}#forever` });
   assert.deepEqual(await weekText(forever), [
-    ['This week Mon, Nov 9 to Mon, Nov 16', 'Darkmoon Faire: Elwynn Forest | from Mon, Nov 9, 4:00 AM · on now', 'Stranglethorn Fishing Extravaganza | Sun, Nov 15, 2:00 PM to 4:00 PM'],
-    ['Next week Mon, Nov 16 to Mon, Nov 23', 'Darkmoon Faire: Elwynn Forest | until Mon, Nov 16, 4:00 AM', 'Stranglethorn Fishing Extravaganza | Sun, Nov 22, 2:00 PM to 4:00 PM']]);
+    ['This reset week Tue, Nov 10 to Tue, Nov 17', 'Darkmoon Faire: Elwynn Forest | until Mon, Nov 16, 4:00 AM · on now', 'Stranglethorn Fishing Extravaganza | Sun, Nov 15, 2:00 PM to 4:00 PM'],
+    ['Next reset week Tue, Nov 17 to Tue, Nov 24', 'Stranglethorn Fishing Extravaganza | Sun, Nov 22, 2:00 PM to 4:00 PM']]);
   await forever.close();
   const dst = await open({ at: utc('2026-10-28T01:30:00Z') });
   assert.ok((await weekText(dst))[0].includes('Warlords of Draenor Timewalking | Tue, Oct 27, 10:00 AM to Tue, Nov 3, 8:00 AM · on now'), (await weekText(dst))[0].join('\n'));
@@ -775,9 +866,10 @@ check('Export to calendar saves what the filters show, on now and coming up, as 
   assert.equal(await page.eval(`document.getElementById('export-dialog').open`), true);
   assert.equal(await text(page, '#export-scope'), 'Americas, with your filters: all categories · 7 days · Local · 1 hidden. Hidden events are left out.');
   assert.match(await text(page, '#export-notes'), /Left out: Aqir Invasion, Curse Surge \(repeat every hour or more often\)/);
+  await newsSettled(page);
   const before = page.requests.length;
   const file = await saved(page, () => click(page, '#export-go'));
-  assert.equal(page.requests.filter((u, i) => i >= before && !u.startsWith('blob:')).length, 0, 'the export asks nothing of the network');
+  assert.deepEqual(askedSince(page, before), [], 'the export asks nothing of the network');
   assert.equal(file.name, 'wowtracker-americas-2026-10-28.ics');
   // The windows the engine gives for the same filters: overlapping now .. now + 7 days, not hidden, not hourly.
   const DATA = require(join(DIR, 'events-data.js'));
@@ -864,6 +956,7 @@ check('Subscribe to calendar offers the feed of the game version and region on s
     const page = await open({ at: utc('2026-11-10T18:00:00Z'), url: edition === 'retail' ? BASE : `${BASE}#forever` });
     assert.equal(await text(page, '#subscribe-btn'), 'Subscribe to calendar');
     assert.equal(await page.eval(`document.getElementById('subscribe-btn').offsetParent !== null && document.getElementById('export-btn').offsetParent !== null`), true, 'beside Export to calendar, which stays');
+    await newsSettled(page);
     for (const region of ['us', 'eu']) {
       await click(page, `[data-region="${region}"]`);
       const before = page.requests.length;
@@ -881,7 +974,7 @@ check('Subscribe to calendar offers the feed of the game version and region on s
       assert.ok(file.includes(`\r\nSOURCE;VALUE=URI:${got.address}\r\n`), feed);
       assert.match(got.which, new RegExp(`^${got.name.replace(/[()]/g, '\\$&')}: World of Warcraft.* events for the ${region === 'us' ? 'Americas' : 'Europe'} region \\(`));
       assert.match(got.coverage, edition === 'retail' ? /^Scheduled events through Mar 31, 2027 at most, with an all-day entry, "Not known yet from here"/ : /^Scheduled events through Nov 7, 2027 at most/);
-      assert.deepEqual(page.requests.slice(before).filter((u) => !u.includes('?clock=')), [], 'opening it asks nothing of the network');
+      assert.deepEqual(askedSince(page, before), [], 'opening it asks nothing of the network');
       seen.push(got.address);
       await click(page, '#subscribe-dialog [data-close]');
       assert.equal(await page.eval(`document.getElementById('subscribe-dialog').open`), false);
@@ -1356,6 +1449,7 @@ check('Back up settings: Copy and Download give one line that brings back settin
   assert.equal(await page.eval(`document.getElementById('backup-dialog').open`), true);
   assert.match(await text(page, '#backup-dialog'), /Safari can remove them by itself after 7 days/);
   assert.equal(await text(page, '#backup-what'), 'This browser now: Europe · reminders 30 min before. Retail: 2 starred · 1 hidden · 2 checklist tasks. Forever: nothing saved.');
+  await newsSettled(page);
   const sentBefore = page.requests.length;
   await click(page, '#backup-copy');
   await page.waitFor(`navigator.clipboard.readText().then((t) => t.startsWith('{"app":"wowtracker"'))`);
@@ -1365,7 +1459,7 @@ check('Back up settings: Copy and Download give one line that brings back settin
   assert.equal(file.name, 'wowtracker-settings-2026-11-10.json');
   assert.deepEqual(JSON.parse(file.text).editions, JSON.parse(copied).editions);
   assert.deepEqual([JSON.parse(copied).format, Object.keys(JSON.parse(copied).editions)], [2, ['retail']], 'Forever has nothing saved, so it is not in the backup');
-  assert.deepEqual(page.requests.slice(sentBefore).filter((u) => !u.startsWith('blob:') && !u.includes('?clock=')), [], 'nothing is sent');
+  assert.deepEqual(askedSince(page, sentBefore), [], 'nothing is sent');
   // The browser forgets everything (cleared site data, or Safari after 7 days).
   await page.eval('localStorage.clear()');
   await page.reload();
@@ -1597,16 +1691,20 @@ check('a "#forever" link shows Forever without saving it; the skip link and unkn
   await page.close();
 });
 
-check('Forever without published resets: no reset countdown anywhere, calendar weeks in the overview, and the checklist off with its reason, so nothing can clear at a guessed time', async () => {
+check('Forever\'s resets: the weekly one counts down, labeled Predicted with its reason, and sets the overview\'s weeks; the daily one is "Not published", never counted, and keeps the checklist off, so nothing can clear at a guessed time', async () => {
   const page = await open({ at: utc('2026-11-10T18:00:00Z'), url: `${BASE}#forever`, prefs: { checklistOpen: true }, checklist: TASKS });
   const resetsShown = await page.eval(`[...document.querySelectorAll('#summary .reset')].map((li) => li.getAttribute('data-reset') + ': ' + li.querySelector('.value').textContent + (li.querySelector('[data-until]') ? ' (counting)' : ''))`);
-  assert.deepEqual(resetsShown, ['daily: Not published', 'weekly: Not published'], 'no Trading Post, no countdown');
-  assert.match(await text(page, '#region-line'), /reset times of World of Warcraft: Forever are not published, so this page does not count down to them/);
-  assert.match(await text(page, '#week-hint'), /calendar weeks, Monday to Monday in your time \(the weekly reset is not published\)/);
-  assert.deepEqual(await texts(page, '#week-grid .week-col h3'), ['This week Mon, Nov 9 to Mon, Nov 16', 'Next week Mon, Nov 16 to Mon, Nov 23']);
+  assert.deepEqual(resetsShown, ['daily: Not published', 'weekly: in 6d 20h (counting)'], 'no Trading Post, no daily countdown');
+  const resetBadge = () => page.eval(`(() => { const b = document.querySelector('#summary [data-reset="weekly"] .badge'); return [b.textContent, b.title, Number(document.querySelector('#summary [data-reset="weekly"] [data-until]').dataset.until)]; })()`);
+  const WHY = (said) => `Blizzard gives this time for raids (${said}). That other weekly resets share it, and that it keeps its UTC hour in daylight saving time, is not from Blizzard.`;
+  assert.deepEqual(await resetBadge(), ['Predicted', `Predicted: ${WHY('Tuesdays at 7:00 am PST')}`, utc('2026-11-17T15:00:00Z')]);
+  assert.equal(await text(page, '#region-line'), `Americas · Americas and Oceania. Weekly reset Tuesday 15:00 UTC (Predicted). ${WHY('Tuesdays at 7:00 am PST')} The daily reset time of World of Warcraft: Forever is not published.`);
+  assert.equal(await text(page, '#week-hint'), 'Americas reset weeks');
+  assert.deepEqual(await texts(page, '#week-grid .week-col h3'), ['This reset week Tue, Nov 10 to Tue, Nov 17', 'Next reset week Tue, Nov 17 to Tue, Nov 24']);
   await click(page, '[data-region="eu"]');
-  assert.equal(await text(page, '#checklist-count'), 'Off: resets not published');
-  assert.match(await text(page, '#checklist-note'), /has not published its reset times for the Europe region, so the checklist is off here rather than clearing at a guessed time/);
+  assert.deepEqual(await resetBadge(), ['Predicted', `Predicted: ${WHY('Wednesdays at 5:00 am CET')}`, utc('2026-11-11T04:00:00Z')]);
+  assert.equal(await text(page, '#checklist-count'), 'Off: daily reset not published');
+  assert.match(await text(page, '#checklist-note'), /The daily reset time of World of Warcraft: Forever in the Europe region is not published, so the checklist is off here rather than clearing at a guessed time/);
   assert.equal(await page.eval(`document.querySelectorAll('#checklist [data-task], #checklist .cl-task').length`), 0, 'no task to tick');
   assert.deepEqual(await page.eval(`[document.querySelector('#checklist .checklist-add').hidden, document.getElementById('cl-suggest').hidden, document.getElementById('cl-edit').hidden]`), [true, true, true]);
   // Retail's checklist (seeded under Retail's key) is untouched by the Forever page.
@@ -1656,7 +1754,7 @@ check('Forever shows its own events: the Darkmoon Faire on now, the fishing cont
   assert.match(await text(page, '#calendar'), /Midsummer Fire Festival[\s\S]*Fireworks Spectacular[\s\S]*Harvest Festival[\s\S]*Hallow's End[\s\S]*Nothing after Nov 7, 2027 is in the data yet\.$/);
   const body = await page.eval('document.body.innerText');
   for (const n of RETAIL_ONLY) assert.ok(!body.includes(n), `no Retail event: ${n}`);
-  assert.match(await text(page, '#untracked'), /^Not shown as times, because no verified schedule exists: Daily and weekly resets \(.+\); Call to Arms battleground weeks \(.+\); Noblegarden \(the game's calendar data starts it on March 29, 2027 at 10:00 server time but gives no end\); Raids opening \(Blizzard says Barrow Deeps, Hyjal Summit and Onyxia's Lair open on December 9, 2026, without a time\)/);
+  assert.match(await text(page, '#untracked'), /^Not shown as times, because no verified schedule exists: Daily reset \(.+\); Call to Arms battleground weeks \(.+\); Noblegarden \(the game's calendar data starts it on March 29, 2027 at 10:00 server time but gives no end\); Children's Week \([^;]+\)\.$/);
   // Europe: the same server times on the Central European clock, and no July 4 fireworks (an Americas row).
   await click(page, '[data-region="eu"]');
   assert.equal(await page.eval(`Number(document.querySelector('#next-list .row').dataset.start)`), utc('2026-11-15T13:00:00Z'));
@@ -1679,10 +1777,10 @@ check('Forever details say what the game\'s data says and no more: when, how lon
   assert.equal(row('Where'), 'Where: Elwynn Forest, or at the foot of Thunder Bluff (it alternates)');
   assert.equal(row('Repeats'), "Repeats: About once a month, on dates set in the game's calendar data: from a Monday at 04:00 server time, for 7 days. The place alternates between Elwynn Forest and Thunder Bluff.");
   assert.match(row('Later'), /^Later: Darkmoon Faire: Thunder Bluff: Dec 7 - Dec 14 \(starts Mon, Dec 7, 4:00 AM\)Jan 4 - Jan 11 \(starts Mon, Jan 4, 4:00 AM\)Darkmoon Faire: Thunder Bluff: Feb 8 - Feb 15 \(starts Mon, Feb 8, 4:00 AM\)$/);
-  assert.match(row('How sure'), /^How sure: Predicted time\. The dates are confirmed; the start time in this region is not\. The dates and hours are the game's own calendar data, which gives them in server time\. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: .+ Blizzard has not said\. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do\.$/);
-  assert.equal(row('Data'), "Data: Known through Nov 7, 2027. After that: not known yet (only one year of the game's calendar data, from build 1.60.1.70862, is read so far).");
-  assert.equal(row('Sources'), 'Sources: Game calendar data (1.60.1.70862) (opens a new tab) · game dataGame calendar text (1.60.1.70862) (opens a new tab) · game dataChecked Nov 8, 2026.');
-  assert.deepEqual(await page.eval(`[...document.querySelectorAll('#details-body .details-sources a')].map((a) => a.href)`), ['https://wago.tools/db2/Holidays?build=1.60.1.70862', 'https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862']);
+  assert.match(row('How sure'), /^How sure: Predicted time\. The dates are confirmed; the start time in this region is not\. The dates and hours are the game's own calendar data, which gives them in server time\. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest .+ on several Sundays from November 8 to December 6, 2026; .+ Blizzard has not said\. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do\.$/);
+  assert.equal(row('Data'), "Data: Known through Nov 7, 2027. After that: not known yet (only one year of the game's calendar data, from build 1.60.1.71619, is read so far).");
+  assert.equal(row('Sources'), 'Sources: Game calendar data (1.60.1.71619) (opens a new tab) · game dataGame calendar text (1.60.1.71619) (opens a new tab) · game dataChecked Jan 1, 2027.');
+  assert.deepEqual(await page.eval(`[...document.querySelectorAll('#details-body .details-sources a')].map((a) => a.href)`), ['https://wago.tools/db2/Holidays?build=1.60.1.71619', 'https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619']);
   await page.eval(`document.getElementById('details').close()`);
   // A place no source names says so, in the details and on the calendar card's line.
   await typeSearch(page, 'midsummer');
@@ -1798,8 +1896,8 @@ check('the "All versions" label never moves the news when the headlines arrive: 
 
 check('About in Forever names the game and its server clocks, and says every time is a Predicted time; Retail\'s About is as it was', async () => {
   const page = await open({ at: utc('2026-11-10T18:00:00Z'), url: `${BASE}#forever` });
-  assert.equal(await text(page, '#about-intro'), 'A World of Warcraft: Forever dashboard for scheduled events: what is in its scheduled window now and what starts next, in your local time. Its daily and weekly reset times are not published, so this page does not count down to them.');
-  assert.equal(await text(page, '#about-data'), "Schedule data r2, reviewed Nov 9, 2026 for patch 1.60.1 (game build 1.60.1.70862), covering dates through Nov 7, 2027. 9 events, on the dates and hours of the game's own calendar data, which gives them in server time. This page reads that as US Central time (Americas) and Central European time (Europe), from what players have seen; Blizzard has not said, so every time here is a Predicted time. Each event says why, names its source and the date it was last checked.");
+  assert.equal(await text(page, '#about-intro'), 'A World of Warcraft: Forever dashboard for scheduled events: what is in its scheduled window now and what starts next, in your local time. Its daily reset time is not published, so this page does not count down to it.');
+  assert.equal(await text(page, '#about-data'), "Schedule data r3, reviewed Jan 1, 2027 for patch 1.60.1 (game build 1.60.1.71619), covering dates through Nov 7, 2027. 9 events, on the dates and hours of the game's own calendar data, which gives them in server time. This page reads that as US Central time (Americas) and Central European time (Europe), from what players have seen; Blizzard has not said, so every time here is a Predicted time. Each event says why, names its source and the date it was last checked.");
   await page.goto(BASE);
   await page.waitFor("document.querySelector('#summary li') !== null");
   assert.match(await text(page, '#about-intro'), /^A World of Warcraft \(Retail\) dashboard for resets and scheduled events: /);
@@ -1808,9 +1906,11 @@ check('About in Forever names the game and its server clocks, and says every tim
 
 // ---- Editions kept apart: reminders, calendar files and backups (v0.3 Phase 3) ----
 
-// The Lunar Festival starts at 09:00 UTC on February 2, 2027 in Europe in both editions: the same event id,
-// region and moment, so anything keyed without the edition would collide here.
+// The same event id, region and moment in both editions, where anything keyed without the edition would collide. The
+// real data had one (the Lunar Festival in Europe) until patch 12.1.7 moved Retail's, so these checks put Retail's
+// back on Forever's start, February 2, 2027 at 09:00 UTC, as the data file loads.
 const LUNAR = utc('2027-02-02T09:00:00Z');
+const SAME_MOMENT = `(() => { let d; Object.defineProperty(window, 'WOW_DATA', { configurable: true, get: () => d, set: (v) => { v.events.find((e) => e.id === 'lunar-festival').schedules.eu.windows[0].start = '2027-02-02T09:00:00Z'; d = v; } }); })()`;
 const LUNAR_PREFS = { region: 'eu', starred: ['lunar-festival'] };
 const seedForever = (own) => `if (!sessionStorage.getItem('f-seeded')) { localStorage.setItem('wowtracker:v1:forever:prefs', ${JSON.stringify(JSON.stringify(own))}); sessionStorage.setItem('f-seeded', '1'); }`;
 const attrOf = (page, sel, a) => page.eval(`document.querySelector(${JSON.stringify(sel)}).getAttribute(${JSON.stringify(a)})`);
@@ -1818,13 +1918,13 @@ const records = (page) => page.eval(`JSON.stringify(['reminded', 'forever:remind
 
 check('reminders in a Retail tab and a Forever tab side by side: the same event at the same moment is two reminders, each shown once in its own tab and never in a second one; each edition keeps its own record', async () => {
   const at = LUNAR - 10 * 60000;
-  const retail = await open({ at, prefs: LUNAR_PREFS, reminders: REM_ON, before: seedForever({ starred: ['lunar-festival'] }) });
+  const retail = await open({ at, prefs: LUNAR_PREFS, reminders: REM_ON, before: `${SAME_MOMENT};${seedForever({ starred: ['lunar-festival'] })}` });
   await retail.waitFor(`document.querySelectorAll('#reminders-tray .reminder').length === 1`, 8000);
-  const forever = await open({ at, url: `${BASE}#forever`, keepStorage: true });
+  const forever = await open({ at, url: `${BASE}#forever`, keepStorage: true, before: SAME_MOMENT });
   await forever.waitFor(`document.querySelectorAll('#reminders-tray .reminder').length === 1`, 8000);
   for (const p of [retail, forever]) assert.match((await trayText(p))[0], /^Lunar Festival \(Predicted time\) starts in \d+m/);
-  const second = await open({ at, url: `${BASE}#forever`, keepStorage: true });
-  const third = await open({ at, keepStorage: true });
+  const second = await open({ at, url: `${BASE}#forever`, keepStorage: true, before: SAME_MOMENT });
+  const third = await open({ at, keepStorage: true, before: SAME_MOMENT });
   await sleep(2500);
   assert.deepEqual([(await trayText(second)).length, (await trayText(third)).length], [0, 0], 'a second tab of either edition: already delivered');
   assert.deepEqual(await records(second), [[`eu|lunar-festival|${LUNAR}|15`], [`forever|eu|lunar-festival|${LUNAR}|15`]], "Retail's record as in v0.2; Forever's under its own key, named");
@@ -1841,7 +1941,7 @@ check('reminders in a Retail tab and a Forever tab side by side: the same event 
 
 check('switching editions never carries a reminder across: each edition notifies once, with its own name and Predicted time; after five round trips and a reload neither comes back', async () => {
   const at = LUNAR - 10 * 60000;
-  const page = await open({ at, prefs: LUNAR_PREFS, reminders: { ...REM_ON, notify: true }, before: `${seedForever({ starred: ['lunar-festival'] })};${FAKE_NOTIFICATIONS('granted')};window.Notification.requestPermission();` });
+  const page = await open({ at, prefs: LUNAR_PREFS, reminders: { ...REM_ON, notify: true }, before: `${SAME_MOMENT};${seedForever({ starred: ['lunar-festival'] })};${FAKE_NOTIFICATIONS('granted')};window.Notification.requestPermission();` });
   const shown = async () => { await sleep(1500); return [(await trayText(page)).length, await page.eval('window.__notes.length')]; };
   await page.waitFor(`window.__notes.length === 1`, 8000);
   const r = await page.eval('window.__notes[0]');
@@ -1911,7 +2011,7 @@ check('calendar files never mix editions: Forever\'s file names, calendar name a
   assert.ok(!F.some((x) => RETAIL_ONLY.some((n) => x.SUMMARY.includes(n))) && !R.some((x) => x.SUMMARY.startsWith('Stranglethorn')));
   // Retail's text is as it was; Forever's adds its server time, how it repeats and how far the data goes.
   const rd = unescapeIcs(R.find((x) => x.SUMMARY === 'Darkmoon Faire').DESCRIPTION);
-  assert.match(rd, /\nA scheduled time from WoW Tracker schedule data r2, checked 2026-11-08\. It is not read from the game/);
+  assert.match(rd, /\nA scheduled time from WoW Tracker schedule data r3, checked 2027-01-01\. It is not read from the game/);
   assert.match(rd, /\nWoW Tracker: https:\/\/radmagelabs\.com\/wow\/$/);
   assert.doesNotMatch(rd, /Server time|Repeats|Known through/);
   const fish = F.find((x) => x.SUMMARY === 'Stranglethorn Fishing Extravaganza (Predicted time)');
@@ -1920,9 +2020,9 @@ check('calendar files never mix editions: Forever\'s file names, calendar name a
     'Region: Americas (Americas and Oceania).',
     'Server time: Sunday 14:00, read as US Central time (predicted).',
     'Repeats: Every Sunday, 14:00 to 16:00 server time.',
-    "Known through Nov 7, 2027. After that: not known yet (only one year of the game's calendar data, from build 1.60.1.70862, is read so far).",
-    "A scheduled time from WoW Tracker's World of Warcraft: Forever schedule data r2, checked 2026-11-08. It is not read from the game; a realm can open early or late around maintenance.",
-    'Sources: Game calendar data (1.60.1.70862) https://wago.tools/db2/Holidays?build=1.60.1.70862 ; Game calendar text (1.60.1.70862) https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862 ; Icy Veins https://www.icy-veins.com/wow-forever/fishing',
+    "Known through Nov 7, 2027. After that: not known yet (only one year of the game's calendar data, from build 1.60.1.71619, is read so far).",
+    "A scheduled time from WoW Tracker's World of Warcraft: Forever schedule data r3, checked 2027-01-01. It is not read from the game; a realm can open early or late around maintenance.",
+    'Sources: Game calendar data (1.60.1.71619) https://wago.tools/db2/Holidays?build=1.60.1.71619 ; Game calendar text (1.60.1.71619) https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619 ; Icy Veins https://www.icy-veins.com/wow-forever/fishing',
     'WoW Tracker: https://radmagelabs.com/wow/#forever']);
   // Things the data does not time (Noblegarden without an end, Call to Arms, the raids) are never in a file.
   assert.ok(!F.some((x) => /Noblegarden|Call to Arms|Raid/.test(x.SUMMARY)));
@@ -2038,8 +2138,8 @@ check('Forever\'s checklist is never cleared by a guessed reset: a month later i
   const page = await open({ at: utc('2026-12-10T18:00:00Z'), url: `${BASE}#forever`, prefs: { checklistOpen: true, region: 'us' }, before: seedForeverAll });
   await sleep(1500);
   assert.equal(await page.eval(`localStorage.getItem('wowtracker:v1:forever:checklist')`), JSON.stringify(FOREVER_LIST), 'not pruned, not rewritten');
-  assert.equal(await text(page, '#checklist-count'), 'Off: resets not published');
-  assert.match(await text(page, '#checklist-note'), /has not published its reset times for the Americas region, so the checklist is off here rather than clearing at a guessed time/);
+  assert.equal(await text(page, '#checklist-count'), 'Off: daily reset not published');
+  assert.match(await text(page, '#checklist-note'), /The daily reset time of World of Warcraft: Forever in the Americas region is not published, so the checklist is off here rather than clearing at a guessed time/);
   assert.equal(await text(page, '#summary [data-reset="daily"] .value'), 'Not published');
   // Retail, whose resets are published, still drops ticks from long ago on load (as in v0.2).
   const retail = await open({ at: utc('2026-12-10T18:00:00Z'), keepStorage: true, checklist: { ...TASKS, done: { 'us:weekly:2026-10-06T15:00Z': ['vault'] } } });
@@ -2975,17 +3075,18 @@ check('an open Reminders dialog follows the clock: a reminder coming due and an 
   await page.waitFor(`document.querySelector('#rem-upcoming [data-event="world-boss-predaxas"]').dataset.state === 'due'`, 8000);
   assert.deepEqual(await brief(), ['timewalking due', 'world-boss-predaxas due', 'darkmoon-faire on']);
   assert.equal((await listWatch(page)).moved, 0);
-  // 15:00:00: both start. Their entries move on (no next start is known for either), the Faire is now the soonest; the entries are the same elements, moved around the one in use.
+  // 15:00:00: both start. Timewalking's next start is December 1, the Faire's December 6, Predaxas's December 15; the entries are the same elements, moved around the one in use.
   await page.eval(`(() => { const s = document.querySelector('#rem-upcoming [data-lead-for="darkmoon-faire"]'); s.value = '120'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   await jumpClock(page, '2026-11-17T14:59:58Z');
-  await page.waitFor(`document.querySelector('#rem-upcoming [data-event="world-boss-predaxas"]').dataset.state === 'none'`, 8000);
+  await page.waitFor(`document.querySelector('#rem-upcoming [data-event="world-boss-predaxas"]').dataset.state === 'on'`, 8000);
   const after = await page.eval('Date.now()');
   assert.ok(after >= utc('2026-11-17T15:00:00Z') && after < utc('2026-11-17T15:00:03Z'), `it moved on at the start: ${new Date(after).toISOString()}`);
   rows = await upRows(page);
-  assert.deepEqual(rows.map((r) => [r.id, r.state, r.lead]), [['darkmoon-faire', 'on', '120'], ['world-boss-predaxas', 'none', '5'], ['timewalking', 'none', '']]);
-  assert.deepEqual(rows.slice(1).map((r) => [r.when, r.said]), Array(2).fill(['Nothing more of it is scheduled in this region.', 'No reminder']));
+  assert.deepEqual(rows.map((r) => [r.id, r.state, r.lead]), [['timewalking', 'on', ''], ['darkmoon-faire', 'on', '120'], ['world-boss-predaxas', 'on', '5']]);
+  assert.match(rows[0].when, /Dec 1/, 'Timewalking: its next week');
+  assert.match(rows[2].when, /Dec 15/, 'Predaxas: its next turn');
   w = await listWatch(page);
-  assert.deepEqual(w.marks, ['entry 2 darkmoon-faire', 'entry 1 world-boss-predaxas', 'entry 0 timewalking'], 'reordered, and still the same three elements');
+  assert.deepEqual(w.marks, ['entry 0 timewalking', 'entry 2 darkmoon-faire', 'entry 1 world-boss-predaxas'], 'reordered, and still the same three elements');
   assert.equal(await page.eval(`document.activeElement.getAttribute('data-lead-for')`), 'darkmoon-faire', 'focus is still on the choice in use');
   assert.equal(await page.eval(`document.activeElement.value`), '120', 'with what was chosen');
   assert.equal(await text(page, '#rem-upcoming-note'), 'The next start of each starred event, soonest reminder first. A reminder is shown only if this page is open at its time.');
@@ -3333,11 +3434,11 @@ check('the footer links go where config.js says, and Share passes the canonical 
 
 check('About states the data revision and build, and counts confirmed, predicted and predicted-start-time events by region', async () => {
   const page = await open({ at: utc('2026-11-08T20:10:00Z') });
-  assert.equal(await text(page, '#about-data'), 'Schedule data r2, reviewed Nov 8, 2026 for patch 12.1.5 (game build 12.1.5.70783), covering dates through Mar 31, 2027. '
-    + "30 events: 24 confirmed and 6 predicted. For 17 of the confirmed ones the start time on European realms is predicted, and for 1 the start time on the Americas' realms. Each one names its source and the date it was last checked.");
-  assert.match(await text(page, '#revision'), /^Schedule data r2 · patch 12\.1\.5 · reviewed Nov 8, 2026$/);
-  assert.match(await text(page, '#untracked'), /^Not shown as times, because no verified schedule exists: Timewalking from December 1, 2026 \(.+\); Weekly bonus events from January 5, 2027 \(.+\); Turbulent Timeways/);
-  assert.doesNotMatch(await text(page, '#untracked'), /Curse Surge/);
+  assert.equal(await text(page, '#about-data'), 'Schedule data r3, reviewed Jan 1, 2027 for patch 12.1.7 (game build 12.1.7.71586), covering dates through Mar 31, 2027. '
+    + "31 events: 25 confirmed and 6 predicted. For 17 of the confirmed ones the start time on European realms is predicted. Each one names its source and the date it was last checked.");
+  assert.match(await text(page, '#revision'), /^Schedule data r3 · patch 12\.1\.7 · reviewed Jan 1, 2027$/);
+  assert.match(await text(page, '#untracked'), /^Not shown as times, because no verified schedule exists: Stormarion Assault \(.+\); Abundance \(.+\)\.$/);
+  assert.doesNotMatch(await text(page, '#untracked'), /Curse Surge|Timewalking|bonus|Turbulent/i, 'what the data now has is not listed as missing');
   await page.close();
 });
 
@@ -3351,32 +3452,34 @@ check('the favicon is an inline SVG that the browser draws, with no request', as
 
 // ---- Where schedules are not known yet ----
 
-check('from December 1 the weekly categories say "Not known yet" in the week, the calendar and Coming up, never "nothing"', async () => {
-  const page = await open({ at: utc('2026-11-28T18:00:00Z') });
+check('from February 16 the rotations Blizzard has not published say "Not known yet" in the week, the calendar and Coming up, never "nothing"', async () => {
+  const page = await open({ at: utc('2027-02-13T18:00:00Z') });
   const next = await text(page, '#week-grid .week-col:nth-child(2)');
-  assert.match(next, /Not known yet from Tue, Dec 1, 9:00 AM: Timewalking, World bosses, Outdoor events\./);
-  assert.match(next, /Pet Battle Bonus Event.*Battleground Bonus EventPredicted time/, 'the bonus weeks of December are known');
+  assert.match(next, /Not known yet from Tue, Feb 16, 9:00 AM: World bosses, Outdoor events\./);
+  assert.match(next, /Midnight Dungeon Event.*Kalimdor Cup/, 'the weeks with dates are known');
   assert.doesNotMatch(await text(page, '#week-grid .week-col:nth-child(1)'), /Not known yet/);
-  assert.equal(await page.eval(`document.getElementById('next-gap').hidden`), false, 'a 7-day Coming up crosses Dec 1');
+  assert.equal(await page.eval(`document.getElementById('next-gap').hidden`), false, 'a 7-day Coming up crosses Feb 16');
   const months = await page.eval(`[...document.querySelectorAll('#calendar .month')].map((m) => [m.querySelector('h3').textContent, Boolean(m.querySelector('.gap'))])`);
-  assert.deepEqual(months, [['November 2026', false], ['December 2026', true], ['January 2027', true], ['February 2027', true], ['March 2027', true]]);
+  assert.deepEqual(months, [['February 2027', true], ['March 2027', true]]);
   assert.match(await text(page, '#calendar'), /Nothing after Mar 31, 2027 is in the data yet\./);
-  assert.match(await page.eval(`document.querySelector('#calendar .gap-cats').title`), /12\.1\.7/);
+  assert.match(await page.eval(`document.querySelector('#calendar .gap-cats').title`), /patch 12\.2/);
   await page.close();
 });
 
-check('following only Timewalking in December, or only bonus events in January, says nothing is known yet, not that nothing is scheduled', async () => {
-  const jan = await open({ at: utc('2027-01-08T18:00:00Z'), prefs: { categories: ['bonus'] } });
+check('following only Timewalking or only bonus events past their April 6, 2027 limit, or only world bosses past February 16, says nothing is known yet, not that nothing is scheduled', async () => {
+  const jan = await open({ at: utc('2027-04-08T18:00:00Z'), prefs: { categories: ['bonus'] } });
   assert.equal(await text(jan, '#now-empty'), 'Nothing known is in its scheduled window right now.');
-  assert.match(await text(jan, '#now-gap'), /^Not known yet from Tue, Jan 5, 9:00 AM: Bonus events\.$/);
+  assert.match(await text(jan, '#now-gap'), /^Not known yet from Tue, Apr 6, 10:00 AM: Bonus events\.$/);
   await jan.close();
-  const page = await open({ at: utc('2026-12-05T18:00:00Z'), prefs: { categories: ['timewalking'] } });
-  assert.equal(await text(page, '#now-empty'), 'Nothing known is in its scheduled window right now.');
-  assert.match(await text(page, '#now-gap'), /^Not known yet from Tue, Dec 1, 9:00 AM: Timewalking\.$/);
-  assert.match(await text(page, '#next-empty'), /^Nothing known starts in the next 7 days\./);
-  assert.match(await text(page, '#week-grid'), /Nothing known yet\./);
-  assert.doesNotMatch(await text(page, '#week-grid'), /Nothing you follow is scheduled/);
-  await page.close();
+  for (const [at, category, gap] of [['2027-04-08T18:00:00Z', 'timewalking', 'Not known yet from Tue, Apr 6, 10:00 AM: Timewalking.'], ['2027-02-20T18:00:00Z', 'world-boss', 'Not known yet from Tue, Feb 16, 9:00 AM: World bosses.']]) {
+    const page = await open({ at: utc(at), prefs: { categories: [category] } });
+    assert.equal(await text(page, '#now-empty'), 'Nothing known is in its scheduled window right now.');
+    assert.equal(await text(page, '#now-gap'), gap);
+    assert.match(await text(page, '#next-empty'), /^Nothing known starts in the next 7 days\./);
+    assert.match(await text(page, '#week-grid'), /Nothing known yet\./);
+    assert.doesNotMatch(await text(page, '#week-grid'), /Nothing you follow is scheduled/);
+    await page.close();
+  }
 });
 
 check('before any gap, nothing says "Not known yet": on 2026-10-28 with a 1-day span', async () => {

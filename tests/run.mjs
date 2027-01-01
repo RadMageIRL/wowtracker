@@ -49,7 +49,7 @@ shareTests(test);
 // ---- The page ----
 
 const html = file('index.html');
-const VERSION = '0.6.0';
+const VERSION = '0.6.1';
 streamerTests(test, VERSION);
 
 test('the version is the same in the title, header, About, README and every asset link', () => {

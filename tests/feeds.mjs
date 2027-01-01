@@ -79,7 +79,7 @@ export function feedTests(test) {
       for (const k of ['SUMMARY', 'DESCRIPTION', 'LOCATION']) assert.doesNotMatch(x[k].replace(/\\[\\;,n]/g, ''), /[;,\\]/, `${k} escaped: ${x[k].slice(0, 60)}`);
     }
     const fish = data.events.find((e) => e.id === 'stranglethorn-fishing-extravaganza');
-    const start = Date.parse('2026-11-15T20:00:00Z');
+    const start = Date.parse('2027-01-10T20:00:00Z');
     const x = got.find((e) => e.DTSTART === Ics.stamp(start) && e.SUMMARY.startsWith('Stranglethorn'));
     const want = CE.entry({ event: fish, window: { start, end: start + 2 * 3600000 }, region: 'us', data, edition: 'forever', pageUrl: CONFIG.shareUrl, coverage: CE.coverageText(data.categories.find((c) => c.id === fish.category), 'us', WORDS), form: 'feed' });
     assert.deepEqual([plain(x.SUMMARY), plain(x.DESCRIPTION), plain(x.LOCATION), x.URL, x.CATEGORIES], [want.summary, want.description, want.location, want.url, want.categories[0]]);
@@ -107,19 +107,20 @@ export function feedTests(test) {
     // A window past its category's limit, put into a copy of the data behind the data rules' back, never reaches a feed.
     const data = structuredClone(PAGES.retail);
     const tw = data.events.find((e) => e.id === 'timewalking');
-    tw.schedules.us.windows.push({ start: '2026-12-08T15:00:00Z', end: '2026-12-15T14:00:00Z', name: 'Late Timewalking' });
-    const text = feedText(data, EDITION.retail, 'us');
-    assert.ok(!text.includes('Late Timewalking') && !text.includes('DTSTART:20261208T150000Z'), 'past the Dec 1 limit: left out');
+    tw.schedules.us.windows.find((w) => w.start === '2027-02-09T15:00:00Z').name = 'Late Timewalking';
+    assert.ok(feedText(data, EDITION.retail, 'us').includes('Late Timewalking'), 'within the limit: in the feed');
+    data.categories.find((c) => c.id === 'timewalking').knownUntil.us = '2027-02-09T15:00:00Z';
+    assert.ok(!feedText(data, EDITION.retail, 'us').includes('Late Timewalking'), 'starting at the limit: left out');
     const markers = events(committed('calendar/retail-americas.ics')).filter((x) => x['DTSTART;VALUE=DATE']);
     assert.deepEqual(markers.map((x) => [x['DTSTART;VALUE=DATE'], x['DTEND;VALUE=DATE'], plain(x.SUMMARY)]), [
-      ['20261201', '20261202', 'Not known yet from here: Timewalking, World bosses'],
-      ['20270105', '20270106', 'Not known yet from here: Bonus events'],
+      ['20270216', '20270217', 'Not known yet from here: World bosses'],
       ['20270401', '20270402', 'Not known yet from here: Holidays, Darkmoon Faire, Small events'],
+      ['20270406', '20270407', 'Not known yet from here: Timewalking, Bonus events'],
     ]);
-    assert.match(plain(markers[0].DESCRIPTION), /^Timewalking: Known until Tue, Dec 1, 2026, 3:00 PM UTC\. After that: not known yet \(/);
-    assert.match(plain(markers[2].DESCRIPTION), /^Holidays, Darkmoon Faire, Small events: Known through Mar 31, 2027\. After that: not known yet \([^\n]+\)\.\nThis calendar gains entries/, 'one sentence for categories that stop alike');
+    assert.match(plain(markers[0].DESCRIPTION), /^World bosses: Known until Tue, Feb 16, 2027, 3:00 PM UTC\. After that: not known yet \(/);
+    assert.match(plain(markers[1].DESCRIPTION), /^Holidays, Darkmoon Faire, Small events: Known through Mar 31, 2027\. After that: not known yet \([^\n]+\)\.\nThis calendar gains entries/, 'one sentence for categories that stop alike');
     // Europe's limits are its own reset's; Forever's whole year ends on one day.
-    assert.deepEqual(events(committed('calendar/retail-europe.ics')).filter((x) => x['DTSTART;VALUE=DATE']).map((x) => x['DTSTART;VALUE=DATE']), ['20261202', '20270106', '20270401']);
+    assert.deepEqual(events(committed('calendar/retail-europe.ics')).filter((x) => x['DTSTART;VALUE=DATE']).map((x) => x['DTSTART;VALUE=DATE']), ['20261202', '20270401', '20270407']);
     for (const f of FEEDS.slice(2)) assert.deepEqual(events(committed(f.file)).filter((x) => x['DTSTART;VALUE=DATE']).map((x) => x['DTSTART;VALUE=DATE']), ['20271108'], f.file);
   });
 
@@ -134,18 +135,19 @@ export function feedTests(test) {
       if (f.edition === 'forever') assert.ok(got.every((x) => x.SUMMARY.endsWith(' (Predicted time)')), f.file);
     }
     const eu = events(committed('calendar/retail-europe.ics')).map((x) => plain(x.SUMMARY));
-    assert.ok(eu.includes("Hallow's End (Predicted time)") && eu.includes("Lu'ashal (Predicted)") && eu.includes('Delves Bonus Event'), eu.join(' | '));
+    assert.ok(eu.includes('Lunar Festival (Predicted time)') && eu.includes('Delves Bonus Event'), eu.join(' | '));
+    assert.ok(events(committed('calendar/retail-americas.ics')).some((x) => plain(x.SUMMARY) === "Lu'ashal (Predicted)"), 'a predicted event, in the Americas');
   });
 
   test('feed UIDs: 32 hex digits without a domain, from the downloads\' input; never a download\'s UID; one per entry; the same in every feed build', () => {
-    const start = Date.parse('2026-12-06T08:00:00Z');
+    const start = Date.parse('2027-01-03T08:00:00Z');
     assert.equal(feedUid(Ics.uidInput('darkmoon-faire', 'us', start)), feedUid(`darkmoon-faire|us|${start}`));
     assert.match(feedUid('x'), /^[0-9a-f]{32}$/);
     assert.notEqual(feedUid(Ics.uidInput('darkmoon-faire', 'us', start, 'forever')), feedUid(Ics.uidInput('darkmoon-faire', 'us', start)), 'Forever names itself, as in downloads');
     const all = FEEDS.flatMap((f) => events(committed(f.file)).map((x) => x.UID));
     assert.ok(all.every((u) => /^[0-9a-f]{32}$/.test(u)));
     assert.equal(new Set(all).size, all.length, 'no UID in two places');
-    assert.ok(all.includes(feedUid(Ics.uidInput('darkmoon-faire', 'us', start))), 'the December 6 Faire');
+    assert.ok(all.includes(feedUid(Ics.uidInput('darkmoon-faire', 'us', start))), 'the January 3 Faire');
     assert.ok(!all.includes(Ics.eventUid('darkmoon-faire', 'us', start)) && !all.some((u) => u.includes('@')), 'never a download\'s UID');
   });
 
@@ -166,35 +168,34 @@ export function feedTests(test) {
 
   test('when the data changes a subscriber\'s calendar mirrors it: a moved time is a new entry and the old one goes, new text keeps the entry, a removed event leaves, more coverage adds entries and moves the line', () => {
     const v1 = PAGES.retail, v2 = structuredClone(v1);
-    v2.meta.datasetRevision = 3; v2.meta.reviewedOn = '2026-11-20';
-    const wv = v2.events.find((e) => e.id === 'feast-of-winter-veil');
-    wv.schedules.us.windows[0].start = '2026-12-15T19:00:00Z'; // moved an hour
-    v2.events.find((e) => e.id === 'pilgrims-bounty').name = "Pilgrim's Bounty (renamed)";
+    v2.meta.datasetRevision = 4; v2.meta.reviewedOn = '2027-01-20'; v2.meta.coversUntil = '2027-04-12';
+    const love = v2.events.find((e) => e.id === 'love-is-in-the-air');
+    love.schedules.us.windows[0].start = '2027-02-08T19:00:00Z'; // moved an hour
+    v2.events.find((e) => e.id === 'noblegarden').name = 'Noblegarden (renamed)';
     v2.events = v2.events.filter((e) => e.id !== 'lunar-festival');
     const bonus = v2.categories.find((c) => c.id === 'bonus');
-    bonus.knownUntil.us = '2027-01-12T15:00:00Z';
-    v2.events.find((e) => e.id === 'delves-bonus').schedules.us.windows.push({ start: '2027-01-05T15:00:00Z', end: '2027-01-12T14:00:00Z' });
+    bonus.knownUntil.us = '2027-04-13T15:00:00Z';
+    v2.events.find((e) => e.id === 'delves-bonus').schedules.us.windows.push({ start: '2027-04-06T15:00:00Z', end: '2027-04-13T14:00:00Z' });
     const map = (text) => new Map(events(text).map((x) => [x.UID, x]));
     const a = map(feedText(v1, EDITION.retail, 'us')), b = map(feedText(v2, EDITION.retail, 'us'));
     const only = (x, y) => [...x.keys()].filter((k) => !y.has(k));
     // A later review starts the feed two weeks before it: what ended before then leaves, and nothing else of the past.
-    const start2 = Ics.stamp(Date.parse('2026-11-20T00:00:00Z') - LOOKBACK_DAYS * DAY);
+    const start2 = Ics.stamp(Date.parse('2027-01-20T00:00:00Z') - LOOKBACK_DAYS * DAY);
     const aged = only(a, b).filter((k) => a.get(k).DTEND && a.get(k).DTEND <= start2);
     assert.ok(aged.length >= 3 && [...b.values()].every((x) => !x.DTEND || x.DTEND > start2), `${aged.length} aged out`);
     const gone = only(a, b).filter((k) => !aged.includes(k)).map((k) => plain(a.get(k).SUMMARY)), added = only(b, a).map((k) => plain(b.get(k).SUMMARY));
-    assert.deepEqual(gone.sort(), ['Feast of Winter Veil', 'Lunar Festival', 'Not known yet from here: Bonus events']);
-    assert.deepEqual(added.sort(), ['Delves Bonus Event', 'Feast of Winter Veil', 'Not known yet from here: Bonus events']);
-    const veil = [...b.values()].find((x) => x.SUMMARY === 'Feast of Winter Veil');
-    assert.equal(veil.DTSTART, '20261215T190000Z', 'the moved time');
-    const pb = (m) => [...m.values()].find((x) => plain(x.SUMMARY).startsWith("Pilgrim's Bounty"));
+    assert.deepEqual(gone.sort(), ['Love is in the Air', 'Lunar Festival', 'Not known yet from here: Timewalking, Bonus events']);
+    assert.deepEqual(added.sort(), ['Delves Bonus Event', 'Love is in the Air', 'Not known yet from here: Bonus events', 'Not known yet from here: Timewalking']);
+    assert.equal([...b.values()].find((x) => x.SUMMARY === 'Love is in the Air').DTSTART, '20270208T190000Z', 'the moved time');
+    const pb = (m) => [...m.values()].find((x) => plain(x.SUMMARY).startsWith('Noblegarden'));
     assert.equal(pb(a).UID, pb(b).UID, 'renamed in place, the same entry');
-    assert.deepEqual([plain(pb(b).SUMMARY), pb(b).DTSTAMP], ["Pilgrim's Bounty (renamed)", '20261120T000000Z'], 'with the new title and a newer stamp');
-    assert.match(plain(pb(b).DESCRIPTION), /schedule data r3, checked/);
-    assert.equal([...b.values()].find((x) => plain(x.SUMMARY) === 'Not known yet from here: Bonus events')['DTSTART;VALUE=DATE'], '20270112');
+    assert.deepEqual([plain(pb(b).SUMMARY), pb(b).DTSTAMP], ['Noblegarden (renamed)', '20270120T000000Z'], 'with the new title and a newer stamp');
+    assert.match(plain(pb(b).DESCRIPTION), /schedule data r4, checked/);
+    assert.equal([...b.values()].find((x) => plain(x.SUMMARY) === 'Not known yet from here: Bonus events')['DTSTART;VALUE=DATE'], '20270413');
     // Everything not touched keeps its UID and its times; only its stamp and revision moved on.
     const kept = [...a.keys()].filter((k) => b.has(k));
     assert.equal(kept.length, a.size - aged.length - gone.length);
-    assert.ok(kept.length >= 30, `${kept.length} kept`);
+    assert.ok(kept.length >= 25, `${kept.length} kept`);
     for (const k of kept) assert.deepEqual([b.get(k).DTSTART, b.get(k).DTEND], [a.get(k).DTSTART, a.get(k).DTEND], k);
   });
 }

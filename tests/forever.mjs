@@ -1,5 +1,5 @@
 // WoW: Forever schedule data against references that do not come from js/schedule.js: the game client's
-// calendar rows (product wowf, build 1.60.1.70862) decoded by a separate Python script with daylight-saving
+// calendar rows (product wowf, build 1.60.1.71619) decoded by a separate Python script with daylight-saving
 // rules written out by hand (tests/fixtures/client-calendar-forever-1.60.1.json, from
 // local/scripts/forever_windows.py), and the November 8, 2026 sighting of the weekly fishing contest.
 // Run by tests/run.mjs.
@@ -34,8 +34,8 @@ const pad = (n) => String(n).padStart(2, '0');
 export async function foreverTests(test) {
   const { validate, pageData } = await import('../tools/build-data.mjs');
 
-  test('Forever data r1: nine events from the game\'s calendar (six holidays, the Darkmoon Faire, the fishing contest, one small event), covering dates through November 7, 2027', () => {
-    assert.deepEqual([DATA.meta.datasetRevision, DATA.meta.reviewedOn], [2, '2026-11-09'], 'r2: the second sighting of the Americas clock, wording only');
+  test('Forever data r3: nine events from the game\'s calendar (six holidays, the Darkmoon Faire, the fishing contest, one small event), covering dates through November 7, 2027', () => {
+    assert.deepEqual([DATA.meta.datasetRevision, DATA.meta.reviewedOn], [3, '2027-01-01'], 'r3: the weekly reset Blizzard gives for raids, and a newer build with the same rows');
     assert.deepEqual([DATA.meta.edition, DATA.meta.product, DATA.meta.clientBuild, DATA.meta.coversUntil], ['forever', 'wowf', FIX.build, '2027-11-07']);
     assert.deepEqual(DATA.events.map((e) => [e.id, e.category]), [
       ['darkmoon-faire', 'darkmoon'], ['stranglethorn-fishing-extravaganza', 'outdoor'], ['feast-of-winter-veil', 'holiday'], ['lunar-festival', 'holiday'],
@@ -180,7 +180,7 @@ export async function foreverTests(test) {
 
   // ---- Labels, sources and places ----
 
-  test('Predicted time: every Forever time is labeled, in each region, with the reason (its server clock: the Americas seen twice in standard time, Europe once; Blizzard silent; daylight saving unseen); nothing claims a clock is confirmed; the page gets the reason', () => {
+  test('Predicted time: every Forever time is labeled, in each region, with the reason (its server clock: seen on several Sundays in both regions, all in standard time; Blizzard silent; daylight saving unseen); nothing claims a clock is confirmed; the page gets the reason', () => {
     const page = pageData(SOURCE);
     for (const e of page.events) {
       assert.equal(e.status, 'confirmed', `${e.id}: the dates are the game's own`);
@@ -188,14 +188,14 @@ export async function foreverTests(test) {
         assert.deepEqual([s.status, s.part], ['predicted', 'time'], `${e.id} ${r}`);
         assert.match(s.basis, r === 'us' ? /read as US Central time/ : /read as Central European time/);
         assert.match(s.basis, r === 'us'
-          ? /it has been seen twice, both in standard time: .+ on November 8, 2026, .+ on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs \(UTC-6\)\. Blizzard has not said\. Whether these servers change their clocks/
-          : /Seen once; Blizzard has not said\. Whether these servers change their clocks/);
+          ? /on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs \(UTC-6\)\. Blizzard has not said\. Whether these servers change their clocks/
+          : /on several Sundays from November 8 to December 6, 2026\. Blizzard has not said\. Whether these servers change their clocks/);
         assert.doesNotMatch(s.basis, /confirm|verif/i, `${e.id} ${r}: a clock is never called confirmed`);
       }
     }
     assert.deepEqual(DATA.regions.map((r) => [r.serverZone.name, r.serverZone.status]), [['US Central time', 'predicted'], ['Central European time', 'predicted']]);
-    assert.match(DATA.regions[0].serverZone.basis, /seen twice, both in standard time: .+ Blizzard has not said, and daylight saving time has not been seen\.$/);
-    assert.match(DATA.regions[1].serverZone.basis, /Seen once; Blizzard has not said\.$/);
+    assert.match(DATA.regions[0].serverZone.basis, /on several Sundays from November 8 to December 6, 2026\..+ All of it in standard time: Blizzard has not said, and daylight saving time has not been seen\.$/);
+    assert.match(DATA.regions[1].serverZone.basis, /All of it in standard time: Blizzard has not said, and daylight saving time has not been seen\.$/);
     // A time labeled confirmed in a region whose clock is predicted is refused.
     const s = copy(SOURCE); delete s.events[0].schedules.us.status; delete s.events[0].schedules.us.part; delete s.events[0].schedules.us.basis;
     assert.ok(validate(s, 'forever').some((x) => x.includes("server clock is predicted, so its times must be labeled predicted")));
@@ -268,14 +268,16 @@ export async function foreverTests(test) {
     const why = Object.fromEntries(unused.map((t) => [t.holidayId,
       !t.name ? 'no name' : t.looping ? 'looping' : !t.durationsH.length ? 'no length' : ROWS.some((x) => x.holidayId === t.holidayId) ? 'UNEXPLAINED' : 'no date in coverage']));
     assert.deepEqual(why, { 1: 'no name', 161: 'no name', 181: 'no length', 201: 'no date in coverage', 281: 'no name', 283: 'no date in coverage', 284: 'no date in coverage', 285: 'no date in coverage', 1840: 'looping', 1841: 'looping', 1842: 'looping', 1879: 'no name', 1896: 'no name' });
-    assert.deepEqual(DATA.untracked.map((u) => u.name), ['Daily and weekly resets', 'Call to Arms battleground weeks', 'Noblegarden', 'Raids opening', 'WoW: Forever Launch Celebration', "Children's Week"]);
-    assert.match(DATA.untracked.find((u) => u.name === 'Raids opening').reason, /December 9, 2026, without a time/);
+    assert.deepEqual(DATA.untracked.map((u) => u.name), ['Daily reset', 'Call to Arms battleground weeks', 'Noblegarden', "Children's Week"]);
+    // What has happened since (the raids' opening on December 9, the Launch Celebration) is not listed as if it were still to come.
+    assert.ok(!DATA.untracked.some((u) => /2026, without|early December/.test(u.reason)));
   });
 
-  test('no Retail schedule in Forever: the only Forever window that is also a Retail window is the Lunar Festival in Europe (the same client row read on the same clock); Retail-only events are absent', () => {
+  test('no Retail schedule in Forever: no Forever window is also a Retail window (the Lunar Festival in Europe was one until Retail\'s moved to February 5 with 12.1.7); Retail-only events are absent', () => {
     const retail = new Set(RETAIL.events.flatMap((e) => Object.entries(e.schedules).flatMap(([r, s]) => (s.windows || []).map((w) => `${r} ${w.start} ${w.end}`))));
     const same = DATA.events.flatMap((e) => ['us', 'eu'].flatMap((r) => windowsOf(e, r).filter((w) => retail.has(`${r} ${w.start} ${w.end}`)).map((w) => `${e.id} ${r} ${w.start}`)));
-    assert.deepEqual(same, ['lunar-festival eu 2027-02-02T09:00:00Z']);
+    assert.deepEqual(same, []);
+    assert.ok(retail.size >= 80, 'there was something to compare with');
     for (const id of ['timewalking', 'pilgrims-bounty', 'day-of-the-dead', 'wow-anniversary', 'curse-surge', 'aqir-invasion', 'world-boss-luashal', 'delves-bonus']) assert.ok(!EV.has(id), id);
     assert.ok(!DATA.categories.some((c) => ['timewalking', 'bonus', 'world-boss'].includes(c.id)));
     // And Retail's own data has none of Forever's new fields, so its page is as it was.

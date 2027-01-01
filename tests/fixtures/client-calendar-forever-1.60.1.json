@@ -1,11 +1,11 @@
 {
  "product": "wowf",
- "build": "1.60.1.70862",
- "retrieved": "2026-11-08",
+ "build": "1.60.1.71619",
+ "retrieved": "2027-01-01",
  "sources": [
-  "https://wago.tools/db2/Holidays/csv?build=1.60.1.70862",
-  "https://wago.tools/db2/HolidayNames/csv?build=1.60.1.70862",
-  "https://wago.tools/db2/HolidayDescriptions/csv?build=1.60.1.70862"
+  "https://wago.tools/db2/Holidays/csv?build=1.60.1.71619",
+  "https://wago.tools/db2/HolidayNames/csv?build=1.60.1.71619",
+  "https://wago.tools/db2/HolidayDescriptions/csv?build=1.60.1.71619"
  ],
  "reading": "Each region runs a row on its own server clock: us = US Central (CST/CDT), eu = Central European (CET/CEST). Daylight-saving rules written out by hand; end = start + the row's hours.",
  "from": "2026-11-04T23:00:00Z",
@@ -88,7 +88,7 @@
    "regionMask": 0,
    "looping": false,
    "durationsH": [
-    12
+    15
    ],
    "dates": [
     536869376

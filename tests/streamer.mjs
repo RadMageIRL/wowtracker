@@ -43,6 +43,23 @@ export function streamerTests(test, VERSION) {
     assert.ok(on > 100 && next > 100, `${on} on, ${next} next`);
   });
 
+  test('Streamer Mode: where the data ends an overlay says "Not known yet", or "Ended" for what is over for good, alone and in every list, and never shows something that has ended or starts past the limit', () => {
+    const late = Date.parse('2028-02-01T00:00:00Z'), lists = ['all-events', ...Object.values(DATA).flatMap((d) => d.categories.map((c) => `all-${c.id}`))];
+    for (const [edition, data] of Object.entries(DATA)) for (const region of ['us', 'eu']) {
+      const options = { edition, region }, has = (id) => Source.groups.some((g) => g.items.some((i) => i.id === id)) && Source.available(id, options);
+      const ids = [...data.events.map((e) => e.id), ...lists.filter((id, i) => lists.indexOf(id) === i)].filter(has);
+      assert.ok(ids.length > data.events.length, 'events and lists');
+      for (const id of ids) assert.deepEqual(Source.rows(id, late, { options, count: 10 }), [{ state: 'none', text: id === 'aqir-invasion' ? 'Ended' : 'Not known yet' }], `${id} ${region}`);
+      // Around every limit: at it, just before, and a day on each side.
+      for (const c of data.categories) { const limit = Date.parse(c.knownUntil[region]); for (const now of [limit - S.DAY, limit - 1, limit, limit + 1, limit + S.DAY]) for (const e of data.events.filter((x) => x.category === c.id)) {
+        const [row] = Source.rows(e.id, now, { options, count: 1 });
+        if (row.state === 'next') assert.ok(row.until > now && row.until < limit, `${e.id} ${region} ${new Date(now).toISOString()}: next`);
+        else if (row.state === 'on') assert.ok(row.until > now && S.happening([e], region, now).length === 1, `${e.id} ${region}: on`);
+        else assert.equal(row.text, e.id === 'aqir-invasion' ? 'Ended' : 'Not known yet');
+      } }
+    }
+  });
+
   test('Streamer Mode: a predicted event says Predicted in an overlay too, in the words of the page, alone and in a list', () => {
     let tagged = 0;
     each((data, options, now) => { for (const row of Source.rows('all-events', now, { options, count: 10 })) {

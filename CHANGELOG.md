@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.6.1 (2027-01-01)
+
+A schedule refresh for Retail's patch 12.1.7 and WoW: Forever's current build. Settings, backups, links, calendar feed addresses and saved Streamer Mode addresses are unchanged, and overlays show the new times by themselves.
+
+- Timewalking is back: a different expansion every week during Turbulent Timeways, from December 1, 2026 to January 26, 2027 (Europe: December 2 to January 27), as Blizzard announced it, then the weeks of February 9, March 2 and March 23 (Europe: a day later). The weekly bonus events go on as well. Both are known to the April 6, 2027 reset (Europe: April 7).
+- Curse Surges, and the world bosses in the Americas, go on, still labeled Predicted: they fit what players, and for the Americas also a community tracker, have reported since patch 12.1.7. I carry them only to the February 16, 2027 reset (Curse Surges in Europe: February 17), because Blizzard aims patch 12.2 for about that time and has not said what it does to them.
+- World bosses in Europe still say "Not known yet" from December 2, 2026: I found no dated report of one there since the patch, and I do not fill that in from the Americas.
+- Aqir Invasions ended with patch 12.1.7. Their details, a starred reminder and an overlay now say so, instead of "Not known yet".
+- WoW: Forever's weekly reset now counts down, labeled Predicted: Blizzard gives the time for raids, Tuesdays at 7:00 am PST in the Americas and Wednesdays at 5:00 am CET in Europe. That other weekly resets share it, and that it stays at the same UTC hour in daylight saving time, is not from Blizzard, and the page says so. The weekly overview there now uses reset weeks.
+- WoW: Forever's daily reset is still not published, so it still says "Not published", and the checklist there stays off.
+- About no longer lists things that have happened or now have times as missing.
+- For maintenance: a new check, `node tools/coverage.mjs`, says which schedules have stopped and which stop soon, and the data rules refuse more contradictions (sources from different game builds, two world bosses at once, a weekly event off the weekly reset, times past the end of what is known).
+- A browser test that could fail by chance, when Blizzard's news arrived late, now waits for that request by name.
+
+Schedule data:
+
+- r3 (2027-01-01), checked against build 12.1.7.71586 and Blizzard's posts: 31 events (25 confirmed, 6 predicted). New: Turbulent Timeways. Timewalking and bonus weeks extended to the April 6, 2027 reset; Curse Surges, and world bosses in the Americas, Predicted, to the February 16, 2027 reset; world bosses in Europe still end at the December 2, 2026 reset. Changed: the Lunar Festival runs February 5 to 19, 2027, and the December 1 Battleground Bonus Event in the Americas starts with the weekly reset, so its Predicted time label is gone. Ended: Aqir Invasion. Holidays, small events and the Darkmoon Faire are still known through March 31, 2027.
+- WoW: Forever r3 (2027-01-01), checked against build 1.60.1.71619: no event time changed. New: the weekly reset, Predicted. The server clocks now rest on several Sundays of the fishing contest, November 8 to December 6, 2026, all in standard time; Blizzard has not said, so every event time there is still labeled Predicted time. Still not shown: the Call to Arms weeks (players have seen the three battlegrounds take turns since November 17, but not the hour they change, nor the day in Europe), Noblegarden (no end in the data) and Children's Week (no date).
+
 ## v0.6.0 (2027-01-01)
 
 Streamer Mode: overlays of the resets and events for OBS. The schedule data has not changed.

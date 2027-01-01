@@ -45,6 +45,7 @@
   // ---- What they say ----
 
   const sure = (st) => CE.predictedLabel(st).replace(/^ \(|\)$/g, '');
+  const ENDED = [{ state: 'none', text: 'Ended' }];
   const NOT_KNOWN = [{ state: 'none', text: 'Not known yet' }];
 
   /** An event's window now, else its next one, as the page finds them; null when the data has neither. */
@@ -76,8 +77,8 @@
       const found = data.events.filter((e) => category === null || e.category === category).map((e) => windowOf(e, region, now)).filter(Boolean).sort(byTime(now));
       return found.length ? found.slice(0, count).map((w) => row(w, data, region, now)) : NOT_KNOWN;
     }
-    const w = windowOf(data.events.find((e) => e.id === id), region, now);
-    return w ? [row(w, data, region, now)] : NOT_KNOWN;
+    const e = data.events.find((x) => x.id === id), w = windowOf(e, region, now);
+    return w ? [row(w, data, region, now)] : CE.endedFor(e, region, now) ? ENDED : NOT_KNOWN;
   }
 
   const Source = {

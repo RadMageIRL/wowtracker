@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const Store = require('../js/store.js');
+const S = require('../js/schedule.js');
 const Config = require('../js/config.js');
 const file = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const sha = (s) => createHash('sha256').update(s).digest('hex');
@@ -41,15 +42,23 @@ export async function editionTests(test) {
     assert.equal(render(JSON.parse(file('data/events.source.json'))), file('events-data.js'), 'the default edition renders the Retail file');
   });
 
-  test('Forever data passes the rules as Forever: its own product and build, a server clock per region, resets that are not published have no rule', () => {
+  test('Forever data passes the rules as Forever: its own product and build, a server clock per region, a daily reset that is not published has no rule, and the weekly one Blizzard gives for raids is labeled Predicted', () => {
     const src = JSON.parse(file('data/forever.source.json'));
     assert.deepEqual(validate(src, 'forever'), []);
     assert.deepEqual([src.meta.edition, src.meta.product], ['forever', 'wowf']);
     for (const r of src.regions) assert.ok(r.serverZone && r.serverZone.status === 'predicted', r.id);
     const page = pageData(src);
-    for (const r of ['us', 'eu']) for (const k of ['daily', 'weekly']) {
-      assert.deepEqual(Object.keys(page.resets[r][k]).sort(), ['name', 'note', 'status']);
-      assert.equal(page.resets[r][k].status, 'unknown');
+    const RULE = { us: { type: 'weekly', weekday: 2, time: '15:00', zone: 'UTC' }, eu: { type: 'weekly', weekday: 3, time: '04:00', zone: 'UTC' } }, SAID = { us: 'Tuesdays at 7:00 am PST', eu: 'Wednesdays at 5:00 am CET' };
+    for (const r of ['us', 'eu']) {
+      const { daily, weekly } = page.resets[r];
+      assert.deepEqual(Object.keys(daily).sort(), ['name', 'note', 'status']);
+      assert.equal(daily.status, 'unknown');
+      assert.deepEqual([weekly.rule, weekly.status], [RULE[r], 'predicted']);
+      assert.ok(weekly.basis.startsWith(`Blizzard gives this time for raids (${SAID[r]}).`) && weekly.basis.endsWith('is not from Blizzard.'), weekly.basis);
+      assert.ok(src.resets[r].weekly.sources.some((s) => s.kind === 'official' && s.quote.endsWith(SAID[r])), 'with Blizzard\'s own words');
+      // The published wall time, on the region's own clock in winter, is that rule.
+      const next = S.nextReset(weekly.rule, Date.parse('2027-01-04T00:00:00Z')), wall = S.wallClock(r === 'us' ? 'America/Los_Angeles' : 'Europe/Paris', next);
+      assert.deepEqual([wall.wd, wall.h, wall.mi], r === 'us' ? [2, 7, 0] : [3, 5, 0]);
     }
     assert.equal(page.regions.find((r) => r.id === 'us').serverZone.zone, 'America/Chicago');
   });
@@ -63,8 +72,8 @@ export async function editionTests(test) {
     refused((s) => { s.regions[1].serverZone.zone = 'Mars/Olympus'; }, 'serverZone.zone');
     refused((s) => { s.regions[1].serverZone.basis = 'seen'; }, 'serverZone.basis');
     refused((s) => { s.resets.us.daily.rule = { type: 'daily', time: '15:00', zone: 'UTC' }; }, 'an unknown reset has no rule');
-    refused((s) => { s.resets.eu.weekly.note = ''; }, 'needs a note');
-    refused((s) => { s.resets.eu.weekly = { name: 'Weekly reset', rule: { type: 'weekly', weekday: 2, time: '15:00', zone: 'UTC' }, status: 'confirmed', lastVerified: '2026-11-08', sources: [{ url: 'https://wago.tools/db2/Holidays?build=12.1.5.70783', kind: 'client', publisher: 'Game calendar data', retrieved: '2026-11-08', quote: 'a Retail build quoted for Forever' }] }; }, 'must cite a 1.60.x build');
+    refused((s) => { s.resets.eu.daily.note = ''; }, 'needs a note');
+    refused((s) => { s.resets.eu.weekly = { name: 'Weekly reset', rule: { type: 'weekly', weekday: 2, time: '15:00', zone: 'UTC' }, status: 'confirmed', lastVerified: '2026-11-08', sources: [{ url: 'https://wago.tools/db2/Holidays?build=12.1.7.71586', kind: 'client', publisher: 'Game calendar data', retrieved: '2026-11-08', quote: 'a Retail build quoted for Forever' }] }; }, 'must cite a 1.60.x build');
     // Retail's own file may not claim another edition, and a Forever file is not Retail.
     const retail = JSON.parse(file('data/events.source.json'));
     retail.meta.edition = 'forever';

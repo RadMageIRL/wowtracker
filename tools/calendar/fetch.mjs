@@ -3,7 +3,7 @@
 // manifest of what was fetched: URLs, UTC time, sizes and SHA-256. One request per file, no retries.
 //
 //   node tools/calendar/fetch.mjs --product wowf --build 1.60.1.70862
-//   node tools/calendar/fetch.mjs --latest            the latest build of wow, wowt and wowf
+//   node tools/calendar/fetch.mjs --latest            the latest build of every product in lib.mjs (live and test realms)
 //   node tools/calendar/fetch.mjs --latest --check    only say which builds are new here (no download)
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -51,7 +51,7 @@ try {
     }
   } else {
     const product = opt('product'), build = opt('build');
-    if (!PRODUCTS[product] || !/^\d+\.\d+\.\d+\.\d+$/.test(build || '')) throw new Error('usage: --product <wow|wowt|wowf> --build <a.b.c.d>, or --latest [--check]');
+    if (!PRODUCTS[product] || !/^\d+\.\d+\.\d+\.\d+$/.test(build || '')) throw new Error(`usage: --product <${Object.keys(PRODUCTS).join('|')}> --build <a.b.c.d>, or --latest [--check]`);
     await fetchBuild(product, build);
   }
 } catch (e) {

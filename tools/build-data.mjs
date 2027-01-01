@@ -20,6 +20,8 @@ export const EDITIONS = require('../js/config.js').editions;
 
 const STATUSES = ['confirmed', 'predicted'];
 const SOURCE_KINDS = ['official', 'client', 'game-api', 'wiki', 'guide'];
+/** Categories with one event at a time in each region, and those whose weeks begin at the weekly reset. */
+const ONE_AT_A_TIME = ['world-boss'], WEEKLY = ['timewalking', 'bonus'];
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -73,9 +75,12 @@ export function validate(src, edition = 'retail') {
     for (const s of item.sources) {
       if (!httpsUrl(s.url)) err(where, `source url must be https: ${s.url}`);
       if (buildLine && s.kind === 'client' && !String(s.url).includes(`build=${buildLine}`)) err(where, `a client source must cite a ${buildLine}x build of this edition: ${s.url}`);
+      // One build per dataset, so a refresh cannot leave part of the data behind on an older one.
+      if (s.kind === 'client' && meta.clientBuild && !String(s.url).endsWith(`build=${meta.clientBuild}`)) err(where, `a client source must cite the dataset's own build, ${meta.clientBuild}: ${s.url}`);
       if (!SOURCE_KINDS.includes(s.kind)) err(where, `source kind must be one of ${SOURCE_KINDS.join(', ')}`);
       if (!s.publisher) err(where, 'source publisher is required');
       if (!ISO_DAY.test(s.retrieved || '')) err(where, 'source retrieved date must be YYYY-MM-DD');
+      else if (meta.reviewedOn && s.retrieved > meta.reviewedOn) err(where, 'source retrieved after meta.reviewedOn');
       if (typeof s.quote !== 'string' || s.quote.trim().length < 10) err(where, 'every source needs the verbatim quote it was used for');
     }
     if (!ISO_DAY.test(item.lastVerified || '')) err(where, 'lastVerified must be YYYY-MM-DD');
@@ -195,6 +200,11 @@ export function validate(src, edition = 'retail') {
     // Where it happens; null says plainly that no source names a place (shown as such, never guessed).
     if (e.zone !== null && !(typeof e.zone === 'string' && e.zone.trim())) err(where, 'zone (where it happens) is required, or null when no source names a place');
     if (e.repeats !== undefined && !(typeof e.repeats === 'string' && e.repeats.length >= 10 && e.repeats.length <= 240)) err(where, 'repeats (how it recurs, in words) must be 10 to 240 characters');
+    // What is over for good says so in words, instead of "not known yet"; its last times stay as they were, in the past.
+    if (e.ended !== undefined) {
+      if (!(typeof e.ended === 'string' && /^Ended .{10,}\.$/.test(e.ended))) err(where, 'ended must be a sentence that starts with "Ended"');
+      for (const [r, s] of Object.entries(e.schedules || {})) if (!s || !s.until || Date.parse(s.until) > Date.parse(`${meta.reviewedOn}T23:59:59Z`)) err(`${where} ${r}`, 'an event that ended needs an until that has passed');
+    }
     if (!e.schedules || typeof e.schedules !== 'object' || !Object.keys(e.schedules).length) err(where, 'schedules by region are required');
     else for (const [r, s] of Object.entries(e.schedules)) {
       if (!regions.has(r)) err(where, `unknown region ${r}`);
@@ -219,6 +229,31 @@ export function validate(src, edition = 'retail') {
     }
     checkSources(where, e);
   }
+  // Schedules that contradict each other or the resets, and data the page could never reach. Only when every
+  // schedule is sound by itself: a broken one is reported above and cannot be expanded.
+  if (!errors.length) {
+    const end = Date.parse(`${meta.coversUntil}T23:59:59Z`);
+    if (end > Math.max(...knownUntil.values())) err('meta', "coversUntil is after every category's knownUntil");
+    for (const r of regions) {
+      const weekly = src.resets[r].weekly.rule;
+      for (const e of src.events) {
+        const s = e.schedules[r];
+        if (!s || s.type !== 'dates') continue;
+        for (const w of s.windows) {
+          const a = Date.parse(w.start);
+          if (a > end) err(`event ${e.id} ${r}`, `window starts after meta.coversUntil, where the page and the feeds stop: ${w.start}`);
+          if (weekly && WEEKLY.includes(e.category) && s.part !== 'time' && S.previousReset(weekly, a) !== a) err(`event ${e.id} ${r}`, `a weekly event must start at the weekly reset, or say that its time is predicted: ${w.start}`);
+        }
+      }
+      for (const c of ONE_AT_A_TIME) {
+        const k = knownUntil.get(`${c} ${r}`);
+        if (k === undefined) continue;
+        const all = src.events.filter((e) => e.category === c && e.schedules[r]).flatMap((e) => S.windows(e.schedules[r], k - 400 * S.DAY, k).map((w) => ({ ...w, id: e.id }))).sort((a, b) => a.start - b.start);
+        const clash = all.find((w, i) => i && w.start < all[i - 1].end);
+        if (clash) err(`category ${c} ${r}`, `two at once, where there is only ever one: ${clash.id} starts ${new Date(clash.start).toISOString()} before the one before it ends`);
+      }
+    }
+  }
   for (const u of src.untracked || []) if (!u.name || !u.reason) err('untracked', 'name and reason are required');
   return errors;
 }
@@ -241,7 +276,7 @@ export function pageData(src) {
     categories: src.categories,
     events: src.events.map((e) => {
       const out = { id: e.id, name: e.name, category: e.category, zone: e.zone, status: e.status, schedules: e.schedules };
-      for (const k of ['aliases', 'note', 'repeats', 'basis', 'link', 'important']) if (e[k] !== undefined) out[k] = e[k];
+      for (const k of ['aliases', 'note', 'repeats', 'basis', 'link', 'important', 'ended']) if (e[k] !== undefined) out[k] = e[k];
       out.sources = sourceLinks(e);
       out.lastVerified = e.lastVerified;
       return out;

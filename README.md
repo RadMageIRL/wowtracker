@@ -1,4 +1,4 @@
-# WoW Tracker v0.6.0
+# WoW Tracker v0.6.1
 
 My World of Warcraft dashboard for resets and scheduled events, in your local time, for Retail and for WoW: Forever. It is one plain HTML page: no install, no account, no ads, no server. Every time is worked out in your browser from schedule data kept in this repository.
 
@@ -9,11 +9,11 @@ Use it online at **[radmagelabs.com/wow](https://radmagelabs.com/wow/)** (also a
 - **Retail or WoW: Forever:** a switch beside the title picks the game version. Each has its own events, stars, hidden events, filters and checklist; the region, theme and reminder settings are shared, while an event's own reminder time belongs to its game version. A link ending in #forever opens WoW: Forever.
 - **Resets:** daily and weekly reset countdowns for the Americas and Europe, plus the monthly Trading Post change (Retail).
 - **Latest news:** the three newest headlines from Blizzard News, right under the resets, with Show all and Collapse (both remembered). Shop, sale and pre-purchase posts (by Blizzard's own categories) are left out unless you ask for them.
-- **Happening now:** what is inside its scheduled window right now. Events that repeat every hour or more often (Aqir Invasions, Curse Surges) come last.
+- **Happening now:** what is inside its scheduled window right now. Events that repeat every hour or more often (Curse Surges) come last.
 - **Coming up:** what starts in the next hour, few hours or days, with Today and Tomorrow headings.
-- **Your checklist:** your own daily and weekly tasks, or picks from a list of suggestions, that clear at your region's resets. Nothing is read from the game. Off in WoW: Forever until its reset times are known.
+- **Your checklist:** your own daily and weekly tasks, or picks from a list of suggestions, that clear at your region's resets. Nothing is read from the game. Off in WoW: Forever until its daily reset time is known.
 - **Show only:** Today, This week, Starred and Holidays, at the top of the filters. Today and This week keep what is on at some point in your day or in the week the Weekly overview shows first, and only those times; Holidays keeps the holidays. They narrow what your other filters show and combine with them and with search. Starred is saved, as always; the other three are not, and none of them changes your saved settings.
-- **Weekly overview:** this reset week and the next, including the week's world boss, with the date of every start and end, so a week-long event reads "Wed, Nov 11, 5:00 AM to Wed, Nov 18, 4:00 AM". What runs the whole week comes first, then the rest by start. When a Predicted or Predicted time label is in it, one line under the heading says what that label means.
+- **Weekly overview:** this reset week and the next, including the week's world boss where it is known, with the date of every start and end, so a week-long event reads "Wed, Nov 11, 5:00 AM to Wed, Nov 18, 4:00 AM". What runs the whole week comes first, then the rest by start. When a Predicted or Predicted time label is in it, one line under the heading says what that label means.
 - **Event calendar:** holidays, the Darkmoon Faire, Timewalking and bonus weeks by month; in WoW: Forever, its holidays, the Darkmoon Faire and the Sunday fishing contest.
 - **Search and details:** one box narrows every list as you type and forgives small typos; every event name opens what the schedule data knows about it, with its sources. Left open, the details keep up with the clock: the countdown gives way to "On now" at the start and to "Ended" at the end, and they stay with the occurrence they opened on.
 - **Links to an event:** Copy link, in an event's details, copies an address such as `https://radmagelabs.com/wow/#retail/darkmoon-faire/us/20261206T0800Z`: the game version, the event, the region and the start in UTC. Whoever follows it sees those details in their own time zone. It shows the link's game version and region for that visit without changing what they have saved, and says so; a link whose time has ended or moved opens the event now or next and says why, and one that cannot be read changes nothing.
@@ -89,14 +89,14 @@ The dialog writes it for you. By hand, anything left out has its default, a valu
 The timers, by id:
 
 - **Resets:** `daily-reset`, `weekly-reset`, `trading-post`
-- **Lists:** `all-events`, `all-holiday`, `all-bonus`, `all-world-boss`, `all-outdoor`, `all-minor`
+- **Lists:** `all-events`, `all-holiday`, `all-timewalking`, `all-bonus`, `all-world-boss`, `all-outdoor`, `all-minor`
 - **Events:** the event's own id, the one in an event's Copy link address, such as `darkmoon-faire`, `timewalking` or `lunar-festival`
 
 To find an id, tick the timer in the dialog and look at the address.
 
 ### Good to know
 
-- A time the page calls Predicted says Predicted in an overlay too, and a reset that isn't published (WoW: Forever's) says "Not published" instead of a guess.
+- A time the page calls Predicted says Predicted in an overlay too, and a reset that isn't published (WoW: Forever's daily one) says "Not published" instead of a guess.
 - The overlay corrects a wrong computer clock the way the page does. It shows countdowns only, so there is no time zone to set.
 - The page rounds the seconds of a countdown down and the overlay rounds them up, so the two can differ by one second.
 - Stars, hidden events and reminders belong to the page. An overlay shows what its address says.
@@ -108,21 +108,21 @@ To find an id, tick the timer in the dialog and look at the address.
 I tie every event to its source and the date I last checked it, and the page shows both. The examples here are Retail's; WoW: Forever has its own section below.
 
 - **Confirmed:** from Blizzard, or from the game's own calendar data for the live build. No label.
-- **Predicted:** a pattern Blizzard has not published. Always labeled **Predicted**. The world boss rotation, the Aqir Invasion clock and zone of the week, and the place of each Curse Surge are predicted.
-- **Predicted time:** the dates are confirmed but the start time is not. On European realms, holiday and Darkmoon Faire start times are read the way the game's calendar data writes its European weekly rows (Central European time); Blizzard has not said so. In the Americas, the Battleground bonus week of December 1, 2026 is labeled too, because the live game data and the 12.1.7 test data give start times an hour apart.
-- **Not known yet:** where a schedule runs out, the page says so instead of showing an empty week. Bonus events are known to the January 5, 2027 reset; Timewalking, world bosses, Aqir Invasions and Curse Surges to the December 1, 2026 reset; holidays, small events and the Darkmoon Faire to March 31, 2027. Things without a verified schedule at all are listed under the calendar.
+- **Predicted:** a pattern Blizzard has not published. Always labeled **Predicted**. The world boss rotation and the place of each Curse Surge are predicted.
+- **Predicted time:** the dates are confirmed but the start time is not. On European realms, holiday and Darkmoon Faire start times are read the way the game's calendar data writes its European weekly rows (Central European time); Blizzard has not said so.
+- **Not known yet:** where a schedule runs out, the page says so instead of showing an empty week. Curse Surges, and world bosses in the Americas, are carried to the February 16, 2027 reset (Curse Surges in Europe: February 17), about when Blizzard aims to release patch 12.2; world bosses in Europe stop at December 2, 2026, because I found no dated report of one there since patch 12.1.7; holidays, small events and the Darkmoon Faire are known through March 31, 2027; Timewalking and bonus events to the April 6, 2027 reset (Europe: April 7). Something that is over for good, like the Aqir Invasions, says "Ended" instead. Things without a verified schedule at all are listed under the calendar.
 
 Times are scheduled times, not live game state. Nothing on the page is read from the game, and a realm can open early or late around maintenance.
 
 ## WoW: Forever
 
-Every WoW: Forever time comes from the game's own calendar data (build 1.60.1.70862), which gives dates and hours in server time. What the page shows:
+Every WoW: Forever time comes from the game's own calendar data (build 1.60.1.71619), which gives dates and hours in server time. What the page shows:
 
-- **Events:** the Darkmoon Faire (Elwynn Forest and Thunder Bluff in turn), the Stranglethorn Fishing Extravaganza every Sunday from 14:00 to 16:00 server time, the Feast of Winter Veil, the Lunar Festival, Love is in the Air, the Midsummer Fire Festival, the Fireworks Spectacular (Americas only), the Harvest Festival and Hallow's End. Known through November 7, 2027. Checked again on November 13, 2026 against build 1.60.1.70938: every window still matches, and nothing later was added.
-- **Server clocks:** I read server time as US Central time in the Americas and Central European time in Europe. Oceanic realms play on the Americas schedule. That comes from when players saw the first fishing contest start (November 8, 2026: about 20:00 UTC in the Americas, about 13:00 UTC in Europe), and in the Americas also from a player's in-game clock on November 7 (UTC-6): two sightings there, both in standard time, one in Europe. Blizzard has not said. So every WoW: Forever time is labeled **Predicted time**, and its details say why.
+- **Events:** the Darkmoon Faire (Elwynn Forest and Thunder Bluff in turn), the Stranglethorn Fishing Extravaganza every Sunday from 14:00 to 16:00 server time, the Feast of Winter Veil, the Lunar Festival, Love is in the Air, the Midsummer Fire Festival, the Fireworks Spectacular (Americas only), the Harvest Festival and Hallow's End. Known through November 7, 2027. Last checked on January 1, 2027.
+- **Server clocks:** I read server time as US Central time in the Americas and Central European time in Europe. Oceanic realms play on the Americas schedule. That comes from when players saw the fishing contest start on several Sundays from November 8 to December 6, 2026 (about 20:00 UTC in the Americas, about 13:00 UTC in Europe), and in the Americas also from a player's in-game clock on November 7 (UTC-6), all in standard time. Blizzard has not said. So every WoW: Forever event time is labeled **Predicted time**, and its details say why.
 - **Daylight saving time:** not seen yet on these servers, and it cannot be before March 2027. Times from March 14, 2027 (Americas) and March 28, 2027 (Europe) assume the server clocks change with their regions.
-- **Resets:** Blizzard has not published WoW: Forever's daily and weekly reset times. Players report the weekly reset on Tuesday in the Americas and Wednesday in Europe, but nobody has given an hour, and nothing is known of the daily one. So the page says "Not published" instead of counting down, the weekly overview uses calendar weeks, and the checklist is off. I never use Retail's reset times for it.
-- **Not shown as times:** the Call to Arms battleground weeks (the order is in the data; one week of it has been seen in game, how it repeats has not), Noblegarden (no end in the data), the raids opening on December 9, 2026 (no hour), the Launch Celebration and Children's Week. The page lists them under the calendar.
+- **Resets:** Blizzard gives one weekly reset time, for raids: Tuesdays at 7:00 am PST in the Americas and Wednesdays at 5:00 am CET in Europe. The page counts down to it, labeled **Predicted**, because Blizzard has not said that other weekly resets share it, or what it does in daylight saving time (the page keeps the same UTC hour). The daily reset is not published, so the page says "Not published" instead of counting down, and the checklist is off. I never fill that gap with Retail's time.
+- **Not shown as times:** the Call to Arms battleground weeks (players have seen the three battlegrounds take turns since November 17, 2026, but not the hour they change, nor the day in Europe), Noblegarden (no end in the data) and Children's Week (no date). The page lists them under the calendar.
 - **News:** Blizzard's list mixes Retail and WoW: Forever posts with no way to tell them apart, so Latest news is labeled "All versions" in both.
 
 ## Resets
@@ -132,7 +132,7 @@ Every WoW: Forever time comes from the game's own calendar data (build 1.60.1.70
 | Americas (US, Latin American and Oceanic realms) | 15:00 UTC | Tuesday 15:00 UTC |
 | Europe | 04:00 UTC | Wednesday 04:00 UTC |
 
-Both are fixed in UTC all year, so the local time moves an hour when daylight saving changes: 8:00 AM PDT or 7:00 AM PST in the Americas, 06:00 CEST or 05:00 CET in Europe. These are Retail's resets; WoW: Forever's are not published (see above).
+Both are fixed in UTC all year, so the local time moves an hour when daylight saving changes: 8:00 AM PDT or 7:00 AM PST in the Americas, 06:00 CEST or 05:00 CET in Europe. These are Retail's resets; for WoW: Forever's, see above.
 
 ## Running it
 
@@ -152,22 +152,33 @@ The browser tests print the fonts the page was really drawn with. On Linux, `--f
 
 Opening index.html straight from disk works too; news then links to Blizzard News, because Blizzard's news list can only be read through a server. On radmagelabs.com (and the local server) the page asks its own site for news.json, which passes Blizzard's list through; on GitHub Pages and from disk it does not ask at all.
 
-I keep the schedule data in [data/events.source.json](data/events.source.json) (Retail) and [data/forever.source.json](data/forever.source.json) (WoW: Forever), with the verbatim source quote behind every time. `node tools/build-data.mjs` checks both against the data rules and writes events-data.js, forever-data.js and the four calendar feeds in [calendar/](calendar/). The feeds keep the CRLF line endings calendar files require; every other file uses LF.
+I keep the schedule data in [data/events.source.json](data/events.source.json) (Retail) and [data/forever.source.json](data/forever.source.json) (WoW: Forever), with the verbatim source quote behind every time. `node tools/build-data.mjs` checks both against the data rules (every source from the same game build, no two world bosses at once, weekly events on the weekly reset, nothing past the end of what is known) and writes events-data.js, forever-data.js and the four calendar feeds in [calendar/](calendar/). The feeds keep the CRLF line endings calendar files require; every other file uses LF.
+
+### Keeping the schedules current
+
+Every schedule has an end, and the page says "Not known yet" from there on. Two things bring a refresh: a new game build, and an end coming close. This shows the second, for every category and region:
+
+```
+node tools/coverage.mjs                     # what has stopped, and what stops within 30 days
+node tools/coverage.mjs --on 2027-03-20     # the same, as if it were that day
+```
+
+It reads only the data files and the clock, and exits with 1 when something needs a refresh. I run it by hand: nothing collects schedules on a timer, and the tests on GitHub do not depend on the day they run.
 
 When a new game build comes out, I compare its calendar with what the page publishes before changing anything:
 
 ```
-node tools/calendar/fetch.mjs --latest --check     # is there a new build of wow, wowt or wowf?
+node tools/calendar/fetch.mjs --latest --check     # is there a new build, live or on a test realm?
 node tools/calendar/fetch.mjs --product wowf --build <version>   # its calendar tables, into local/ only
 node tools/calendar/extract.mjs local/calendar/wowf/<version>    # a snapshot (no game text, only fingerprints)
 node tools/calendar/compare.mjs --old <older snapshot> --new <snapshot> --data data/forever.source.json
 ```
 
-The report lists rows and dates added, removed, renamed and moved, matches every published window to the client rows its sources cite, and says how sure each time is and how far each event's data goes. It never edits the data: changes go through me, the data rules and the tests. The client's tables give wall times without a time zone, so they can confirm dates but never a time on a server clock nobody has confirmed.
+The report lists rows and dates added, removed, renamed and moved, matches every published window to the client rows its sources cite, and says how sure each time is and how far each event's data goes. It never edits the data: changes go through me, the data rules and the tests. Test realm builds are read only to see what is coming; they never confirm a time. The client's tables give wall times without a time zone, so they can confirm dates but never a time on a server clock nobody has confirmed.
 
 ## Feedback
 
-Found a wrong time or a missing event? Open an issue at [github.com/RadMageIRL/wowtracker/issues](https://github.com/RadMageIRL/wowtracker/issues). If you saw an event start in game, the game version, the realm region and the time you saw help most. For WoW: Forever, the daily and weekly reset times and the time zone of the in-game Calendar would settle the biggest open questions.
+Found a wrong time or a missing event? Open an issue at [github.com/RadMageIRL/wowtracker/issues](https://github.com/RadMageIRL/wowtracker/issues). If you saw an event start in game, the game version, the realm region and the time you saw help most. For WoW: Forever, the daily reset time and the time zone of the in-game Calendar would settle the biggest open questions.
 
 ## Privacy
 

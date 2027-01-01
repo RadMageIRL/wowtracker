@@ -33,8 +33,8 @@ export function entryTests(test) {
       description: [
         'Confirmed: from Blizzard and game data.',
         'Region: Americas (US, Latin American and Oceanic realms).',
-        'A scheduled time from WoW Tracker schedule data r2, checked 2026-11-08. It is not read from the game; a realm can open early or late around maintenance.',
-        'Sources: Blizzard News https://news.blizzard.com/en-us/article/23785338/the-darkmoon-faire-returns ; Game calendar data (12.1.5.70783) https://wago.tools/db2/Holidays?build=12.1.5.70783 ; Blizzard support forum agent (2018) https://web.archive.org/web/20190707083938/https://us.battle.net/forums/en/wow/topic/20769667734',
+        'A scheduled time from WoW Tracker schedule data r3, checked 2027-01-01. It is not read from the game; a realm can open early or late around maintenance.',
+        'Sources: Blizzard News https://news.blizzard.com/en-us/article/23785338/the-darkmoon-faire-returns ; Game calendar data (12.1.7.71586) https://wago.tools/db2/Holidays?build=12.1.7.71586 ; Blizzard support forum agent (2018) https://web.archive.org/web/20190707083938/https://us.battle.net/forums/en/wow/topic/20769667734',
         'WoW Tracker: https://radmagelabs.com/wow/',
       ].join('\n'),
       location: 'World of Warcraft: Darkmoon Island (portals in Elwynn Forest and Mulgore)',
@@ -65,9 +65,9 @@ export function entryTests(test) {
       'Region: Americas (Americas and Oceania).',
       'Server time: Sunday 14:00, read as US Central time (predicted).',
       'Repeats: Every Sunday, 14:00 to 16:00 server time.',
-      "Known through Nov 7, 2027. After that: not known yet (only one year of the game's calendar data, from build 1.60.1.70862, is read so far).",
-      "A scheduled time from WoW Tracker's World of Warcraft: Forever schedule data r2, checked 2026-11-08. It is not read from the game; a realm can open early or late around maintenance.",
-      'Sources: Game calendar data (1.60.1.70862) https://wago.tools/db2/Holidays?build=1.60.1.70862 ; Game calendar text (1.60.1.70862) https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862 ; Icy Veins https://www.icy-veins.com/wow-forever/fishing',
+      "Known through Nov 7, 2027. After that: not known yet (only one year of the game's calendar data, from build 1.60.1.71619, is read so far).",
+      "A scheduled time from WoW Tracker's World of Warcraft: Forever schedule data r3, checked 2027-01-01. It is not read from the game; a realm can open early or late around maintenance.",
+      'Sources: Game calendar data (1.60.1.71619) https://wago.tools/db2/Holidays?build=1.60.1.71619 ; Game calendar text (1.60.1.71619) https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619 ; Icy Veins https://www.icy-veins.com/wow-forever/fishing',
       'WoW Tracker: https://radmagelabs.com/wow/#forever']);
     // Europe reads the same row on its own clock.
     const eu = entryAt(FOREVER, 'forever', 'stranglethorn-fishing-extravaganza', 'eu', '2026-11-15T13:00:00Z');

@@ -3,11 +3,11 @@
   'use strict';
   const DATA = {
    "meta": {
-    "datasetRevision": 2,
+    "datasetRevision": 3,
     "game": "World of Warcraft (Retail)",
-    "patch": "12.1.5",
-    "clientBuild": "12.1.5.70783",
-    "reviewedOn": "2026-11-08",
+    "patch": "12.1.7",
+    "clientBuild": "12.1.7.71586",
+    "reviewedOn": "2027-01-01",
     "coversUntil": "2027-03-31"
    },
    "regions": [
@@ -195,7 +195,7 @@
       "us": "2027-04-01T00:00:00Z",
       "eu": "2027-04-01T00:00:00Z"
      },
-     "gap": "dates after March 31, 2027 are not in the game data checked so far"
+     "gap": "dates after March 31, 2027 have not been checked yet"
     },
     {
      "id": "darkmoon",
@@ -204,46 +204,46 @@
       "us": "2027-04-01T00:00:00Z",
       "eu": "2027-04-01T00:00:00Z"
      },
-     "gap": "dates after March 31, 2027 are not in the game data checked so far"
+     "gap": "dates after March 31, 2027 have not been checked yet"
     },
     {
      "id": "timewalking",
      "name": "Timewalking",
      "knownUntil": {
-      "us": "2026-12-01T15:00:00Z",
-      "eu": "2026-12-02T04:00:00Z"
+      "us": "2027-04-06T15:00:00Z",
+      "eu": "2027-04-07T04:00:00Z"
      },
-     "gap": "the live game data and the 12.1.7 test data disagree from December 1, 2026"
+     "gap": "weeks from April 6, 2027 are in the game data but still change with each patch, so they are not listed until they are checked again"
     },
     {
      "id": "bonus",
      "name": "Bonus events",
      "short": "Bonus event",
      "knownUntil": {
-      "us": "2027-01-05T15:00:00Z",
-      "eu": "2027-01-06T04:00:00Z"
+      "us": "2027-04-06T15:00:00Z",
+      "eu": "2027-04-07T04:00:00Z"
      },
-     "gap": "from January 5, 2027 the live game data and the 12.1.7 test data list different bonus events"
+     "gap": "weeks from April 6, 2027 are in the game data but still change with each patch, so they are not listed until they are checked again"
     },
     {
      "id": "world-boss",
      "name": "World bosses",
      "short": "World boss",
      "knownUntil": {
-      "us": "2026-12-01T15:00:00Z",
+      "us": "2027-02-16T15:00:00Z",
       "eu": "2026-12-02T04:00:00Z"
      },
-     "gap": "the predicted order is only carried to the December 1, 2026 reset, before patch 12.1.7"
+     "gap": "in Europe no dated report of a boss was found after patch 12.1.7, so the order stops there; for the Americas, Blizzard aims patch 12.2 for about February 16, 2027 and has not said what it does to it"
     },
     {
      "id": "outdoor",
      "name": "Outdoor events",
      "short": "Outdoor",
      "knownUntil": {
-      "us": "2026-12-01T15:00:00Z",
-      "eu": "2026-12-02T04:00:00Z"
+      "us": "2027-02-16T15:00:00Z",
+      "eu": "2027-02-17T04:00:00Z"
      },
-     "gap": "Aqir Invasions and Curse Surges are only carried to the December 1, 2026 reset: Aqir Invasions are reported to end with patch 12.1.7, and the Curse Surge rotation was only checked on 12.1.5"
+     "gap": "Blizzard aims patch 12.2 for about February 16, 2027 and has not said what it does to Curse Surges, so they are carried no further"
     },
     {
      "id": "minor",
@@ -253,7 +253,7 @@
       "us": "2027-04-01T00:00:00Z",
       "eu": "2027-04-01T00:00:00Z"
      },
-     "gap": "dates after March 31, 2027 are not in the game data checked so far"
+     "gap": "dates after March 31, 2027 have not been checked yet"
     }
    ],
    "events": [
@@ -295,8 +295,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -310,7 +310,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "day-of-the-dead",
@@ -350,8 +350,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -365,7 +365,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "wow-anniversary",
@@ -405,8 +405,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -418,9 +418,14 @@
        "url": "https://news.blizzard.com/en-us/article/24242432/join-the-world-of-warcraft-21st-anniversary-celebration",
        "publisher": "Blizzard News (2025 dates)",
        "kind": "official"
+      },
+      {
+       "url": "https://worldofwarcraft.blizzard.com/en-us/news/24316098",
+       "publisher": "Blizzard News (2026-11-17)",
+       "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "pilgrims-bounty",
@@ -460,8 +465,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -470,7 +475,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "feast-of-winter-veil",
@@ -511,8 +516,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -524,9 +529,14 @@
        "url": "https://news.blizzard.com/en-us/article/24249604/the-festive-feast-of-winter-veil-is-now-live",
        "publisher": "Blizzard News (2025 dates)",
        "kind": "official"
+      },
+      {
+       "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315750",
+       "publisher": "Blizzard News (2026-12-15)",
+       "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "lunar-festival",
@@ -539,8 +549,8 @@
        "type": "dates",
        "windows": [
         {
-         "start": "2027-02-02T18:00:00Z",
-         "end": "2027-02-16T18:00:00Z"
+         "start": "2027-02-05T18:00:00Z",
+         "end": "2027-02-19T18:00:00Z"
         }
        ]
       },
@@ -548,8 +558,8 @@
        "type": "dates",
        "windows": [
         {
-         "start": "2027-02-02T09:00:00Z",
-         "end": "2027-02-16T09:00:00Z"
+         "start": "2027-02-05T09:00:00Z",
+         "end": "2027-02-19T09:00:00Z"
         }
        ],
        "status": "predicted",
@@ -566,8 +576,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -576,7 +586,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "love-is-in-the-air",
@@ -616,8 +626,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -626,7 +636,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "noblegarden",
@@ -666,8 +676,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -676,7 +686,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "moonkin-festival",
@@ -713,8 +723,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -723,7 +733,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "wanderers-festival",
@@ -760,8 +770,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -770,7 +780,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "fireworks-celebration",
@@ -811,8 +821,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -821,7 +831,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "call-of-the-scarab",
@@ -858,8 +868,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -868,7 +878,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "hatching-of-the-hippogryphs",
@@ -906,8 +916,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -916,7 +926,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "kalimdor-cup",
@@ -953,8 +963,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -963,7 +973,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "ungoro-madness",
@@ -1000,8 +1010,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -1010,7 +1020,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "trial-of-style",
@@ -1050,8 +1060,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -1060,7 +1070,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "darkmoon-faire",
@@ -1105,8 +1115,8 @@
        "kind": "official"
       },
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -1115,7 +1125,7 @@
        "kind": "official"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "timewalking",
@@ -1136,6 +1146,61 @@
          "start": "2026-11-17T15:00:00Z",
          "end": "2026-11-24T14:00:00Z",
          "name": "Legion Timewalking"
+        },
+        {
+         "start": "2026-12-01T15:00:00Z",
+         "end": "2026-12-08T14:00:00Z",
+         "name": "Battle for Azeroth Timewalking"
+        },
+        {
+         "start": "2026-12-08T15:00:00Z",
+         "end": "2026-12-15T14:00:00Z",
+         "name": "Shadowlands Timewalking"
+        },
+        {
+         "start": "2026-12-15T15:00:00Z",
+         "end": "2026-12-22T14:00:00Z",
+         "name": "Dragonflight Timewalking"
+        },
+        {
+         "start": "2026-12-22T15:00:00Z",
+         "end": "2026-12-29T14:00:00Z",
+         "name": "Classic Timewalking"
+        },
+        {
+         "start": "2026-12-29T15:00:00Z",
+         "end": "2027-01-05T14:00:00Z",
+         "name": "Burning Crusade Timewalking"
+        },
+        {
+         "start": "2027-01-05T15:00:00Z",
+         "end": "2027-01-12T14:00:00Z",
+         "name": "Wrath of the Lich King Timewalking"
+        },
+        {
+         "start": "2027-01-12T15:00:00Z",
+         "end": "2027-01-19T14:00:00Z",
+         "name": "Cataclysm Timewalking"
+        },
+        {
+         "start": "2027-01-19T15:00:00Z",
+         "end": "2027-01-26T14:00:00Z",
+         "name": "Mists of Pandaria Timewalking"
+        },
+        {
+         "start": "2027-02-09T15:00:00Z",
+         "end": "2027-02-16T14:00:00Z",
+         "name": "Warlords of Draenor Timewalking"
+        },
+        {
+         "start": "2027-03-02T15:00:00Z",
+         "end": "2027-03-09T14:00:00Z",
+         "name": "Legion Timewalking"
+        },
+        {
+         "start": "2027-03-23T15:00:00Z",
+         "end": "2027-03-30T14:00:00Z",
+         "name": "Battle for Azeroth Timewalking"
         }
        ]
       },
@@ -1151,6 +1216,61 @@
          "start": "2026-11-18T04:00:00Z",
          "end": "2026-11-25T03:00:00Z",
          "name": "Legion Timewalking"
+        },
+        {
+         "start": "2026-12-02T04:00:00Z",
+         "end": "2026-12-09T03:00:00Z",
+         "name": "Battle for Azeroth Timewalking"
+        },
+        {
+         "start": "2026-12-09T04:00:00Z",
+         "end": "2026-12-16T03:00:00Z",
+         "name": "Shadowlands Timewalking"
+        },
+        {
+         "start": "2026-12-16T04:00:00Z",
+         "end": "2026-12-23T03:00:00Z",
+         "name": "Dragonflight Timewalking"
+        },
+        {
+         "start": "2026-12-23T04:00:00Z",
+         "end": "2026-12-30T03:00:00Z",
+         "name": "Classic Timewalking"
+        },
+        {
+         "start": "2026-12-30T04:00:00Z",
+         "end": "2027-01-06T03:00:00Z",
+         "name": "Burning Crusade Timewalking"
+        },
+        {
+         "start": "2027-01-06T04:00:00Z",
+         "end": "2027-01-13T03:00:00Z",
+         "name": "Wrath of the Lich King Timewalking"
+        },
+        {
+         "start": "2027-01-13T04:00:00Z",
+         "end": "2027-01-20T03:00:00Z",
+         "name": "Cataclysm Timewalking"
+        },
+        {
+         "start": "2027-01-20T04:00:00Z",
+         "end": "2027-01-27T03:00:00Z",
+         "name": "Mists of Pandaria Timewalking"
+        },
+        {
+         "start": "2027-02-10T04:00:00Z",
+         "end": "2027-02-17T03:00:00Z",
+         "name": "Warlords of Draenor Timewalking"
+        },
+        {
+         "start": "2027-03-03T04:00:00Z",
+         "end": "2027-03-10T03:00:00Z",
+         "name": "Legion Timewalking"
+        },
+        {
+         "start": "2027-03-24T04:00:00Z",
+         "end": "2027-03-31T03:00:00Z",
+         "name": "Battle for Azeroth Timewalking"
         }
        ]
       }
@@ -1164,9 +1284,14 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
+      },
+      {
+       "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315283",
+       "publisher": "Blizzard News (2026-12-01)",
+       "kind": "official"
       },
       {
        "url": "https://warcraft.wiki.gg/wiki/Bonus_Event",
@@ -1174,7 +1299,57 @@
        "kind": "wiki"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
+    },
+    {
+     "id": "turbulent-timeways",
+     "name": "Turbulent Timeways",
+     "category": "timewalking",
+     "zone": "Dungeon Finder",
+     "status": "confirmed",
+     "schedules": {
+      "us": {
+       "type": "dates",
+       "windows": [
+        {
+         "start": "2026-12-01T15:00:00Z",
+         "end": "2027-01-26T15:00:00Z"
+        }
+       ]
+      },
+      "eu": {
+       "type": "dates",
+       "windows": [
+        {
+         "start": "2026-12-02T04:00:00Z",
+         "end": "2027-01-27T04:00:00Z"
+        }
+       ]
+      }
+     },
+     "note": "Eight weeks of Timewalking, a different expansion each week. Each week itself ends an hour before the weekly reset.",
+     "link": {
+      "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315283",
+      "label": "Blizzard"
+     },
+     "sources": [
+      {
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
+       "kind": "client"
+      },
+      {
+       "url": "https://worldofwarcraft.blizzard.com/en-us/news/24315283",
+       "publisher": "Blizzard News (2026-12-01)",
+       "kind": "official"
+      },
+      {
+       "url": "https://worldofwarcraft.blizzard.com/en-gb/news/24315283",
+       "publisher": "Blizzard News, Europe (2026-12-01)",
+       "kind": "official"
+      }
+     ],
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "delves-bonus",
@@ -1193,6 +1368,14 @@
         {
          "start": "2026-12-15T15:00:00Z",
          "end": "2026-12-22T14:00:00Z"
+        },
+        {
+         "start": "2027-02-02T15:00:00Z",
+         "end": "2027-02-09T14:00:00Z"
+        },
+        {
+         "start": "2027-03-30T15:00:00Z",
+         "end": "2027-04-06T14:00:00Z"
         }
        ]
       },
@@ -1206,6 +1389,14 @@
         {
          "start": "2026-12-16T04:00:00Z",
          "end": "2026-12-23T03:00:00Z"
+        },
+        {
+         "start": "2027-02-03T04:00:00Z",
+         "end": "2027-02-10T03:00:00Z"
+        },
+        {
+         "start": "2027-03-31T04:00:00Z",
+         "end": "2027-04-07T03:00:00Z"
         }
        ]
       }
@@ -1216,13 +1407,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
-       "kind": "client"
-      },
-      {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.7.70740",
-       "publisher": "Test realm calendar data (12.1.7.70740), the same rows",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -1231,7 +1417,7 @@
        "kind": "wiki"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "midnight-dungeon-event",
@@ -1250,6 +1436,10 @@
         {
          "start": "2026-12-22T15:00:00Z",
          "end": "2026-12-29T14:00:00Z"
+        },
+        {
+         "start": "2027-02-16T15:00:00Z",
+         "end": "2027-02-23T14:00:00Z"
         }
        ]
       },
@@ -1263,6 +1453,10 @@
         {
          "start": "2026-12-23T04:00:00Z",
          "end": "2026-12-30T03:00:00Z"
+        },
+        {
+         "start": "2027-02-17T04:00:00Z",
+         "end": "2027-02-24T03:00:00Z"
         }
        ]
       }
@@ -1274,13 +1468,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
-       "kind": "client"
-      },
-      {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.7.70740",
-       "publisher": "Test realm calendar data (12.1.7.70740), the same rows",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -1289,7 +1478,7 @@
        "kind": "wiki"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "arena-skirmish-bonus",
@@ -1304,6 +1493,14 @@
         {
          "start": "2026-11-10T15:00:00Z",
          "end": "2026-11-17T14:00:00Z"
+        },
+        {
+         "start": "2027-01-05T15:00:00Z",
+         "end": "2027-01-12T14:00:00Z"
+        },
+        {
+         "start": "2027-02-23T15:00:00Z",
+         "end": "2027-03-02T14:00:00Z"
         }
        ]
       },
@@ -1313,6 +1510,14 @@
         {
          "start": "2026-11-11T04:00:00Z",
          "end": "2026-11-18T03:00:00Z"
+        },
+        {
+         "start": "2027-01-06T04:00:00Z",
+         "end": "2027-01-13T03:00:00Z"
+        },
+        {
+         "start": "2027-02-24T04:00:00Z",
+         "end": "2027-03-03T03:00:00Z"
         }
        ]
       }
@@ -1323,8 +1528,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -1333,7 +1538,7 @@
        "kind": "wiki"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "world-quest-bonus",
@@ -1348,6 +1553,14 @@
         {
          "start": "2026-11-24T15:00:00Z",
          "end": "2026-12-01T14:00:00Z"
+        },
+        {
+         "start": "2027-01-12T15:00:00Z",
+         "end": "2027-01-19T14:00:00Z"
+        },
+        {
+         "start": "2027-03-09T15:00:00Z",
+         "end": "2027-03-16T14:00:00Z"
         }
        ]
       },
@@ -1357,6 +1570,14 @@
         {
          "start": "2026-11-25T04:00:00Z",
          "end": "2026-12-02T03:00:00Z"
+        },
+        {
+         "start": "2027-01-13T04:00:00Z",
+         "end": "2027-01-20T03:00:00Z"
+        },
+        {
+         "start": "2027-03-10T04:00:00Z",
+         "end": "2027-03-17T03:00:00Z"
         }
        ]
       }
@@ -1367,8 +1588,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -1377,7 +1598,7 @@
        "kind": "wiki"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "pet-battle-bonus",
@@ -1411,13 +1632,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
-       "kind": "client"
-      },
-      {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.7.70740",
-       "publisher": "Test realm calendar data (12.1.7.70740), the same rows",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -1426,7 +1642,7 @@
        "kind": "wiki"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "battleground-bonus",
@@ -1437,13 +1653,18 @@
      "schedules": {
       "us": {
        "type": "dates",
-       "status": "predicted",
-       "part": "time",
-       "basis": "The live game data starts it at 08:00 Pacific (16:00 UTC), an hour after the weekly reset; the 12.1.7 test realm data starts it at the reset (07:00 Pacific, 15:00 UTC). Shown at the live time until one of them is seen in game.",
        "windows": [
         {
-         "start": "2026-12-01T16:00:00Z",
-         "end": "2026-12-08T15:00:00Z"
+         "start": "2026-12-01T15:00:00Z",
+         "end": "2026-12-08T14:00:00Z"
+        },
+        {
+         "start": "2027-01-26T15:00:00Z",
+         "end": "2027-02-02T14:00:00Z"
+        },
+        {
+         "start": "2027-03-16T15:00:00Z",
+         "end": "2027-03-23T14:00:00Z"
         }
        ]
       },
@@ -1453,6 +1674,14 @@
         {
          "start": "2026-12-02T04:00:00Z",
          "end": "2026-12-09T03:00:00Z"
+        },
+        {
+         "start": "2027-01-27T04:00:00Z",
+         "end": "2027-02-03T03:00:00Z"
+        },
+        {
+         "start": "2027-03-17T04:00:00Z",
+         "end": "2027-03-24T03:00:00Z"
         }
        ]
       }
@@ -1463,13 +1692,8 @@
      },
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.5.70783",
-       "publisher": "Game calendar data (12.1.5.70783)",
-       "kind": "client"
-      },
-      {
-       "url": "https://wago.tools/db2/Holidays?build=12.1.7.70740",
-       "publisher": "Test realm calendar data (12.1.7.70740), the same rows",
+       "url": "https://wago.tools/db2/Holidays?build=12.1.7.71586",
+       "publisher": "Game calendar data (12.1.7.71586)",
        "kind": "client"
       },
       {
@@ -1478,7 +1702,7 @@
        "kind": "wiki"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "world-boss-luashal",
@@ -1492,7 +1716,7 @@
        "periodMin": 40320,
        "offsetMin": 8100,
        "durationMin": 10080,
-       "until": "2026-12-01T15:00:00Z"
+       "until": "2027-02-16T15:00:00Z"
       },
       "eu": {
        "type": "every",
@@ -1502,7 +1726,7 @@
        "until": "2026-12-02T04:00:00Z"
       }
      },
-     "basis": "Blizzard has not published the order. The four Midnight world bosses have come up one per week in the same order since Season 1 opened on 2026-03-17 (Lu'ashal, Cragpine, Thorm'belan, Predaxas), in guides and dated player reports through October 2026.",
+     "basis": "Blizzard has not published the order. The four Midnight world bosses have come up one per week in the same order since Season 1 opened on 2026-03-17 (Lu'ashal, Cragpine, Thorm'belan, Predaxas), in guides and dated player reports through October 2026, and player reports from the weeks of December 1 and December 15, 2026 in the Americas still fit it after patch 12.1.7.",
      "link": {
       "url": "https://warcraft.wiki.gg/wiki/Lu%27ashal",
       "label": "Wiki"
@@ -1532,9 +1756,14 @@
        "url": "https://www.masterofwarcraft.net/2026/04/predaxas-live-midnight-final-world-boss.html",
        "publisher": "Master of Warcraft (2026-04-09)",
        "kind": "guide"
+      },
+      {
+       "url": "https://www.todayinwow.com/activity/world-bosses-42",
+       "publisher": "Today in WoW (Americas, 2027-01-01)",
+       "kind": "guide"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "world-boss-cragpine",
@@ -1548,7 +1777,7 @@
        "periodMin": 40320,
        "offsetMin": 18180,
        "durationMin": 10080,
-       "until": "2026-12-01T15:00:00Z"
+       "until": "2027-02-16T15:00:00Z"
       },
       "eu": {
        "type": "every",
@@ -1558,7 +1787,7 @@
        "until": "2026-12-02T04:00:00Z"
       }
      },
-     "basis": "Blizzard has not published the order. The four Midnight world bosses have come up one per week in the same order since Season 1 opened on 2026-03-17 (Lu'ashal, Cragpine, Thorm'belan, Predaxas), in guides and dated player reports through October 2026.",
+     "basis": "Blizzard has not published the order. The four Midnight world bosses have come up one per week in the same order since Season 1 opened on 2026-03-17 (Lu'ashal, Cragpine, Thorm'belan, Predaxas), in guides and dated player reports through October 2026, and player reports from the weeks of December 1 and December 15, 2026 in the Americas still fit it after patch 12.1.7.",
      "link": {
       "url": "https://warcraft.wiki.gg/wiki/Cragpine",
       "label": "Wiki"
@@ -1593,9 +1822,19 @@
        "url": "https://www.wowhead.com/today-in-wow",
        "publisher": "Wowhead Today in WoW (2026-11-08, both regions)",
        "kind": "guide"
+      },
+      {
+       "url": "https://www.todayinwow.com/activity/world-bosses-42",
+       "publisher": "Today in WoW (Americas, 2027-01-01)",
+       "kind": "guide"
+      },
+      {
+       "url": "https://bsky.app/profile/did:plc:ykuhvitvhtf5nn7dd3qwzlri/post/3n3nnf4uwms2b",
+       "publisher": "Bluesky (player, 2026-12-02)",
+       "kind": "guide"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "world-boss-thormbelan",
@@ -1609,7 +1848,7 @@
        "periodMin": 40320,
        "offsetMin": 28260,
        "durationMin": 10080,
-       "until": "2026-12-01T15:00:00Z"
+       "until": "2027-02-16T15:00:00Z"
       },
       "eu": {
        "type": "every",
@@ -1619,7 +1858,7 @@
        "until": "2026-12-02T04:00:00Z"
       }
      },
-     "basis": "Blizzard has not published the order. The four Midnight world bosses have come up one per week in the same order since Season 1 opened on 2026-03-17 (Lu'ashal, Cragpine, Thorm'belan, Predaxas), in guides and dated player reports through October 2026.",
+     "basis": "Blizzard has not published the order. The four Midnight world bosses have come up one per week in the same order since Season 1 opened on 2026-03-17 (Lu'ashal, Cragpine, Thorm'belan, Predaxas), in guides and dated player reports through October 2026, and player reports from the weeks of December 1 and December 15, 2026 in the Americas still fit it after patch 12.1.7.",
      "link": {
       "url": "https://warcraft.wiki.gg/wiki/Thorm%27belan",
       "label": "Wiki"
@@ -1649,9 +1888,14 @@
        "url": "https://www.masterofwarcraft.net/2026/04/predaxas-live-midnight-final-world-boss.html",
        "publisher": "Master of Warcraft (2026-04-09)",
        "kind": "guide"
+      },
+      {
+       "url": "https://www.todayinwow.com/activity/world-bosses-42",
+       "publisher": "Today in WoW (Americas, 2027-01-01)",
+       "kind": "guide"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "world-boss-predaxas",
@@ -1665,7 +1909,7 @@
        "periodMin": 40320,
        "offsetMin": 38340,
        "durationMin": 10080,
-       "until": "2026-12-01T15:00:00Z"
+       "until": "2027-02-16T15:00:00Z"
       },
       "eu": {
        "type": "every",
@@ -1675,7 +1919,7 @@
        "until": "2026-12-02T04:00:00Z"
       }
      },
-     "basis": "Blizzard has not published the order. The four Midnight world bosses have come up one per week in the same order since Season 1 opened on 2026-03-17 (Lu'ashal, Cragpine, Thorm'belan, Predaxas), in guides and dated player reports through October 2026.",
+     "basis": "Blizzard has not published the order. The four Midnight world bosses have come up one per week in the same order since Season 1 opened on 2026-03-17 (Lu'ashal, Cragpine, Thorm'belan, Predaxas), in guides and dated player reports through October 2026, and player reports from the weeks of December 1 and December 15, 2026 in the Americas still fit it after patch 12.1.7.",
      "link": {
       "url": "https://warcraft.wiki.gg/wiki/Predaxas",
       "label": "Wiki"
@@ -1705,9 +1949,19 @@
        "url": "https://www.masterofwarcraft.net/2026/04/predaxas-live-midnight-final-world-boss.html",
        "publisher": "Master of Warcraft (2026-04-09)",
        "kind": "guide"
+      },
+      {
+       "url": "https://www.todayinwow.com/activity/world-bosses-42",
+       "publisher": "Today in WoW (Americas, 2027-01-01)",
+       "kind": "guide"
+      },
+      {
+       "url": "https://us.forums.blizzard.com/en/wow/t/2449484/27",
+       "publisher": "Blizzard forums, Americas (player, 2026-12-18)",
+       "kind": "guide"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "aqir-invasion",
@@ -1757,6 +2011,7 @@
       "url": "https://worldofwarcraft.blizzard.com/en-us/news/24295093",
       "label": "Blizzard"
      },
+     "ended": "Ended with patch 12.1.7 (December 1, 2026 in the Americas, December 2 in Europe).",
      "sources": [
       {
        "url": "https://worldofwarcraft.blizzard.com/en-us/news/24295093",
@@ -1782,9 +2037,19 @@
        "url": "https://www.wowhead.com/today-in-wow",
        "publisher": "Wowhead Today in WoW (2026-11-08, both regions)",
        "kind": "guide"
+      },
+      {
+       "url": "https://eu.forums.blizzard.com/de/wow/t/335105/444",
+       "publisher": "Blizzard forums, Europe (players, 2026-12-02)",
+       "kind": "guide"
+      },
+      {
+       "url": "https://us.forums.blizzard.com/en/wow/t/2452825",
+       "publisher": "Blizzard forums, Americas (players, 2026-12-16)",
+       "kind": "guide"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "curse-surge",
@@ -1799,7 +2064,7 @@
        "offsetMin": 0,
        "durationMin": 30,
        "from": "2026-10-28T01:00:00Z",
-       "until": "2026-12-01T15:00:00Z",
+       "until": "2027-02-16T15:00:00Z",
        "names": {
         "list": [
          "Curse Surge: Mlurkkr Massacre",
@@ -1819,7 +2084,7 @@
        "offsetMin": 0,
        "durationMin": 30,
        "from": "2026-10-28T01:00:00Z",
-       "until": "2026-12-02T04:00:00Z",
+       "until": "2027-02-17T04:00:00Z",
        "names": {
         "list": [
          "Curse Surge: Mlurkkr Massacre",
@@ -1839,7 +2104,7 @@
       "Coiled Isle"
      ],
      "note": "A quick scenario: objectives, then a boss. The fight takes 5 to 10 minutes from the start of the slot (sources differ), so be there when it starts.",
-     "basis": "Blizzard says Curse Surges rotate every 30 minutes. The slots at :00 and :30 UTC and the order of the five locations come from Wowhead, Today in WoW and addon authors, not from Blizzard: 37 slots seen from October 28 to November 8, 2026 fit one rotation in each region, Europe two places ahead of the Americas.",
+     "basis": "Blizzard says Curse Surges rotate every 30 minutes. The slots at :00 and :30 UTC and the order of the five locations come from Wowhead, Today in WoW and addon authors, not from Blizzard: 37 slots seen from October 28 to November 8, 2026 fit one rotation in each region, Europe two places ahead of the Americas. After patch 12.1.7, five readings in the game in Europe on December 6, 2026 and ten slots on Today in WoW for the Americas on January 1, 2027 still fit it.",
      "link": {
       "url": "https://www.icy-veins.com/wow/the-coiled-isle-guide",
       "label": "Guide"
@@ -1874,24 +2139,17 @@
        "url": "https://www.icy-veins.com/wow/the-coiled-isle-guide",
        "publisher": "Icy Veins",
        "kind": "guide"
+      },
+      {
+       "url": "https://github.com/TheKrowi/Krowi_AchievementFilter/blob/main/docs/work/2026-12-06-curse-surge-early-end/plan.md",
+       "publisher": "Krowi, addon author (Europe, in the game, 2026-12-06, UTC+1)",
+       "kind": "guide"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     }
    ],
    "untracked": [
-    {
-     "name": "Timewalking from December 1, 2026",
-     "reason": "the live game data and the 12.1.7 test realm data name a different expansion each week"
-    },
-    {
-     "name": "Weekly bonus events from January 5, 2027",
-     "reason": "the live game data and the 12.1.7 test realm data list different events from then"
-    },
-    {
-     "name": "Turbulent Timeways",
-     "reason": "it begins with patch 12.1.7, which has no release date yet"
-    },
     {
      "name": "Stormarion Assault",
      "reason": "community sources disagree on its timing"

@@ -239,7 +239,7 @@ export function calendarTests(test) {
 
   for (const [label, fixture, data, agree] of [
     ['WoW: Forever 1.60.1.70862', 'tests/fixtures/client-calendar-forever-1.60.1.json', 'data/forever.source.json', 145],
-    ['Retail 12.1.5.70783', 'tests/fixtures/client-calendar-12.1.5.json', 'data/events.source.json', 68],
+    ['Retail 12.1.7.71586', 'tests/fixtures/client-calendar-12.1.7.json', 'data/events.source.json', 115],
   ]) {
     test(`calendar tool on the real ${label} data: it agrees with the independent decoder's ${agree} windows, and every published window matches its client rows`, () => {
       const fix = json(fixture), src = json(data), s = asSnapshot(fix);
@@ -254,15 +254,19 @@ export function calendarTests(test) {
     });
   }
 
-  test('calendar tool on real data: the 12.1.7 test realm\'s Battleground week (15:00 UTC in the Americas, an hour before the live row) is reported as a date change against the published week', () => {
-    const fix = json('tests/fixtures/client-calendar-12.1.5.json'), src = json('data/events.source.json');
-    const ptr = asSnapshot({ ...fix, table: fix.table.map((r) => (r.holidayId === 563 ? { ...r, dates: r.dates.map((v) => (describeDate(v) === '2026-12-01 08:00' ? pack({ ...unpack(v), h: 7 }) : v)) } : r)) });
-    const r = compare({ oldSnap: asSnapshot(fix), newSnap: ptr, source: src, fromMs: utc('2026-11-01T00:00:00Z'), untilMs: utc('2027-04-01T00:00:00Z') });
+  test('calendar tool on real data: a newer build that moves one row by an hour and another by three days is reported as date changes against the published windows', () => {
+    // What 12.1.7 did to 12.1.5 (the Battleground week an hour earlier, the Lunar Festival three days later), run backwards.
+    const fix = json('tests/fixtures/client-calendar-12.1.7.json'), src = json('data/events.source.json');
+    const back = { 563: ['2026-12-01 07:00', { h: 8 }], 327: ['2027-02-05 10:00', { d: 2 }] };
+    const other = asSnapshot({ ...fix, table: fix.table.map((r) => (back[r.holidayId] ? { ...r, dates: r.dates.map((v) => (describeDate(v) === back[r.holidayId][0] ? pack({ ...unpack(v), ...back[r.holidayId][1] }) : v)) } : r)) });
+    const r = compare({ oldSnap: asSnapshot(fix), newSnap: other, source: src, fromMs: utc('2026-11-01T00:00:00Z'), untilMs: utc('2027-04-01T00:00:00Z') });
     assert.equal(r.code, 1);
-    assert.deepEqual(r.json.rows.changed.map((c) => [c.holidayId, c.datesAdded, c.datesRemoved]), [[563, ['2026-12-01 07:00'], ['2026-12-01 08:00']]]);
-    assert.deepEqual(r.json.occurrences.moved.map((m) => [m.region, iso(m.old[0]), iso(m.new[0])]), [['us', '2026-12-01T16:00:00Z', '2026-12-01T15:00:00Z']]);
-    const bg = r.json.impact.events.find((e) => e.id === 'battleground-bonus').regions.us;
-    assert.deepEqual([bg.result, bg.confidence, bg.notInClient.map((w) => iso(w.start)), bg.notPublished.map((o) => iso(o.start))], ['differs', 'Predicted time', ['2026-12-01T16:00:00Z'], ['2026-12-01T15:00:00Z']]);
+    assert.deepEqual(r.json.rows.changed.map((c) => [c.holidayId, c.datesAdded, c.datesRemoved]).sort((x, y) => x[0] - y[0]), [[327, ['2027-02-02 10:00'], ['2027-02-05 10:00']], [563, ['2026-12-01 08:00'], ['2026-12-01 07:00']]]);
+    const result = (id, reg) => { const x = r.json.impact.events.find((e) => e.id === id).regions[reg]; return [x.result, x.confidence, x.notInClient.map((w) => iso(w.start)), x.notPublished.map((o) => iso(o.start))]; };
+    assert.deepEqual(result('battleground-bonus', 'us'), ['differs', 'Confirmed', ['2026-12-01T15:00:00Z'], ['2026-12-01T16:00:00Z']]);
+    assert.equal(result('battleground-bonus', 'eu')[0], 'matches');
+    assert.deepEqual(result('lunar-festival', 'us'), ['differs', 'Confirmed', ['2027-02-05T18:00:00Z'], ['2027-02-02T18:00:00Z']]);
+    assert.deepEqual(result('lunar-festival', 'eu'), ['differs', 'Predicted time', ['2027-02-05T09:00:00Z'], ['2027-02-02T09:00:00Z']]);
   });
 
   // ---- The command line ----
@@ -288,7 +292,7 @@ export function calendarTests(test) {
       assert.ok(existsSync(join(dir, 'report.md')) && JSON.parse(readFileSync(join(dir, 'report.json'), 'utf8')).result === 'unaffected');
       const review = node('tools/calendar/compare.mjs', '--quiet', '--new', join(dir, 'a.json'), '--data', 'data/forever.source.json', '--out', join(dir, 'review'));
       assert.equal(review.status, 1, review.stderr);
-      const wrong = node('tools/calendar/compare.mjs', '--quiet', '--new', 'tests/fixtures/client-calendar-12.1.5.json', '--data', 'data/forever.source.json', '--out', join(dir, 'wrong'));
+      const wrong = node('tools/calendar/compare.mjs', '--quiet', '--new', 'tests/fixtures/client-calendar-12.1.7.json', '--data', 'data/forever.source.json', '--out', join(dir, 'wrong'));
       assert.equal(wrong.status, 2);
       assert.match(wrong.stderr, /^Refused: the snapshot is wow \(retail\), the data is forever/);
       assert.deepEqual(['data/forever.source.json', 'data/events.source.json'].map((p) => sha256(read(p))), before, 'data/ is never written');

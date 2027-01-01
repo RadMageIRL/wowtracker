@@ -1,16 +1,17 @@
 // Data rules and schedule checks against references that do not come from js/schedule.js: the game
 // client's calendar rows decoded by a separate Python script with hand-written daylight-saving rules
-// (tests/fixtures/client-calendar-12.1.5.json), Blizzard's published dates, and dated sightings.
+// (tests/fixtures/client-calendar-12.1.7.json), Blizzard's published dates, and dated sightings.
 // Run by tests/run.mjs.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
+const CE = require('../js/calendar-entry.js');
 const S = require('../js/schedule.js');
 const DATA = require('../events-data.js');
 const SOURCE = JSON.parse(readFileSync(new URL('../data/events.source.json', import.meta.url), 'utf8'));
-const CLIENT = JSON.parse(readFileSync(new URL('./fixtures/client-calendar-12.1.5.json', import.meta.url), 'utf8')).rows;
+const CLIENT = JSON.parse(readFileSync(new URL('./fixtures/client-calendar-12.1.7.json', import.meta.url), 'utf8')).rows;
 const utc = (iso) => Date.parse(iso);
 const iso = (ms) => new Date(ms).toISOString().replace('.000Z', 'Z');
 const copy = (v) => JSON.parse(JSON.stringify(v));
@@ -28,17 +29,18 @@ function unpack(v) {
 
 export async function dataTests(test) {
   const { buildData, validate, pageData } = await import('../tools/build-data.mjs');
+  const { coverage } = await import('../tools/coverage.mjs');
 
   test('the dataset passes every rule and events-data.js is current', () => {
     const r = buildData({ check: true, log: () => {} });
     assert.ok(r.ok, r.errors.join('\n'));
   });
 
-  test('the dataset (r2) holds 30 events: 24 confirmed (8 holidays, 8 small events, the Faire, 7 weekly events) and 6 predicted', () => {
+  test('the dataset (r3) holds 31 events: 25 confirmed (8 holidays, 8 small events, the Faire, Turbulent Timeways, 7 weekly events) and 6 predicted', () => {
     const by = (k) => DATA.events.filter((e) => e.category === k).length;
-    assert.equal(DATA.meta.datasetRevision, 2);
-    assert.equal(DATA.events.length, 30);
-    assert.deepEqual([by('holiday'), by('minor'), by('darkmoon'), by('timewalking'), by('bonus'), by('world-boss'), by('outdoor')], [8, 8, 1, 1, 6, 4, 2]);
+    assert.equal(DATA.meta.datasetRevision, 3);
+    assert.equal(DATA.events.length, 31);
+    assert.deepEqual([by('holiday'), by('minor'), by('darkmoon'), by('timewalking'), by('bonus'), by('world-boss'), by('outdoor')], [8, 8, 1, 2, 6, 4, 2]);
     assert.deepEqual(DATA.events.filter((e) => e.status === 'predicted').map((e) => e.id).sort(), ['aqir-invasion', 'curse-surge', 'world-boss-cragpine', 'world-boss-luashal', 'world-boss-predaxas', 'world-boss-thormbelan']);
   });
 
@@ -81,7 +83,7 @@ export async function dataTests(test) {
         }
       }
     }
-    assert.equal(checked, 52); // 16 holidays and small events, 2 Timewalking weeks and 8 bonus weeks, in two regions
+    assert.equal(checked, 94); // 16 holidays and small events, 13 Timewalking weeks, Turbulent Timeways and 17 bonus weeks, in two regions
   });
 
   test('the zone database agrees with the hand-written daylight-saving rules on every client row', () => {
@@ -105,7 +107,7 @@ export async function dataTests(test) {
   test('the Darkmoon Faire rule opens on the first Sunday exactly when the client rows do (48 h after their Friday), November to March', () => {
     const e = EV.get('darkmoon-faire');
     for (const r of ['us', 'eu']) {
-      const want = CLIENT.filter((x) => x.holidayId === 479 && x.region === r && x.startUtc >= '2026-10-25')
+      const want = CLIENT.filter((x) => x.holidayId === 479 && x.region === r && x.startUtc >= '2026-10-25' && x.startUtc < '2027-03-31')
         .map((x) => iso(utc(x.startUtc) + 48 * HOUR));
       const got = S.windows(e.schedules[r], utc('2026-10-25T00:00:00Z'), utc('2027-03-31T00:00:00Z')).map((w) => iso(w.start));
       assert.deepEqual(got, want, r);
@@ -114,49 +116,55 @@ export async function dataTests(test) {
     }
   });
 
-  test('every weekly bonus and Timewalking week starts at its region\'s weekly reset (one labeled exception); Timewalking stops before December 1, bonus weeks before January 5', () => {
-    const late = [];
+  test("every weekly bonus and Timewalking week starts at its region's weekly reset, with no exception since the 12.1.7 data; weeks are listed up to the first reset of April", () => {
     for (const e of DATA.events.filter((x) => ['bonus', 'timewalking'].includes(x.category))) {
       for (const [r, s] of Object.entries(e.schedules)) {
+        assert.equal(s.status, undefined, `${e.id} ${r}: no label of its own`);
         for (const w of s.windows) {
-          const t = utc(w.start);
-          if (S.previousReset(DATA.resets[r].weekly.rule, t) !== t) late.push(`${e.id} ${r} ${w.start}`);
-          assert.ok(w.start < (e.category === 'timewalking' ? '2026-12-01' : '2027-01-05'), `${e.id} ${w.start}`);
+          assert.equal(S.previousReset(DATA.resets[r].weekly.rule, utc(w.start)), utc(w.start), `${e.id} ${r} ${w.start}`);
+          assert.ok(utc(w.start) < utc(r === 'us' ? '2027-04-06T15:00:00Z' : '2027-04-07T04:00:00Z'), `${e.id} ${w.start}`);
         }
       }
     }
-    // The live game data starts this one at 08:00 Pacific, an hour after the reset, so its start time is labeled.
-    assert.deepEqual(late, ['battleground-bonus us 2026-12-01T16:00:00Z']);
-    const bg = EV.get('battleground-bonus');
-    assert.deepEqual([bg.status, bg.schedules.us.status, bg.schedules.us.part, bg.schedules.eu.status], ['confirmed', 'predicted', 'time', undefined]);
-    assert.match(bg.schedules.us.basis, /16:00 UTC.*15:00 UTC/);
-    assert.ok(DATA.untracked.some((u) => /^Timewalking from December 1, 2026$/.test(u.name)));
-    assert.ok(DATA.untracked.some((u) => /^Weekly bonus events from January 5, 2027$/.test(u.name)));
-    assert.ok(!DATA.untracked.some((u) => /Curse Surge/.test(u.name)), 'Curse Surges are tracked now');
+    assert.ok(!DATA.untracked.some((u) => /Timewalking|Timeways|bonus|Curse Surge/i.test(u.name)), 'all tracked now');
   });
 
-  test('December bonus weeks, Americas from the Tuesday reset: Pet Battle and Battleground Dec 1, none Dec 8, Delves Dec 15, Midnight Dungeon Dec 22, none Dec 29', () => {
-    const bonus = DATA.events.filter((e) => e.category === 'bonus');
-    const week = (r, iso) => S.happening(bonus, r, utc(iso)).map((i) => i.event.id).sort();
-    assert.deepEqual(week('us', '2026-12-01T16:00:00Z'), ['battleground-bonus', 'pet-battle-bonus']);
-    assert.deepEqual(week('us', '2026-12-01T15:30:00Z'), ['pet-battle-bonus'], 'the Battleground week starts an hour late in the live data');
-    assert.deepEqual(week('us', '2026-12-08T14:59:59Z'), ['battleground-bonus'], 'and ends an hour late');
-    assert.deepEqual(week('us', '2026-12-10T12:00:00Z'), []);
-    assert.deepEqual(week('us', '2026-12-15T15:00:00Z'), ['delves-bonus']);
-    assert.deepEqual(week('us', '2026-12-22T14:59:59Z'), [], 'a 167-hour week ends an hour before the next reset');
-    assert.deepEqual(week('us', '2026-12-22T15:00:00Z'), ['midnight-dungeon-event']);
-    assert.deepEqual(week('us', '2026-12-31T12:00:00Z'), []);
-    // Europe, from the Wednesday reset, the same events.
-    assert.deepEqual(week('eu', '2026-12-02T04:00:00Z'), ['battleground-bonus', 'pet-battle-bonus']);
-    assert.deepEqual(week('eu', '2026-12-16T04:00:00Z'), ['delves-bonus']);
-    assert.deepEqual(week('eu', '2026-12-23T04:00:00Z'), ['midnight-dungeon-event']);
-    assert.deepEqual(week('eu', '2027-01-06T05:00:00Z'), []);
+  // The weeks as a table, written by hand from the client rows: the Tuesday of each week in the Americas.
+  const WEEKS = [
+    ['2026-12-01', ['battleground-bonus', 'pet-battle-bonus'], 'Battle for Azeroth'], ['2026-12-08', [], 'Shadowlands'], ['2026-12-15', ['delves-bonus'], 'Dragonflight'],
+    ['2026-12-22', ['midnight-dungeon-event'], 'Classic'], ['2026-12-29', [], 'Burning Crusade'], ['2027-01-05', ['arena-skirmish-bonus'], 'Wrath of the Lich King'],
+    ['2027-01-12', ['world-quest-bonus'], 'Cataclysm'], ['2027-01-19', [], 'Mists of Pandaria'], ['2027-01-26', ['battleground-bonus'], null], ['2027-02-02', ['delves-bonus'], null],
+    ['2027-02-09', [], 'Warlords of Draenor'], ['2027-02-16', ['midnight-dungeon-event'], null], ['2027-02-23', ['arena-skirmish-bonus'], null], ['2027-03-02', [], 'Legion'],
+    ['2027-03-09', ['world-quest-bonus'], null], ['2027-03-16', ['battleground-bonus'], null], ['2027-03-23', [], 'Battle for Azeroth'], ['2027-03-30', ['delves-bonus'], null], ['2027-04-06', [], null],
+  ];
+  test('each week from December 1 to the end of the data has its own bonus event and Timewalking expansion, in both regions, from the reset to an hour before the next', () => {
+    const bonus = DATA.events.filter((e) => e.category === 'bonus'), tw = [EV.get('timewalking')];
+    for (const [day, ids, expansion] of WEEKS) for (const r of ['us', 'eu']) {
+      const start = r === 'us' ? utc(`${day}T15:00:00Z`) : utc(`${day}T04:00:00Z`) + DAY, last = start + WEEK - HOUR - 1;
+      for (const t of [start, last]) {
+        assert.deepEqual(S.happening(bonus, r, t).map((i) => i.event.id).sort(), ids, `${r} ${iso(t)}`);
+        assert.deepEqual(S.happening(tw, r, t).map((i) => i.name), expansion ? [`${expansion} Timewalking`] : [], `${r} ${iso(t)}`);
+      }
+      assert.deepEqual(S.happening([...bonus, ...tw], r, last + 1), [], `${r} ${day}: over an hour before the reset`);
+    }
   });
 
-  test('Timewalking names the expansion of each week, from the game\'s own description of that week', () => {
-    const tw = EV.get('timewalking');
-    assert.deepEqual(tw.schedules.us.windows.map((w) => `${w.start.slice(0, 10)} ${w.name}`), ['2026-10-27 Warlords of Draenor Timewalking', '2026-11-17 Legion Timewalking']);
-    assert.deepEqual(tw.schedules.eu.windows.map((w) => `${w.start.slice(0, 10)} ${w.name}`), ['2026-10-28 Warlords of Draenor Timewalking', '2026-11-18 Legion Timewalking']);
+  test('the Timewalking and bonus weeks of October and November 2026 stay in the data as they were', () => {
+    const names = (r) => EV.get('timewalking').schedules[r].windows.filter((w) => w.start < '2026-12-01').map((w) => `${w.start.slice(0, 10)} ${w.name}`);
+    assert.deepEqual(names('us'), ['2026-10-27 Warlords of Draenor Timewalking', '2026-11-17 Legion Timewalking']);
+    assert.deepEqual(names('eu'), ['2026-10-28 Warlords of Draenor Timewalking', '2026-11-18 Legion Timewalking']);
+    const past = (id) => EV.get(id).schedules.us.windows.filter((w) => w.start < '2026-12-01').map((w) => w.start.slice(0, 10));
+    assert.deepEqual(['delves-bonus', 'midnight-dungeon-event', 'arena-skirmish-bonus', 'world-quest-bonus'].map(past), [['2026-10-20'], ['2026-11-03'], ['2026-11-10'], ['2026-11-24']]);
+  });
+
+  test('Turbulent Timeways runs eight weeks from the December 1 reset, beside the weekly Timewalking, and is over after January 26', () => {
+    const tt = EV.get('turbulent-timeways');
+    assert.deepEqual(tt.schedules, { us: { type: 'dates', windows: [{ start: '2026-12-01T15:00:00Z', end: '2027-01-26T15:00:00Z' }] }, eu: { type: 'dates', windows: [{ start: '2026-12-02T04:00:00Z', end: '2027-01-27T04:00:00Z' }] } });
+    for (const r of ['us', 'eu']) {
+      const end = utc(tt.schedules[r].windows[0].end);
+      assert.equal(S.happening([tt], r, end - 1).length, 1);
+      assert.deepEqual([S.happening([tt], r, end), S.nextOf([tt], r, end, 400 * DAY)], [[], []]);
+    }
   });
 
   // ---- Against Blizzard's published dates and statements ----
@@ -197,36 +205,51 @@ export async function dataTests(test) {
   const BOSSES = ['world-boss-luashal', 'world-boss-cragpine', 'world-boss-thormbelan', 'world-boss-predaxas'].map((id) => EV.get(id));
   const bossAt = (r, ms) => S.happening(BOSSES, r, ms).map((i) => i.event.name);
 
-  test('exactly one world boss per reset week in each region, from Season 1 to the end of November', () => {
+  test('exactly one world boss per reset week in each region, from Season 1 to the last known week', () => {
     for (const r of ['us', 'eu']) {
       const rule = DATA.resets[r].weekly.rule;
-      for (let t = S.nextReset(rule, utc('2026-03-17T00:00:00Z')); t < utc('2026-12-01T00:00:00Z'); t += WEEK) {
+      for (let t = S.nextReset(rule, utc('2026-03-17T00:00:00Z')); t < utc(DATA.categories.find((c) => c.id === 'world-boss').knownUntil[r]); t += WEEK) {
         assert.equal(bossAt(r, t).length, 1, `${r} ${iso(t)}`);
         assert.equal(bossAt(r, t + WEEK - 1)[0], bossAt(r, t)[0], `${r} ${iso(t)} lasts the week`);
       }
     }
   });
 
-  test('the world boss order matches every dated sighting (Icy Veins weekly posts, player posts, the Wowhead panel on 2026-10-28 and 2026-11-08)', () => {
+  test('the world boss order matches every dated sighting (Icy Veins weekly posts, player posts, the Wowhead panel on 2026-10-28 and 2026-11-08, and after patch 12.1.7)', () => {
     const seen = [
       ['us', '2026-03-18T01:36:00Z', "Lu'ashal"], ['us', '2026-03-24T23:17:00Z', 'Cragpine'], ['us', '2026-03-31T22:40:00Z', "Thorm'belan"],
       ['us', '2026-04-14T20:00:00Z', "Lu'ashal"], ['us', '2026-04-23T12:00:00Z', 'Cragpine'], ['us', '2026-04-28T20:00:00Z', "Thorm'belan"],
       ['us', '2026-08-12T01:41:00Z', 'Cragpine'], ['us', '2026-10-12T02:17:00Z', 'Cragpine'],
       ['us', '2026-10-28T01:20:00Z', "Lu'ashal"], ['eu', '2026-10-28T01:20:00Z', 'Predaxas'],
       ['us', '2026-11-08T16:00:00Z', 'Cragpine'], ['eu', '2026-11-08T15:58:00Z', 'Cragpine'], ['us', '2026-11-08T20:25:00Z', 'Cragpine'], ['eu', '2026-11-08T20:35:00Z', 'Cragpine'],
+      // After 12.1.7, the Americas only: no dated European report was found, so Europe's order stops at the patch.
+      ['us', '2026-12-02T01:48:00Z', 'Cragpine'], ['us', '2026-12-17T23:59:00Z', 'Predaxas'], ['us', '2027-01-01T13:54:00Z', 'Cragpine'],
     ];
     for (const [r, at, name] of seen) assert.deepEqual(bossAt(r, utc(at)), [name], `${r} ${at}`);
   });
 
-  test('world bosses, Aqir Invasions and Curse Surges stop at the December 1 reset, where the data was last checked against a patch', () => {
-    assert.deepEqual(bossAt('us', utc('2026-12-01T15:00:00Z')), []);
-    assert.deepEqual(bossAt('us', utc('2026-12-01T14:59:59Z')).length, 1);
-    assert.equal(S.currentWindow(EV.get('aqir-invasion').schedules.us, utc('2026-12-01T16:05:00Z')), null);
+  test('world bosses (the Americas) and Curse Surges stop at the reset Blizzard aims at for patch 12.2, Predicted all the way; Europe\'s world bosses stop at patch 12.1.7, after which nobody was found to have dated one', () => {
     const cs = EV.get('curse-surge');
-    assert.ok(S.currentWindow(cs.schedules.us, utc('2026-12-01T14:59:59Z')));
-    assert.equal(S.currentWindow(cs.schedules.us, utc('2026-12-01T15:00:00Z')), null);
-    assert.ok(S.currentWindow(cs.schedules.eu, utc('2026-12-02T03:59:59Z')));
-    assert.equal(S.currentWindow(cs.schedules.eu, utc('2026-12-02T04:00:00Z')), null);
+    for (const [r, at] of [['us', '2027-02-16T15:00:00Z'], ['eu', '2027-02-17T04:00:00Z']]) {
+      assert.deepEqual(bossAt(r, utc(at)), [], r);
+      assert.ok(S.currentWindow(cs.schedules[r], utc(at) - 1), r);
+      assert.equal(S.currentWindow(cs.schedules[r], utc(at)), null, r);
+      for (const e of [...BOSSES, cs]) assert.equal(CE.statusFor(e, r).status, 'predicted', `${e.id} ${r}`);
+    }
+    assert.equal(bossAt('us', utc('2027-02-16T15:00:00Z') - 1).length, 1);
+    assert.deepEqual([bossAt('eu', utc('2026-12-02T04:00:00Z') - 1).length, bossAt('eu', utc('2026-12-02T04:00:00Z')), bossAt('eu', utc('2027-01-01T18:00:00Z'))], [1, [], []]);
+    assert.match(DATA.categories.find((c) => c.id === 'world-boss').gap, /^in Europe no dated report of a boss was found after patch 12\.1\.7/, 'and the page says why');
+  });
+
+  test('Aqir Invasions ended with patch 12.1.7: the last one is before that reset in each region, their history stays, and they are said to have ended from that moment, not before', () => {
+    const a = EV.get('aqir-invasion');
+    for (const [r, at] of [['us', '2026-12-01T15:00:00Z'], ['eu', '2026-12-02T04:00:00Z']]) {
+      assert.deepEqual(S.windows(a.schedules[r], utc(at), utc('2028-01-01T00:00:00Z')), [], r);
+      assert.equal(S.windows(a.schedules[r], utc(at) - 2 * HOUR, utc(at)).length, 2, `${r}: up to the last hour`);
+      assert.equal(CE.endedFor(a, r, utc(at) - 1), null, r);
+      assert.equal(CE.endedFor(a, r, utc(at)), 'Ended with patch 12.1.7 (December 1, 2026 in the Americas, December 2 in Europe).', r);
+    }
+    for (const e of DATA.events) if (e.id !== 'aqir-invasion') assert.equal(CE.endedFor(e, 'us', utc('2028-01-01T00:00:00Z')), null, `${e.id}: a schedule that only stops being known has not ended`);
   });
 
   // ---- Curse Surges and the Aqir zone, against dated sightings ----
@@ -247,11 +270,14 @@ export async function dataTests(test) {
       ['2026-11-08T15:30:00Z', 'Siege at the Whispering Marsh'], ['2026-11-08T16:00:00Z', 'The Malformed Leviathan'], ['2026-11-08T16:30:00Z', "The Broodmother's Nest"],
       ['2026-11-08T17:00:00Z', 'The Looming Mutagenitor'], ['2026-11-08T17:30:00Z', 'Mlurkkr Massacre'],
       ['2026-11-08T20:00:00Z', 'Mlurkkr Massacre'], ['2026-11-08T20:30:00Z', 'Siege at the Whispering Marsh'], ['2026-11-08T21:00:00Z', 'The Malformed Leviathan'],
-      ['2026-11-08T21:30:00Z', "The Broodmother's Nest"], ['2026-11-08T22:00:00Z', 'The Looming Mutagenitor']],
+      ['2026-11-08T21:30:00Z', "The Broodmother's Nest"], ['2026-11-08T22:00:00Z', 'The Looming Mutagenitor'],
+      // In the game on 12.1.7, by an addon author on a European realm.
+      ['2026-12-06T09:30:00Z', "The Broodmother's Nest"], ['2026-12-06T10:00:00Z', 'The Looming Mutagenitor'], ['2026-12-06T10:30:00Z', 'Mlurkkr Massacre'],
+      ['2026-12-06T13:00:00Z', 'Mlurkkr Massacre'], ['2026-12-06T15:30:00Z', 'Mlurkkr Massacre']],
   };
   const surgeAt = (r, ms) => { const w = S.currentWindow(EV.get('curse-surge').schedules[r], ms); return w ? w.name.replace('Curse Surge: ', '') : null; };
 
-  test('Curse Surges: every one of the 37 slots seen in both regions is the location the rotation gives, across the US clock change and both weekly maintenances', () => {
+  test('Curse Surges: every one of the 42 slots seen in both regions is the location the rotation gives, across the US clock change and both weekly maintenances', () => {
     let n = 0;
     for (const [r, seen] of Object.entries(SURGE_SEEN)) {
       for (const [at, place] of seen) {
@@ -260,7 +286,7 @@ export async function dataTests(test) {
         n++;
       }
     }
-    assert.equal(n, 37);
+    assert.equal(n, 42);
   });
 
   test('Curse Surges: a new slot at :00 and :30 UTC, half-open; five places in turn; Europe two places ahead of the Americas at the same moment', () => {
@@ -356,7 +382,7 @@ export async function dataTests(test) {
     refused((s) => { ev(s, 'aqir-invasion').schedules.us.status = 'confirmed'; }, /cannot be more certain/);
   });
   test('a check date after the review date is refused', () => {
-    refused((s) => { ev(s, 'noblegarden').lastVerified = '2026-12-01'; }, /after meta.reviewedOn/);
+    refused((s) => { ev(s, 'noblegarden').lastVerified = '2027-01-02'; }, /after meta.reviewedOn/);
   });
   test('an unknown category is refused', () => {
     refused((s) => { ev(s, 'noblegarden').category = 'parties'; }, /unknown category/);
@@ -365,7 +391,7 @@ export async function dataTests(test) {
     refused((s) => { delete s.resets.eu.weekly; }, /weekly missing/);
   });
   test("a dated window that starts after its category's knownUntil is refused", () => {
-    refused((s) => { ev(s, 'timewalking').schedules.us.windows.push({ start: '2026-12-08T15:00:00Z', end: '2026-12-15T14:00:00Z', name: 'Unknown Timewalking' }); }, /after its category's knownUntil/);
+    refused((s) => { ev(s, 'timewalking').schedules.us.windows.push({ start: '2027-04-06T15:00:00Z', end: '2027-04-13T14:00:00Z', name: 'Unknown Timewalking' }); }, /after its category's knownUntil/);
   });
   test('a rotation of names is refused unless it is predicted, on a repeating schedule, and only changes between windows', () => {
     const names = (s) => ev(s, 'curse-surge').schedules.us.names;
@@ -380,23 +406,65 @@ export async function dataTests(test) {
   });
   test("a repeating schedule with no until, or one past its category's knownUntil, is refused", () => {
     refused((s) => { delete ev(s, 'darkmoon-faire').schedules.us.until; }, /needs an until/);
-    refused((s) => { ev(s, 'world-boss-luashal').schedules.eu.until = '2027-01-01T04:00:00Z'; }, /needs an until/);
+    refused((s) => { ev(s, 'world-boss-luashal').schedules.eu.until = '2027-02-24T04:00:00Z'; }, /needs an until/);
+  });
+  test('an event said to have ended while its schedule still runs, or without a sentence that says so, is refused', () => {
+    refused((s) => { ev(s, 'curse-surge').ended = 'Ended with patch 12.1.7 (December 1, 2026).'; }, /needs an until that has passed/);
+    refused((s) => { ev(s, 'pilgrims-bounty').ended = 'Ended with patch 12.1.7 (December 1, 2026).'; }, /needs an until that has passed/);
+    refused((s) => { ev(s, 'aqir-invasion').ended = 'over'; }, /starts with "Ended"/);
   });
   test('a category without knownUntil for a region, or without the reason it stops, is refused', () => {
     refused((s) => { delete s.categories[0].knownUntil.eu; }, /knownUntil\.eu/);
     refused((s) => { delete s.categories[0].gap; }, /gap/);
   });
 
+  test('two world bosses in one week, or a weekly event off the reset without a label, are refused as contradictions', () => {
+    refused((s) => { ev(s, 'world-boss-cragpine').schedules.us.offsetMin = ev(s, 'world-boss-luashal').schedules.us.offsetMin; }, /^category world-boss us: two at once/);
+    refused((s) => { ev(s, 'world-boss-cragpine').schedules.eu.offsetMin -= 60; }, /^category world-boss eu: two at once/);
+    const late = (s) => { const w = ev(s, 'battleground-bonus').schedules.us.windows[0]; w.start = '2026-12-01T16:00:00Z'; };
+    refused(late, /must start at the weekly reset/);
+    const src = copy(SOURCE); late(src);
+    Object.assign(ev(src, 'battleground-bonus').schedules.us, { status: 'predicted', part: 'time', basis: 'The live data starts it an hour after the reset.' });
+    assert.deepEqual(validate(src), [], 'labeled, it may');
+  });
+  test('a source from another build, a source read after the review, and data past the end of coverage are refused', () => {
+    refused((s) => { ev(s, 'noblegarden').sources.find((x) => x.kind === 'client').url = 'https://wago.tools/db2/Holidays?build=12.1.5.70783'; }, /must cite the dataset's own build/);
+    refused((s) => { ev(s, 'noblegarden').sources[0].retrieved = '2027-01-02'; }, /retrieved after meta.reviewedOn/);
+    refused((s) => { s.meta.coversUntil = '2027-02-28'; }, /starts after meta.coversUntil/);
+    refused((s) => { s.meta.coversUntil = '2027-06-30'; }, /after every category's knownUntil/);
+  });
+
   // ---- Coverage: where schedules stop being known ----
 
-  test('Timewalking, world bosses and outdoor events are known to the December 1 reset, bonus weeks to January 5, holidays, small events and the Faire to the end of March 2027', () => {
+  test('outdoor events and the Americas\' world bosses are known to the February 16 reset, Europe\'s world bosses to patch 12.1.7, Timewalking and bonus weeks to the first reset of April, holidays, small events and the Faire to the end of March 2027', () => {
     const k = Object.fromEntries(DATA.categories.map((c) => [c.id, c.knownUntil]));
-    for (const id of ['timewalking', 'world-boss', 'outdoor']) assert.deepEqual(k[id], { us: '2026-12-01T15:00:00Z', eu: '2026-12-02T04:00:00Z' }, id);
-    assert.deepEqual(k.bonus, { us: '2027-01-05T15:00:00Z', eu: '2027-01-06T04:00:00Z' });
+    assert.deepEqual(k['world-boss'], { us: '2027-02-16T15:00:00Z', eu: '2026-12-02T04:00:00Z' });
+    assert.deepEqual(k.outdoor, { us: '2027-02-16T15:00:00Z', eu: '2027-02-17T04:00:00Z' });
+    for (const id of ['timewalking', 'bonus']) assert.deepEqual(k[id], { us: '2027-04-06T15:00:00Z', eu: '2027-04-07T04:00:00Z' }, id);
     for (const id of ['holiday', 'minor', 'darkmoon']) assert.deepEqual(k[id], { us: '2027-04-01T00:00:00Z', eu: '2027-04-01T00:00:00Z' }, id);
     // The weekly data stops exactly at a weekly reset in each region.
     assert.equal(S.previousReset(DATA.resets.us.weekly.rule, utc(k.bonus.us)), utc(k.bonus.us));
     assert.equal(S.previousReset(DATA.resets.eu.weekly.rule, utc(k.bonus.eu)), utc(k.bonus.eu));
+  });
+
+  test('the maintenance check says what has stopped, what stops soon and what reaches further, to the moment, in each region', () => {
+    const at = (when, opts) => Object.fromEntries(coverage(SOURCE, when, opts).map((x) => [`${x.category} ${x.region}`, x]));
+    const us = utc('2027-04-06T15:00:00Z'), eu = utc('2027-04-07T04:00:00Z');
+    assert.equal(coverage(SOURCE, us).length, 2 * SOURCE.categories.length, 'every category in both regions');
+    assert.deepEqual([at(us - 1)['bonus us'].state, at(us)['bonus us'].state, at(us)['bonus eu'].state, at(eu)['bonus eu'].state], ['soon', 'ended', 'soon', 'ended'], 'at the limit itself it has stopped');
+    assert.deepEqual([at(us - 30 * DAY)['bonus us'].state, at(us - 30 * DAY + 1)['bonus us'].state], ['ok', 'soon'], '30 whole days ahead by default');
+    assert.deepEqual([at(us - 30 * DAY + 1, { warnDays: 7 })['bonus us'].state, at(us - 30 * DAY, { warnDays: 45 })['bonus us'].state], ['ok', 'soon'], 'or as asked');
+    // The last end comes from the schedules themselves: dated, monthly and repeating.
+    const x = at(us);
+    assert.equal(iso(x['bonus us'].lastEnd), '2027-04-06T14:00:00Z');
+    assert.equal(iso(x['holiday eu'].lastEnd), '2027-04-05T08:00:00Z', 'Noblegarden runs past the limit it started before');
+    assert.equal(iso(x['darkmoon us'].lastEnd), '2027-03-14T08:00:00Z');
+    for (const c of ['world-boss us', 'outdoor eu']) assert.equal(x[c].lastEnd, x[c].until, c);
+    // An event nobody checked again shows as the oldest date of its category.
+    const old = copy(SOURCE);
+    old.events.find((e) => e.id === 'noblegarden').lastVerified = '2026-11-08';
+    const h = coverage(old, us).find((y) => y.category === 'holiday');
+    assert.deepEqual([h.oldestCheck, h.newestCheck], ['2026-11-08', SOURCE.meta.reviewedOn]);
   });
 
   test("no schedule produces a window at or after its category's knownUntil (checked by expanding every schedule to 2028)", () => {

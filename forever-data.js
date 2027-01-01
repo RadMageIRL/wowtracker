@@ -5,11 +5,11 @@
    "meta": {
     "edition": "forever",
     "product": "wowf",
-    "datasetRevision": 2,
+    "datasetRevision": 3,
     "game": "World of Warcraft: Forever",
     "patch": "1.60.1",
-    "clientBuild": "1.60.1.70862",
-    "reviewedOn": "2026-11-09",
+    "clientBuild": "1.60.1.71619",
+    "reviewedOn": "2027-01-01",
     "coversUntil": "2027-11-07"
    },
    "regions": [
@@ -21,7 +21,7 @@
       "zone": "America/Chicago",
       "name": "US Central time",
       "status": "predicted",
-      "basis": "Players report the Americas server clock as US Central, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in the game's calendar data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central time, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (11:22 against 9:22 PM, UTC-6). Blizzard has not said, and daylight saving time has not been seen."
+      "basis": "Players report the Americas server clock as US Central, and the weekly fishing contest (Sunday 14:00 in the game's calendar data) has begun about 20:00 UTC, which is 14:00 Central time, on several Sundays from November 8 to December 6, 2026. On November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (11:22 against 9:22 PM, UTC-6). All of it in standard time: Blizzard has not said, and daylight saving time has not been seen."
      }
     },
     {
@@ -32,7 +32,7 @@
       "zone": "Europe/Paris",
       "name": "Central European time",
       "status": "predicted",
-      "basis": "The weekly fishing contest (Sunday 14:00 in the game's calendar data) began about 13:00 UTC on November 8, 2026 in Europe, which is 14:00 Central European time. Seen once; Blizzard has not said."
+      "basis": "The weekly fishing contest (Sunday 14:00 in the game's calendar data) has begun about 13:00 UTC in Europe, which is 14:00 Central European time, on several Sundays from November 8 to December 6, 2026. All of it in standard time: Blizzard has not said, and daylight saving time has not been seen."
      }
     }
    ],
@@ -45,8 +45,22 @@
      },
      "weekly": {
       "name": "Weekly reset",
-      "status": "unknown",
-      "note": "Blizzard has not published the weekly reset day and time of WoW: Forever in the Americas, and it has not been observed reliably."
+      "rule": {
+       "type": "weekly",
+       "weekday": 2,
+       "time": "15:00",
+       "zone": "UTC"
+      },
+      "status": "predicted",
+      "basis": "Blizzard gives this time for raids (Tuesdays at 7:00 am PST). That other weekly resets share it, and that it keeps its UTC hour in daylight saving time, is not from Blizzard.",
+      "lastVerified": "2027-01-01",
+      "sources": [
+       {
+        "url": "https://worldofwarcraft.blizzard.com/en-us/news/24320506",
+        "publisher": "Blizzard News (2026-12-09)",
+        "kind": "official"
+       }
+      ]
      }
     },
     "eu": {
@@ -57,8 +71,22 @@
      },
      "weekly": {
       "name": "Weekly reset",
-      "status": "unknown",
-      "note": "Blizzard has not published the weekly reset day and time of WoW: Forever in Europe, and it has not been observed reliably."
+      "rule": {
+       "type": "weekly",
+       "weekday": 3,
+       "time": "04:00",
+       "zone": "UTC"
+      },
+      "status": "predicted",
+      "basis": "Blizzard gives this time for raids (Wednesdays at 5:00 am CET). That other weekly resets share it, and that it keeps its UTC hour in daylight saving time, is not from Blizzard.",
+      "lastVerified": "2027-01-01",
+      "sources": [
+       {
+        "url": "https://worldofwarcraft.blizzard.com/en-us/news/24320506",
+        "publisher": "Blizzard News (2026-12-09)",
+        "kind": "official"
+       }
+      ]
      }
     }
    },
@@ -71,7 +99,7 @@
       "us": "2027-11-08T00:00:00Z",
       "eu": "2027-11-08T00:00:00Z"
      },
-     "gap": "only one year of the game's calendar data, from build 1.60.1.70862, is read so far"
+     "gap": "only one year of the game's calendar data, from build 1.60.1.71619, is read so far"
     },
     {
      "id": "darkmoon",
@@ -80,7 +108,7 @@
       "us": "2027-11-08T00:00:00Z",
       "eu": "2027-11-08T00:00:00Z"
      },
-     "gap": "only one year of the game's calendar data, from build 1.60.1.70862, is read so far"
+     "gap": "only one year of the game's calendar data, from build 1.60.1.71619, is read so far"
     },
     {
      "id": "outdoor",
@@ -90,7 +118,7 @@
       "us": "2027-11-08T00:00:00Z",
       "eu": "2027-11-08T00:00:00Z"
      },
-     "gap": "only one year of the game's calendar data, from build 1.60.1.70862, is read so far"
+     "gap": "only one year of the game's calendar data, from build 1.60.1.71619, is read so far"
     },
     {
      "id": "minor",
@@ -100,7 +128,7 @@
       "us": "2027-11-08T00:00:00Z",
       "eu": "2027-11-08T00:00:00Z"
      },
-     "gap": "only one year of the game's calendar data, from build 1.60.1.70862, is read so far"
+     "gap": "only one year of the game's calendar data, from build 1.60.1.71619, is read so far"
     }
    ],
    "events": [
@@ -177,7 +205,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in that data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest (Sunday 14:00 in that data) has begun about 20:00 UTC, which is 14:00 Central, on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
       },
       "eu": {
        "type": "dates",
@@ -245,7 +273,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) began about 13:00 UTC on November 8, 2026, which is 14:00 Central European time. Seen once; Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) has begun about 13:00 UTC, which is 14:00 Central European time, on several Sundays from November 8 to December 6, 2026. Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
       }
      },
      "aliases": [
@@ -254,17 +282,17 @@
      "repeats": "About once a month, on dates set in the game's calendar data: from a Monday at 04:00 server time, for 7 days. The place alternates between Elwynn Forest and Thunder Bluff.",
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=1.60.1.70862",
-       "publisher": "Game calendar data (1.60.1.70862)",
+       "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+       "publisher": "Game calendar data (1.60.1.71619)",
        "kind": "client"
       },
       {
-       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862",
-       "publisher": "Game calendar text (1.60.1.70862)",
+       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619",
+       "publisher": "Game calendar text (1.60.1.71619)",
        "kind": "client"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "stranglethorn-fishing-extravaganza",
@@ -491,7 +519,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in that data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest (Sunday 14:00 in that data) has begun about 20:00 UTC, which is 14:00 Central, on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
       },
       "eu": {
        "type": "dates",
@@ -711,7 +739,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) began about 13:00 UTC on November 8, 2026, which is 14:00 Central European time. Seen once; Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) has begun about 13:00 UTC, which is 14:00 Central European time, on several Sundays from November 8 to December 6, 2026. Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
       }
      },
      "aliases": [
@@ -721,13 +749,13 @@
      "repeats": "Every Sunday, 14:00 to 16:00 server time.",
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=1.60.1.70862",
-       "publisher": "Game calendar data (1.60.1.70862)",
+       "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+       "publisher": "Game calendar data (1.60.1.71619)",
        "kind": "client"
       },
       {
-       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862",
-       "publisher": "Game calendar text (1.60.1.70862)",
+       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619",
+       "publisher": "Game calendar text (1.60.1.71619)",
        "kind": "client"
       },
       {
@@ -736,7 +764,7 @@
        "kind": "guide"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "feast-of-winter-veil",
@@ -755,7 +783,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in that data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest (Sunday 14:00 in that data) has begun about 20:00 UTC, which is 14:00 Central, on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
       },
       "eu": {
        "type": "dates",
@@ -767,7 +795,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) began about 13:00 UTC on November 8, 2026, which is 14:00 Central European time. Seen once; Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) has begun about 13:00 UTC, which is 14:00 Central European time, on several Sundays from November 8 to December 6, 2026. Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
       }
      },
      "aliases": [
@@ -777,17 +805,17 @@
      "repeats": "Every year from December 15 at 06:00 server time, for 18 days.",
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=1.60.1.70862",
-       "publisher": "Game calendar data (1.60.1.70862)",
+       "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+       "publisher": "Game calendar data (1.60.1.71619)",
        "kind": "client"
       },
       {
-       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862",
-       "publisher": "Game calendar text (1.60.1.70862)",
+       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619",
+       "publisher": "Game calendar text (1.60.1.71619)",
        "kind": "client"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "lunar-festival",
@@ -806,7 +834,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in that data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest (Sunday 14:00 in that data) has begun about 20:00 UTC, which is 14:00 Central, on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
       },
       "eu": {
        "type": "dates",
@@ -818,7 +846,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) began about 13:00 UTC on November 8, 2026, which is 14:00 Central European time. Seen once; Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) has begun about 13:00 UTC, which is 14:00 Central European time, on several Sundays from November 8 to December 6, 2026. Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
       }
      },
      "aliases": [
@@ -827,17 +855,17 @@
      "repeats": "On a date set each year in the game's calendar data; in 2027 from February 2 at 10:00 server time, for 14 days.",
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=1.60.1.70862",
-       "publisher": "Game calendar data (1.60.1.70862)",
+       "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+       "publisher": "Game calendar data (1.60.1.71619)",
        "kind": "client"
       },
       {
-       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862",
-       "publisher": "Game calendar text (1.60.1.70862)",
+       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619",
+       "publisher": "Game calendar text (1.60.1.71619)",
        "kind": "client"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "love-is-in-the-air",
@@ -856,7 +884,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in that data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest (Sunday 14:00 in that data) has begun about 20:00 UTC, which is 14:00 Central, on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
       },
       "eu": {
        "type": "dates",
@@ -868,7 +896,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) began about 13:00 UTC on November 8, 2026, which is 14:00 Central European time. Seen once; Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) has begun about 13:00 UTC, which is 14:00 Central European time, on several Sundays from November 8 to December 6, 2026. Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
       }
      },
      "aliases": [
@@ -877,17 +905,17 @@
      "repeats": "Every year from February 11 at 06:00 server time, for 5 days.",
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=1.60.1.70862",
-       "publisher": "Game calendar data (1.60.1.70862)",
+       "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+       "publisher": "Game calendar data (1.60.1.71619)",
        "kind": "client"
       },
       {
-       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862",
-       "publisher": "Game calendar text (1.60.1.70862)",
+       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619",
+       "publisher": "Game calendar text (1.60.1.71619)",
        "kind": "client"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "midsummer-fire-festival",
@@ -906,7 +934,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in that data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest (Sunday 14:00 in that data) has begun about 20:00 UTC, which is 14:00 Central, on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
       },
       "eu": {
        "type": "dates",
@@ -918,23 +946,23 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) began about 13:00 UTC on November 8, 2026, which is 14:00 Central European time. Seen once; Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) has begun about 13:00 UTC, which is 14:00 Central European time, on several Sundays from November 8 to December 6, 2026. Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
       }
      },
      "repeats": "Every year from June 21 at 04:00 server time, for 14 days.",
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=1.60.1.70862",
-       "publisher": "Game calendar data (1.60.1.70862)",
+       "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+       "publisher": "Game calendar data (1.60.1.71619)",
        "kind": "client"
       },
       {
-       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862",
-       "publisher": "Game calendar text (1.60.1.70862)",
+       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619",
+       "publisher": "Game calendar text (1.60.1.71619)",
        "kind": "client"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "fireworks-spectacular",
@@ -953,23 +981,23 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in that data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest (Sunday 14:00 in that data) has begun about 20:00 UTC, which is 14:00 Central, on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
       }
      },
      "repeats": "Every year on July 4 from 06:00 server time, for 18 hours, on Americas realms only.",
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=1.60.1.70862",
-       "publisher": "Game calendar data (1.60.1.70862)",
+       "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+       "publisher": "Game calendar data (1.60.1.71619)",
        "kind": "client"
       },
       {
-       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862",
-       "publisher": "Game calendar text (1.60.1.70862)",
+       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619",
+       "publisher": "Game calendar text (1.60.1.71619)",
        "kind": "client"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "harvest-festival",
@@ -988,7 +1016,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in that data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest (Sunday 14:00 in that data) has begun about 20:00 UTC, which is 14:00 Central, on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
       },
       "eu": {
        "type": "dates",
@@ -1000,23 +1028,23 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) began about 13:00 UTC on November 8, 2026, which is 14:00 Central European time. Seen once; Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) has begun about 13:00 UTC, which is 14:00 Central European time, on several Sundays from November 8 to December 6, 2026. Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
       }
      },
      "repeats": "On a date set each year in the game's calendar data; in 2027 from September 11 at 10:00 server time, for 7 days.",
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=1.60.1.70862",
-       "publisher": "Game calendar data (1.60.1.70862)",
+       "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+       "publisher": "Game calendar data (1.60.1.71619)",
        "kind": "client"
       },
       {
-       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862",
-       "publisher": "Game calendar text (1.60.1.70862)",
+       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619",
+       "publisher": "Game calendar text (1.60.1.71619)",
        "kind": "client"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     },
     {
      "id": "hallows-end",
@@ -1035,7 +1063,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and it has been seen twice, both in standard time: the weekly fishing contest (Sunday 14:00 in that data) began about 20:00 UTC on November 8, 2026, which is 14:00 Central, and on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The Americas server clock is read as US Central time: players say so, and the weekly fishing contest (Sunday 14:00 in that data) has begun about 20:00 UTC, which is 14:00 Central, on several Sundays from November 8 to December 6, 2026; on November 7 a player in Pacific time saw the game's clock two hours ahead of theirs (UTC-6). Blizzard has not said. Whether these servers change their clocks for daylight saving time has not been seen yet; times from March 14, 2027 assume they do."
       },
       "eu": {
        "type": "dates",
@@ -1047,7 +1075,7 @@
        ],
        "status": "predicted",
        "part": "time",
-       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) began about 13:00 UTC on November 8, 2026, which is 14:00 Central European time. Seen once; Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
+       "basis": "The dates and hours are the game's own calendar data, which gives them in server time. The European server clock is read as Central European time: the weekly fishing contest (Sunday 14:00 in that data) has begun about 13:00 UTC, which is 14:00 Central European time, on several Sundays from November 8 to December 6, 2026. Blizzard has not said. Whether these servers change their clocks for summer time has not been seen yet; times from March 28, 2027 assume they do."
       }
      },
      "aliases": [
@@ -1056,39 +1084,31 @@
      "repeats": "Every year from October 18 at 04:00 server time, for 15 days.",
      "sources": [
       {
-       "url": "https://wago.tools/db2/Holidays?build=1.60.1.70862",
-       "publisher": "Game calendar data (1.60.1.70862)",
+       "url": "https://wago.tools/db2/Holidays?build=1.60.1.71619",
+       "publisher": "Game calendar data (1.60.1.71619)",
        "kind": "client"
       },
       {
-       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.70862",
-       "publisher": "Game calendar text (1.60.1.70862)",
+       "url": "https://wago.tools/db2/HolidayDescriptions?build=1.60.1.71619",
+       "publisher": "Game calendar text (1.60.1.71619)",
        "kind": "client"
       }
      ],
-     "lastVerified": "2026-11-08"
+     "lastVerified": "2027-01-01"
     }
    ],
    "untracked": [
     {
-     "name": "Daily and weekly resets",
-     "reason": "Blizzard has not published them for WoW: Forever, and they have not been observed reliably in either region"
+     "name": "Daily reset",
+     "reason": "Blizzard has not published it for WoW: Forever, and it has not been observed reliably in either region"
     },
     {
      "name": "Call to Arms battleground weeks",
-     "reason": "the game's calendar data repeats Arathi Basin, Warsong Gulch and the Darkspear Islands in turn, but how that repeat runs has not been seen in the game yet"
+     "reason": "players have seen the Darkspear Islands, Arathi Basin and Warsong Gulch take a week each in turn since November 17, 2026, as the game's calendar data has it, but the hour it changes, and the day in Europe, have not been seen"
     },
     {
      "name": "Noblegarden",
      "reason": "the game's calendar data starts it on March 29, 2027 at 10:00 server time but gives no end"
-    },
-    {
-     "name": "Raids opening",
-     "reason": "Blizzard says Barrow Deeps, Hyjal Summit and Onyxia's Lair open on December 9, 2026, without a time"
-    },
-    {
-     "name": "WoW: Forever Launch Celebration",
-     "reason": "Blizzard says it ends in early December, without a date or time"
     },
     {
      "name": "Children's Week",

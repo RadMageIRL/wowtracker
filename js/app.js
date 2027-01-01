@@ -266,7 +266,7 @@
         h('span', { class: 'value', 'data-until': daily, 'data-prefix': 'in ' }, 'in ' + S.duration(daily - now)),
         h('span', { class: 'sub', text: [at(daily, 'wday'), utcToo(daily, 'time')].filter(Boolean).join(' · ') })),
       weekly === null ? unknownReset('weekly', 'Weekly reset') : h('li', { class: 'reset', 'data-reset': 'weekly' },
-        h('span', { class: 'label', text: 'Weekly reset' }),
+        h('span', { class: 'label' }, 'Weekly reset', rs.weekly.status === 'predicted' ? [' ', predictedBadge(rs.weekly)] : null),
         h('span', { class: 'value', 'data-until': weekly, 'data-prefix': 'in ' }, 'in ' + S.duration(weekly - now)),
         h('span', { class: 'sub', text: [at(weekly, 'full'), utcToo(weekly, 'wday')].filter(Boolean).join(' · ') })),
     ];
@@ -301,6 +301,10 @@
   function regionLine() {
     const r = REGION.get(region()), rs = resets();
     const utcRule = (rule) => (rule.zone === 'UTC' ? `${rule.time} UTC` : `${rule.time} ${rule.zone}`);
+    if (!knownReset(rs.daily) && knownReset(rs.weekly)) {
+      const w = rs.weekly;
+      return [h('strong', { text: r.name }), ` · ${r.realms}. Weekly reset ${S.WEEKDAYS[w.rule.weekday]} ${utcRule(w.rule)}${w.status === 'predicted' ? ` (Predicted). ${w.basis}` : '.'} The daily reset time of ${DATA.meta.game} is not published.`];
+    }
     if (!knownReset(rs.daily) || !knownReset(rs.weekly)) {
       return [h('strong', { text: r.name }), ` · ${r.realms}. The daily and weekly reset times of ${DATA.meta.game} are not published, so this page does not count down to them.`];
     }
@@ -855,7 +859,7 @@
       h('div', { class: 'badges' }, badges(e)),
       notes.length ? h('p', { class: 'details-note', text: notes.join(' ') }) : null,
       h('dl', { class: 'details-list' },
-        row('When', whenLine(w, now) || (s ? 'Nothing more of it is in the data for this region.' : 'It does not run in this region.')),
+        row('When', whenLine(w, now) || CE.endedFor(e, r, now) || (s ? 'Nothing more of it is in the data for this region.' : 'It does not run in this region.')),
         row('How long', durationText(s, w)),
         row('Region', REGION.get(r).name, ` (${REGION.get(r).realms})`),
         // A rotation is at another place in the other region at the same time: name it.
@@ -869,7 +873,7 @@
         row('Later', later.length ? h('ul', { class: 'details-later' }, later.map((x) => h('li', {}, x.name && x.name !== name ? `${x.name}: ` : '',
           x.end - x.start < S.DAY ? at(x.start, 'full') : [span(x.start, x.end), ` (starts ${at(x.start, 'full')})`]))) : null),
         row('How sure', confidence(e, st)),
-        row('Data', coverage(e)),
+        row('Data', CE.endedFor(e, r, now) ? null : coverage(e)),
         row('Sources', h('ul', { class: 'details-sources' }, e.sources.map((src) => h('li', {},
           h('a', { href: src.url, target: '_blank', rel: 'noopener noreferrer' }, src.publisher, h('span', { class: 'sr-only', text: ' (opens a new tab)' })),
           ` · ${KIND[src.kind] || src.kind}`))), h('span', { class: 'details-checked', text: `Checked ${isoDay(e.lastVerified)}.` }))),
@@ -1333,7 +1337,7 @@
       if (li.getAttribute('data-state') !== r.state) li.setAttribute('data-state', r.state);
       setText(li.querySelector('.up-name strong'), `${r.name}${predictedLabel(statusFor(e))}`);
       setText(li.querySelector('.up-where'), where);
-      setText(li.querySelector('.up-when'), r.start === null ? 'Nothing more of it is scheduled in this region.'
+      setText(li.querySelector('.up-when'), r.start === null ? CE.endedFor(e, region(), now) || 'Nothing more of it is scheduled in this region.'
         : `Starts ${at(r.start, 'full')} · Reminder ${at(r.trigger, 'full')} (${Rem.leadText(r.lead)} before)`);
       setText(li.querySelector('.up-state'), UP_STATE[r.state]);
       // The choices are written again only when they differ (the setting changed, or the region made the event hourly).
@@ -1481,13 +1485,13 @@
     clKey = key;
     clEditing = false;
     setChecklistParts(false);
-    $('checklist-count').textContent = 'Off: resets not published';
+    $('checklist-count').textContent = knownReset(resets().weekly) ? 'Off: daily reset not published' : 'Off: resets not published';
     $('checklist').classList.toggle('is-open', open);
     $('checklist-body').hidden = !open;
     $('cl-toggle').textContent = open ? 'Hide' : 'Show';
     $('cl-toggle').setAttribute('aria-expanded', String(open));
     $('cl-edit').hidden = true;
-    $('checklist-note').textContent = `Your checklist clears itself at the daily and weekly resets. ${DATA.meta.game} has not published its reset times for the ${REGION.get(region()).name} region, so the checklist is off here rather than clearing at a guessed time. Checklists in other editions are kept as they are.`;
+    $('checklist-note').textContent = `Your checklist clears itself at the daily and weekly resets. The ${knownReset(resets().weekly) ? 'daily reset time' : 'reset times'} of ${DATA.meta.game} in the ${REGION.get(region()).name} region ${knownReset(resets().weekly) ? 'is' : 'are'} not published, so the checklist is off here rather than clearing at a guessed time. Checklists in other editions are kept as they are.`;
     $('checklist-groups').replaceChildren();
   }
 
@@ -1793,7 +1797,7 @@
       ? head + `${EVENTS.length} events, on the dates and hours of the game's own calendar data, which gives them in server time. This page reads that as ${clocks.map((x) => `${x.serverZone.name} (${x.name})`).join(' and ')}`
         + `${clocks.every((x) => x.serverZone.status === 'predicted') ? ', from what players have seen; Blizzard has not said, so every time here is a Predicted time' : ''}. Each event says why, names its source and the date it was last checked.`
       : head + `${EVENTS.length} events: ${EVENTS.length - predicted} confirmed and ${predicted} predicted. For ${eu} of the confirmed ones the start time on European realms is predicted${us ? `, and for ${us} the start time on the Americas' realms` : ''}. Each one names its source and the date it was last checked.`;
-    if (!RETAIL) $('about-intro').textContent = `A ${m.game} dashboard for scheduled events: what is in its scheduled window now and what starts next, in your local time. Its daily and weekly reset times are not published, so this page does not count down to them.`;
+    if (!RETAIL) $('about-intro').textContent = `A ${m.game} dashboard for scheduled events: what is in its scheduled window now and what starts next, in your local time. ${resetsKnownIn(DATA) ? '' : knownReset(resets().weekly) ? 'Its daily reset time is not published, so this page does not count down to it.' : 'Its daily and weekly reset times are not published, so this page does not count down to them.'}`.trim();
     $('untracked').textContent = DATA.untracked.length
       ? 'Not shown as times, because no verified schedule exists: ' + DATA.untracked.map((u) => `${u.name} (${u.reason})`).join('; ') + '.'
       : '';

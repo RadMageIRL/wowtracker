@@ -1827,10 +1827,16 @@ check('Forever\'s Call to Arms is shown by date everywhere and never with an hou
   assert.ok(!(await page.eval('window.__copied')).includes('2027') && !/\d{9}/.test(await page.eval('window.__copied')), 'no instant in the link');
   // Starred: the list says its day and why there is no reminder, and offers none to set.
   await page.eval(`document.querySelector('.details-actions .star-btn').click(); document.getElementById('details').close()`);
+  assert.match(await text(page, '#summary .next'), /^Next eventStranglethorn Fishing Extravaganza/, 'not even when it is the only starred one');
   await click(page, '#reminders-btn');
   assert.match(await mine(page, '#rem-upcoming [data-event="call-to-arms"]'), /Call to Arms: Warsong Gulch \(Predicted\).*Starts Tue, Jan 12, hour not known \| No reminder: the hour it starts is not known/);
   assert.equal(await page.eval(`document.querySelector('[data-lead-for="call-to-arms"]').disabled`), true);
   await page.eval(`document.getElementById('reminders-dialog').close()`);
+  // The week's contest is over and the next battleground is the soonest thing coming: the top still counts down to the contest after it.
+  const after = await open({ at: utc('2027-01-11T12:00:00Z'), url: `${BASE}#forever`, prefs: { region: 'us', aheadHours: 168 } });
+  assert.equal(await after.eval(`document.querySelector('#next-list .row').dataset.id`), 'call-to-arms');
+  assert.match(await text(after, '#summary .next'), /^Next eventStranglethorn Fishing Extravaganza/);
+  await after.close();
   // Open details at the end of its last certain day: no longer "On now", and nothing is announced, because nothing is known to have ended then.
   const turn = await open({ at: utc('2027-01-12T06:00:00Z') - 3000, url: `${BASE}#forever`, prefs: { region: 'us', aheadHours: 168 } });
   await click(turn, '#now-list [data-details="call-to-arms"]');

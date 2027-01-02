@@ -52,8 +52,8 @@ const html = file('index.html');
 const VERSION = '0.6.1';
 streamerTests(test, VERSION);
 
-test('the version is the same in the title, header, About, README and every asset link', () => {
-  assert.ok(html.includes(`<title>WoW Tracker v${VERSION} - `));
+test('the title has no version, which would be old in search results; the header, About, README and every asset link say the same one', () => {
+  assert.ok(html.includes('<title>WoW Tracker: Resets, Events &amp; Holidays | RadMage Labs</title>'));
   assert.ok(html.includes(`<span class="tag">v${VERSION} · `));
   assert.ok(html.includes(`<h2 id="about-title">WoW Tracker v${VERSION}</h2>`));
   assert.match(file('README.md'), new RegExp(`^# WoW Tracker v${VERSION.replace(/\./g, '\\.')}\\n`));
@@ -69,8 +69,11 @@ test('the version is the same in the title, header, About, README and every asse
 // Retail's lines are "- rN (date)"; WoW: Forever's are "- WoW: Forever rN (date)".
 test('the changelog opens with this version, which names the schedule data revision of each data source', () => {
   const log = file('CHANGELOG.md');
-  assert.ok(log.startsWith(`# Changelog\n\n## v${VERSION} (`), 'the newest entry is this version');
-  assert.match(log.split('\n')[2], /^## v\d+\.\d+\.\d+ \(\d{4}-\d{2}-\d{2}\)$/);
+  // Above it only what changed on the page since, which got no version of its own.
+  const top = log.slice(0, log.search(/^## v/m));
+  assert.ok(top === '# Changelog\n\n' || (top.startsWith(`# Changelog\n\n## Since v${VERSION}\n\n- `) && top.split('## ').length === 2), top);
+  assert.ok(log.slice(top.length).startsWith(`## v${VERSION} (`), 'the newest entry is this version');
+  assert.match(log.slice(top.length).split('\n')[0], /^## v\d+\.\d+\.\d+ \(\d{4}-\d{2}-\d{2}\)$/);
   const parts = log.split(/^(?=## v)/m).slice(1);
   for (const [source, built, line, unchanged] of [
     ['data/events.source.json', '../events-data.js', '- r', (r) => [`\n- Retail: r${r}, unchanged.`, `Schedule data: r${r}, unchanged.`]],
@@ -170,7 +173,7 @@ const REPO = 'https://github.com/RadMageIRL/wowtracker';
 test('footer and Share addresses come from config.js only, and point at the canonical page and the wowtracker repository', () => {
   const Config = require('../js/config.js');
   assert.equal(Config.shareUrl, CANON);
-  assert.deepEqual(Config.links, { labs: 'https://radmagelabs.com/', github: REPO, feedback: `${REPO}/issues`, coffee: 'https://buymeacoffee.com/radmageirl' });
+  assert.deepEqual(Config.links, { labs: 'https://radmagelabs.com/', streamerTools: 'https://radmagelabs.com/streamer-tools/', github: REPO, feedback: `${REPO}/issues`, coffee: 'https://buymeacoffee.com/radmageirl' });
   for (const f of readdirSync(join(ROOT, 'js')).filter((x) => x !== 'config.js')) {
     assert.ok(!/github\.com|buymeacoffee|radmagelabs\.com\/wow/.test(file(`js/${f}`)), f);
   }
@@ -190,6 +193,8 @@ test('sharing metadata: canonical, og:url and JSON-LD name the canonical address
   // Search engines and the RadMage Labs checks compare these two; one description, said once.
   assert.equal(ld.description, meta('description'), 'the JSON-LD description is the meta description');
   assert.ok(meta('description').length <= 160, 'the meta description fits in a search result (160 characters)');
+  assert.equal(meta('og:description'), meta('description'), 'the link preview says the same');
+  assert.deepEqual(ld.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' });
   assert.equal(ld.sameAs, REPO);
   assert.equal(ld.image, meta('og:image'));
 });

@@ -3532,9 +3532,9 @@ check('when another tab changes to a region the event does not run in, open deta
 
 check('the footer links go where config.js says, and Share passes the canonical address', async () => {
   const page = await open({ at: utc('2026-10-28T01:30:00Z') });
-  assert.deepEqual(await texts(page, '#footer-links a, #footer-links button'), ['RadMage Labs', 'GitHub', 'Share', 'Back up settings', 'Streamer Mode', 'Feedback', 'Buy me a coffee']);
+  assert.deepEqual(await texts(page, '#footer-links a, #footer-links button'), ['RadMage Labs', 'GitHub', 'Share', 'Back up settings', 'Streamer Mode', 'Streamer Tools', 'Feedback', 'Buy me a coffee']);
   assert.deepEqual(await page.eval(`[...document.querySelectorAll('#footer-links a')].map((a) => a.href)`),
-    ['https://radmagelabs.com/', 'https://github.com/RadMageIRL/wowtracker', 'https://github.com/RadMageIRL/wowtracker/issues', 'https://buymeacoffee.com/radmageirl']);
+    ['https://radmagelabs.com/', 'https://github.com/RadMageIRL/wowtracker', 'https://radmagelabs.com/streamer-tools/', 'https://github.com/RadMageIRL/wowtracker/issues', 'https://buymeacoffee.com/radmageirl']);
   const ext = await page.eval(`[...document.querySelectorAll('#footer-links a[target]')].map((a) => a.rel)`);
   assert.ok(ext.length === 3 && ext.every((r) => /noopener/.test(r)));
   assert.equal(await page.eval(`document.getElementById('labs-link').href`), 'https://radmagelabs.com/');

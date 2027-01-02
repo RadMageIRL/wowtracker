@@ -1,5 +1,9 @@
 # Changelog
 
+## Since v0.6.1
+
+- A link to [Streamer Tools](https://radmagelabs.com/streamer-tools/), the page with the overlays of all my trackers, in the footer. The title and description for search results are shorter. No timer, schedule or setting changed.
+
 ## v0.6.1 (2027-01-01)
 
 A schedule refresh for Retail's patch 12.1.7 and WoW: Forever's current build. Settings, backups, links, calendar feed addresses and saved Streamer Mode addresses are unchanged, and overlays show the new times by themselves.

@@ -1802,6 +1802,7 @@
     links.push(h('button', { type: 'button', class: 'link-btn', id: 'share-btn', text: 'Share' }));
     links.push(h('button', { type: 'button', class: 'link-btn', id: 'backup-btn', 'aria-haspopup': 'dialog', text: 'Back up settings' }));
     links.push(h('button', { type: 'button', class: 'link-btn', 'data-streamer': true, 'aria-haspopup': 'dialog', text: 'Streamer Mode' }));
+    if (L.streamerTools) links.push(h('a', { href: L.streamerTools, text: 'Streamer Tools' }));
     if (L.feedback) links.push(h('a', { href: L.feedback, target: '_blank', rel: 'noopener', text: 'Feedback' }));
     if (L.coffee) links.push(h('a', { href: L.coffee, target: '_blank', rel: 'noopener', text: 'Buy me a coffee' }));
     $('footer-links').replaceChildren(...links);

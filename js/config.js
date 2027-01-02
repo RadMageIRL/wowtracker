@@ -22,6 +22,8 @@
     ],
     links: {
       labs: 'https://radmagelabs.com/',
+      /** The page with the overlays of all my trackers. */
+      streamerTools: 'https://radmagelabs.com/streamer-tools/',
       github: 'https://github.com/RadMageIRL/wowtracker',
       /** Where feedback goes: the repository's Issues page. */
       feedback: 'https://github.com/RadMageIRL/wowtracker/issues',

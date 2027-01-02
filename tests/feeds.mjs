@@ -120,6 +120,11 @@ export function feedTests(test) {
     ]);
     assert.match(plain(markers[0].DESCRIPTION), /^World bosses: Known until Tue, Feb 16, 2027, 3:00 PM UTC\. After that: not known yet \(/);
     assert.match(plain(markers[1].DESCRIPTION), /^Holidays, Darkmoon Faire, Small events: Known through Mar 31, 2027\. After that: not known yet \([^\n]+\)\.\nThis calendar gains entries/, 'one sentence for categories that stop alike');
+    // A launch is one moment: with nothing else of its category in the data, the feed does not say how far that category is known.
+    const only = structuredClone(PAGES.forever), named = (d) => events(feedText(d, EDITION.forever, 'us')).map((x) => plain(x.SUMMARY)).filter((x) => x.startsWith('Not known yet')).join();
+    assert.match(named(only), /Small events/);
+    only.events = only.events.filter((e) => e.category !== 'minor' || e.live);
+    assert.ok(only.events.some((e) => e.live)); assert.doesNotMatch(named(only), /Small events/);
     // Europe's limits are its own reset's; Forever's whole year ends on one day.
     assert.deepEqual(events(committed('calendar/retail-europe.ics')).filter((x) => x['DTSTART;VALUE=DATE']).map((x) => x['DTSTART;VALUE=DATE']), ['20261202', '20270401', '20270407']);
     for (const f of FEEDS.slice(2)) assert.deepEqual(events(committed(f.file)).filter((x) => x['DTSTART;VALUE=DATE'] && plain(x.SUMMARY).startsWith('Not known yet')).map((x) => x['DTSTART;VALUE=DATE']), ['20271108'], f.file);

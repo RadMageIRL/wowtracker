@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 
 const require = createRequire(import.meta.url);
 const S = require('../js/schedule.js');
+const CE = require('../js/calendar-entry.js');
 const DATA = require('../forever-data.js');
 const RETAIL = require('../events-data.js');
 const SOURCE = JSON.parse(readFileSync(new URL('../data/forever.source.json', import.meta.url), 'utf8'));
@@ -196,6 +197,7 @@ export async function foreverTests(test) {
     }
     assert.deepEqual([e.status, e.basis, e.repeats, e.ended, e.label, e.live], ['confirmed', undefined, undefined, undefined, 'Launch', 'Live since February 4, 2027, 23:00 UTC.']);
     assert.doesNotMatch(`${e.name} ${e.note}`, /\b(every|week|until|ends?)\b(?! region)/i, 'no end and no recurrence is claimed');
+    for (const r of ['us', 'eu']) assert.deepEqual([CE.endedFor(e, r, at - 1), CE.endedFor(e, r, at)], [null, e.live], `${r}: said to be live from that instant, not before`);
   });
 
   test('a launch the data gets wrong is refused: an end, a second time, another schedule, a repeat, an end sentence, a bad label; and only a launch may leave out an end', () => {
@@ -211,6 +213,8 @@ export async function foreverTests(test) {
     assert.match(bad((e) => { e.schedules.us.windows[0].start = '2027-11-09T00:00:00Z'; }), /after its category's knownUntil/);
     assert.match(bad((e) => { e.label = 'x'; }), /label must be/);
     assert.match(bad((e, s) => { delete s.events[0].schedules.us.windows[0].end; }), /window times need a date, time and offset/);
+    // An event with one window too, which is what a launch looks like.
+    assert.match(bad((e, s) => { const w = s.events.find((x) => x.id === 'lunar-festival').schedules.us.windows; assert.equal(w.length, 1); delete w[0].end; }), /window times need a date, time and offset/);
   });
 
   // ---- Call to Arms: weeks known by date, with no hour ----

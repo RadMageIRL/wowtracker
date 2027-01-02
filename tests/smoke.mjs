@@ -1844,9 +1844,21 @@ check('Forever\'s Call to Arms is shown by date everywhere and never with an hou
     const p = await open({ at: utc(at), url: `${BASE}#forever`, prefs: { region, aheadHours: 168 } });
     assert.equal(await p.eval(`document.querySelectorAll('#now-list [data-id="call-to-arms"]').length`), 0, `${region} ${at}`);
     assert.ok((await noHour(p, '#next-list [data-id="call-to-arms"]')).startsWith(`Hour not known | ${next} | `), `${region} ${at}`);
-    // Today holds it, because it changes today; This week does not hold next week's.
+    // Today holds it, because it changes today.
     await click(p, '[data-quick="today"]');
     assert.equal(await p.eval(`document.querySelectorAll('#next-list [data-id="call-to-arms"]').length`), 1, `${region} ${at}: Today`);
+    assert.deepEqual(p.problems, []);
+    await p.close();
+  }
+  // It changes on a Tuesday. The Americas' reset week ends that day, so the next battleground, which Coming up lists, is not
+  // in This week; Europe's ends on Wednesday, so there it is.
+  for (const [region, held] of [['us', 0], ['eu', 1]]) {
+    const p = await open({ at: utc('2027-01-08T12:00:00Z'), url: `${BASE}#forever`, prefs: { region, aheadHours: 168 } });
+    const counts = () => p.eval(`['#now-list', '#next-list'].map((l) => document.querySelectorAll(l + ' [data-id="call-to-arms"]').length)`);
+    assert.deepEqual(await counts(), [1, 1], `${region}: on now, and next in Coming up`);
+    await click(p, '[data-quick="week"]');
+    assert.match(await text(p, '#quick-status'), /^Only what is on this reset week /);
+    assert.deepEqual(await counts(), [1, held], `${region}: This week`);
     assert.deepEqual(p.problems, []);
     await p.close();
   }

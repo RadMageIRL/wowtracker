@@ -269,6 +269,16 @@ export function calendarTests(test) {
     assert.deepEqual(result('lunar-festival', 'eu'), ['differs', 'Predicted time', ['2027-02-05T09:00:00Z'], ['2027-02-02T09:00:00Z']]);
   });
 
+  test('calendar tool on real data: a week known only by date matches the client by its dates, so one Call to Arms week a day off is reported in both regions', () => {
+    const fix = json('tests/fixtures/client-calendar-forever-1.60.1.json'), src = json('data/forever.source.json'), e = src.events.find((x) => x.id === 'call-to-arms');
+    const result = () => { const r = compare({ newSnap: asSnapshot(fix), source: src, fromMs: utc('2026-11-12T00:00:00Z'), untilMs: utc('2028-12-01T00:00:00Z') }), x = r.json.impact.events.find((y) => y.id === e.id); return [r.code, x.regions.us.result, x.regions.eu.result]; };
+    assert.deepEqual(result(), [0, 'matches', 'matches']);
+    // One week in the middle a day late: as many weeks as before, and one that is not the client's.
+    const later = (d) => new Date(utc(`${d}T00:00:00Z`) + DAY).toISOString().slice(0, 10);
+    for (const s of Object.values(e.schedules)) { const w = s.windows[20]; w.from = later(w.from); w.to = later(w.to); }
+    assert.deepEqual(result(), [1, 'differs', 'differs']);
+  });
+
   // ---- The command line ----
 
   test('calendar tool from the command line: extract gives the same snapshot twice and refuses a file the manifest did not record; compare writes its report, exits 0, 1 or 2, and leaves data/ untouched', () => {
